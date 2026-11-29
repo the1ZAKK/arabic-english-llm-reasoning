@@ -1,3 +1,11 @@
+> v4.6.1 — 29 November 2026: the actual laptop v4.6 report has one base
+> stop at the inspector's backing-storage limit; both adapters and heads
+> reverify. A separate [bounded-slice extension](checkpoint_slices_v4_6_1/README.md)
+> retains the old tool, archive/hash checks and original reports. It caps the
+> requested small head view instead of its backing allocation. New laptop
+> metadata and Windows/Linux source CI remain required. No model operation,
+> checkpoint selection, active allowance or human approval occurred; NO-GO.
+>
 > Packaging follow-up: the first Windows run found a ZIP host-metadata
 > reproducibility difference. A cross-host regression and explicit canonical ZIP
 > host byte fix it while retaining exact package/hash comparisons; corrected CI

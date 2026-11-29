@@ -120,3 +120,5 @@ scripts/resolve_windows_cuda_v4_5.py -text
 research/checkpoint_compat_v4_6/*.json -text
 research/prm_arabic_english/inspect_arabicprm_checkpoints_windows_v4_6.cmd -text whitespace=cr-at-eol
 scripts/build_checkpoint_compat_windows_v4_6.py -text
+research/prm_arabic_english/inspect_arabicprm_checkpoints_windows_v4_6_1.cmd -text whitespace=cr-at-eol
+scripts/build_checkpoint_slices_windows_v4_6_1.py -text

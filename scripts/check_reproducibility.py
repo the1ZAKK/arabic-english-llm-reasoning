@@ -66,6 +66,7 @@ MODULES = (
     "test_runtime_recovery_v4_3",
     "test_runtime_setup_v4_5",
     "test_checkpoint_compat_v4_6",
+    "test_checkpoint_slices_v4_6_1",
 )
 
 if __name__ == "__main__":
