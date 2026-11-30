@@ -25,6 +25,8 @@ on:
       - "research/gpu_fit_v4_7/**"
       - "research/gpu_fit_startup_v4_7_1/**"
       - "research/gpu_fit_startup_v4_7_2/**"
+      - "research/checkpoint_backend_v4_9/**"
+      - "scripts/build_checkpoint_backend_windows_v4_9.py"
       - "scripts/build_startup_projection_windows_v4_7_2.py"
       - "scripts/build_startup_probe_windows_v4_7_1.py"
       - "scripts/build_gpu_fit_windows_v4_7.py"
@@ -58,6 +60,8 @@ on:
       - "research/gpu_fit_v4_7/**"
       - "research/gpu_fit_startup_v4_7_1/**"
       - "research/gpu_fit_startup_v4_7_2/**"
+      - "research/checkpoint_backend_v4_9/**"
+      - "scripts/build_checkpoint_backend_windows_v4_9.py"
       - "scripts/build_startup_projection_windows_v4_7_2.py"
       - "scripts/build_startup_probe_windows_v4_7_1.py"
       - "scripts/build_gpu_fit_windows_v4_7.py"
@@ -106,6 +110,7 @@ jobs:
             research/gpu_fit_v4_7
             research/gpu_fit_startup_v4_7_1
             research/gpu_fit_startup_v4_7_2
+            research/checkpoint_backend_v4_9
             data/armath
       - uses: actions/setup-python@v7.0.0
         with:
@@ -431,6 +436,41 @@ jobs:
           } finally {
             $env:LOCALAPPDATA = $oldLocal
             Remove-Item Env:ARABICPRM_STARTUP_PROJECTION_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
+      - name: Test the new checkpoint backend and distinct bounded-fit allowance with synthetic fixtures
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_checkpoint_backend_v4_9.py
+      - name: Verify native v4.9 checkpoint-fit CMD hashes, tamper rejection and CI execution block
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $launcher = (Resolve-Path research/prm_arabic_english/review_arabicprm_checkpoint_fit_windows_v4_9.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher + '.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'New checkpoint-fit CMD full-file hash mismatch' }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('arabicprm new fit '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_CHECKPOINT_FIT_VERIFY_ONLY = '1'
+            $verified = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 0 -or -not ($verified -match 'NEW CHECKPOINT FIT CAPSULE VERIFIED:')) { throw 'New checkpoint-fit exact payload did not verify' }
+            $bad = Join-Path $sandbox 'tampered.cmd'
+            $raw = [IO.File]::ReadAllText($launcher)
+            $changed = [regex]::new('(?m)^rem ARABICPRM-CHECKPOINT-FIT-PAYLOAD [A-Za-z0-9+/]').Replace($raw,'rem ARABICPRM-CHECKPOINT-FIT-PAYLOAD !',1)
+            [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+            $rejected = @(& cmd.exe /d /c ('"'+$bad+'"') 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($rejected -match 'New checkpoint fit capsule SHA256 mismatch')) { throw 'Tampered new checkpoint-fit CMD was not blocked' }
+            Remove-Item Env:ARABICPRM_CHECKPOINT_FIT_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($blocked -match 'BLOCKED IN CI')) { throw 'New fit was not blocked before model imports or consent' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'CI new-fit fixture created research state' }
+            Write-Host 'NATIVE NEW CHECKPOINT FIT VERIFIED: exact hashes, tamper rejected, zero model operations or budgets.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_CHECKPOINT_FIT_VERIFY_ONLY -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0

@@ -72,6 +72,7 @@ MODULES = (
     "test_startup_projection_v4_7_2",
     "test_annotation_progress_v4_8",
     "test_development_progress_v4_9",
+    "test_checkpoint_backend_v4_9",
 )
 
 if __name__ == "__main__":

@@ -1,3 +1,17 @@
+> **v4.9 checkpoint backend — bounded local fit handoff prepared.**
+> The separately versioned loader reuses strict verified `.bin`/`.pt` head loading,
+> exact A002/H002 development selection (lineage unverified), and the evidenced
+> startup fixes. Original releases and failed claims stay closed and unchanged.
+> A new fixed one-shot claim requires real local consent for at most seven
+> reservations: one tokenizer, two NF4 loads, four synthetic forwards; no model
+> operation has occurred in development. There is no generation/scoring allowance.
+> [Exact release, limits and one-action handoff](CHECKPOINT_BACKEND_V4_9.md).
+> 23 new synthetic tests and the complete 983-test local suite pass; Windows/Linux
+> CI and native CMD checks gate delivery. Actual fit remains unverified; later
+> 96/240 loader binding still requires that evidence and separate authorization.
+> Annotation remains 90 AI-complete / 10 uncertain, independent humans 0/100;
+> actual controlled observations remain 0/96 and 0/240, all accuracies N/A.
+
 > **v4.9 — 30 November 2026: wording-supported annotation revision.**
 > All eleven uncertain drafts were revisited: one per-capita cost interpretation
 > is resolved and ten remain uncertain. There are 90 complete primary AI drafts,
