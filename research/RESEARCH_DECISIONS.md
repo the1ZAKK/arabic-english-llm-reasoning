@@ -1,3 +1,17 @@
+> **v4.7 — 30 November 2026 (current):** the actual v4.6.1 laptop metadata
+> report resolved the base inspection limit with zero issues and zero model
+> operations. Under explicit engineering delegation, A002/H002 is selected for
+> development only; historical pairing remains unverified. A separate one-shot
+> [synthetic fit workflow](gpu_fit_v4_7/README.md) binds local hashes and requires
+> real local authorization for 1 tokenizer load, 2 NF4 condition loads and 4
+> forwards. Only five known null PEFT fields may be omitted in memory; originals
+> stay unchanged. No fit has run. [Review preparation](gpu_fit_v4_7/ARABIC_REVIEW.md)
+> reproduces 12 questions/11 technical keys/1 exclusion and zero human reviews or
+> labels. Controlled 96/240 execution stays NO-GO; the frozen v4.2 backend needs a
+> separately versioned `.bin`/`.pt`-compatible successor. See the
+> [evidence and next decisions](GPU_FIT_AND_RESEARCH_V4_7.md). Earlier entries are
+> historical. This release's Windows/Linux CI is required before launcher delivery.
+
 > v4.6.1 — 29 November 2026: the actual laptop v4.6 report has one base
 > stop at the inspector's backing-storage limit; both adapters and heads
 > reverify. A separate [bounded-slice extension](checkpoint_slices_v4_6_1/README.md)

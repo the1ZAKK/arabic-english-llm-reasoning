@@ -22,6 +22,8 @@ on:
       - "scripts/build_checkpoint_compat_windows_v4_6.py"
       - "scripts/build_checkpoint_slices_windows_v4_6_1.py"
       - "research/checkpoint_slices_v4_6_1/**"
+      - "research/gpu_fit_v4_7/**"
+      - "scripts/build_gpu_fit_windows_v4_7.py"
       - "data/armath/**"
       - "research/*.md"
       - "research/RECOVERY_V2_EVIDENCE.json"
@@ -49,6 +51,8 @@ on:
       - "scripts/build_checkpoint_compat_windows_v4_6.py"
       - "scripts/build_checkpoint_slices_windows_v4_6_1.py"
       - "research/checkpoint_slices_v4_6_1/**"
+      - "research/gpu_fit_v4_7/**"
+      - "scripts/build_gpu_fit_windows_v4_7.py"
       - "data/armath/**"
       - "research/*.md"
       - "research/RECOVERY_V2_EVIDENCE.json"
@@ -91,6 +95,7 @@ jobs:
             research/runtime_setup_v4_5
             research/checkpoint_compat_v4_6
             research/checkpoint_slices_v4_6_1
+            research/gpu_fit_v4_7
             data/armath
       - uses: actions/setup-python@v7.0.0
         with:
@@ -345,6 +350,42 @@ jobs:
           exit 0
       - name: Check the observed large-storage regression and new package before the full suite
         run: python -m unittest discover -s research/prm_arabic_english -p test_checkpoint_slices_v4_6_1.py
+      - name: Check one-shot fit consent and synthetic ledger protocol before the full suite
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_gpu_fit_v4_7.py
+      - name: Verify native fit CMD hashes and CI execution block without models
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $launcher = (Resolve-Path research/prm_arabic_english/review_arabicprm_gpu_fit_windows_v4_7.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher + '.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Fit CMD full-file hash mismatch' }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('arabicprm fit '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_GPU_FIT_VERIFY_ONLY = '1'
+            $verified = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 0 -or -not ($verified -match 'GPU FIT CAPSULE VERIFIED:')) { throw 'Fit CMD exact payload did not verify' }
+            $bad = Join-Path $sandbox 'tampered.cmd'
+            $raw = [IO.File]::ReadAllText($launcher)
+            $changed = [regex]::new('(?m)^rem ARABICPRM-GPU-FIT-PAYLOAD [A-Za-z0-9+/]').Replace($raw,'rem ARABICPRM-GPU-FIT-PAYLOAD !',1)
+            [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+            $rejected = @(& cmd.exe /d /c ('"'+$bad+'"') 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($rejected -match 'GPU fit capsule SHA256 mismatch')) { throw 'Tampered fit CMD was not blocked' }
+            Remove-Item Env:ARABICPRM_GPU_FIT_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = @(& cmd.exe /d /c $launcher 2>&1)
+            $blocked | Write-Host
+            if ($LASTEXITCODE -ne 1 -or -not ($blocked -match 'GPU FIT EXECUTION BLOCKED IN CI')) { throw 'Real fit was not blocked before model imports' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'CI fit execution created research state' }
+            Write-Host 'NATIVE FIT CMD VERIFIED: hash/tamper/CI guard; zero model operations.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_GPU_FIT_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
       - name: Verify native bounded-slice CMD on synthetic large backing storage
         if: runner.os == 'Windows'
         shell: pwsh

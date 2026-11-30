@@ -1,0 +1,16 @@
+{
+  "schema": "arabicprm-development-selection-v4.7",
+  "decision_date": "2026-11-30",
+  "decision_actor": "AI engineering assistant under the project owner's explicit engineering delegation",
+  "base_candidate": "B001",
+  "adapter_candidate": "A002",
+  "reward_head_candidate": "H002",
+  "development_only": true,
+  "historical_training_pairing_verified": false,
+  "human_quality_approval": false,
+  "rationale": "Use the complete development-checkout adapter bundle and its co-located head. Retained copies have equal adapter-weight and head bytes, but metadata differences and equal metrics do not establish historical pairing. Keep all copies and original metadata unchanged.",
+  "configuration_policy": "Explicit in-memory projection for PEFT 0.18.0. Omit only the five enumerated null extension fields; retain and hash the original file and producer-version label. Reject active extensions, additional unknown fields, or any different LoRA architecture.",
+  "nullable_extensions": ["kasa_config", "lora_ga_config", "monteclora_config", "use_bdlora", "velora_config"],
+  "model_execution_authorized": false,
+  "controlled_experiment_authorized": false
+}

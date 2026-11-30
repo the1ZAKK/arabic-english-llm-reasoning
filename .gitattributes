@@ -122,3 +122,8 @@ research/prm_arabic_english/inspect_arabicprm_checkpoints_windows_v4_6.cmd -text
 scripts/build_checkpoint_compat_windows_v4_6.py -text
 research/prm_arabic_english/inspect_arabicprm_checkpoints_windows_v4_6_1.cmd -text whitespace=cr-at-eol
 scripts/build_checkpoint_slices_windows_v4_6_1.py -text
+
+# New one-shot synthetic fit release; historical runtime identities stay frozen.
+research/gpu_fit_v4_7/* -text
+research/prm_arabic_english/review_arabicprm_gpu_fit_windows_v4_7.cmd -text whitespace=cr-at-eol
+scripts/build_gpu_fit_windows_v4_7.py -text
