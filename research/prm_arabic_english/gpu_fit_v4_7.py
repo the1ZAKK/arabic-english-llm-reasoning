@@ -519,6 +519,10 @@ def consent_and_run(root, report, plan, release, data, *, confirm=input,
     token = 'AUTHORIZE FIT ' + digest(plan)[:12]
     print('LOCAL SEPARATE AUTHORIZATION REQUIRED — synthetic hardware fit only.')
     print('Plan SHA256:', digest(plan)); print('Release SHA256:', digest(release))
+    print('Private plan for review (keep local):', report / 'plan_private.json')
+    print('Base bundle SHA256:', next(a['sha256'] for a in plan['models_private']['artifacts_private']
+          if a['id'] == 'B001'))
+    print('Tokenizer bundle SHA256:', plan['models_private']['tokenizer_sha256'])
     print('A002/H002: development-only; historical training pairing UNVERIFIED.')
     print('1 tokenizer load; 2 fresh NF4 condition loads; 4 synthetic forwards (32/1024 tokens, batch 1).')
     print('Two base-body loads, one adapter attachment; original/trained heads restored from verified bytes.')

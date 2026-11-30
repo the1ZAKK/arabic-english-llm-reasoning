@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -33,7 +34,10 @@ def fake_plan():
         'runtime_private': {'installation_plan_sha256': f.PLAN_INSTALL, 'lock_sha256': f.LOCK},
         'models_private': {'selected': {'base': 'B001', 'adapter': 'A002', 'head': 'H002'},
                           'historical_training_pairing_verified': False, 'development_only': True,
-                          'artifacts_private': []},
+                          'tokenizer_sha256': '3' * 64,
+                          'artifacts_private': [{'id': 'B001', 'sha256': '1' * 64},
+                            {'id': 'A002', 'weights_sha256': '2' * 64},
+                            {'id': 'H002', 'checkpoint_file_sha256': '4' * 64}]},
         'quantization': {'type': 'nf4', 'double_quant': True, 'compute_dtype': 'float16',
                         'attention': 'eager', 'device': 'cuda:0', 'cpu_disk_offload': False},
         'model_components': {'base_body_loads': 2, 'adapter_attaches': 1,
@@ -220,6 +224,61 @@ class FitTests(unittest.TestCase):
         for n in (32, 1024): self.assertEqual(len(w.repeat_ids([1, 2], n, 8)), n)
         for ids, n in (([], 32), ([True], 32), ([8], 32), ([1], 1025)):
             with self.assertRaises(ValueError): w.repeat_ids(ids, n, 8)
+
+    def test_each_condition_restores_only_its_own_head_with_no_redundant_restore(self):
+        records = []
+        class Head:
+            def load_state_dict(self, value, strict): records.append((value, strict))
+            def to(self, **kwargs): return self
+        class Parameter:
+            device = types.SimpleNamespace(type='cuda')
+            def requires_grad_(self, value): self.frozen = value is False
+        class Model:
+            def __init__(self, body): self.pretrained_model = body; self.v_head = Head()
+            def parameters(self): return [Parameter()]
+            def eval(self): return self
+        body = types.SimpleNamespace(is_loaded_in_4bit=True, hf_device_map={'': 0})
+        loads = []
+        class Auto:
+            @staticmethod
+            def from_pretrained(path, **kwargs):
+                loads.append(kwargs); return body, {}
+        class Lora:
+            def __init__(self, **kwargs): self.values = kwargs
+        class Adapter:
+            @staticmethod
+            def from_pretrained(model, path, **kwargs): return body
+        class Value:
+            dtype = 'FAKE-F32'
+            def detach(self): return self
+            def cpu(self): return self
+            def to(self, **kwargs): return self
+        class Safe:
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def keys(self): return ['fake_lora_tensor']
+            def get_tensor(self, name): return Value()
+        torch = types.SimpleNamespace(float16='FAKE-F16', equal=lambda *args: True,
+            cuda=types.SimpleNamespace(mem_get_info=lambda _: (6 * 1024**3, 6 * 1024**3), empty_cache=lambda: None))
+        modules = {'torch': torch,
+            'transformers': types.SimpleNamespace(AutoModelForCausalLM=Auto, BitsAndBytesConfig=lambda **kw: kw),
+            'peft': types.SimpleNamespace(PeftModel=Adapter, LoraConfig=Lora,
+                get_peft_model_state_dict=lambda _: {'fake_lora_tensor': Value()}),
+            'safetensors': types.SimpleNamespace(safe_open=lambda *a, **kw: Safe()),
+            'model_utils': types.ModuleType('model_utils'),
+            'model_utils.prm_model': types.SimpleNamespace(PRM_MODEL=Model)}
+        models = [{'id': name, 'path_private': 'SYNTHETIC/' + name} for name in ('B001', 'A002', 'H002')]
+        models[1]['projection'] = f.projection(config())
+        engine = w.Engine({'limits': f.LIMITS, 'models_private': {'artifacts_private': models}})
+        with patch.dict(sys.modules, modules), patch.object(f, 'verify_models'), \
+             patch.object(f, 'load', return_value=config()), \
+             patch.object(engine, 'head', side_effect=lambda item, prefix: (item['id'], prefix)):
+            engine.load_condition(False)
+            engine.load_condition(True)
+        self.assertEqual(records, [(('B001', 'v_head.summary.'), True), (('H002', 'summary.'), True)])
+        self.assertEqual(len(loads), 2)
+        self.assertTrue(all(x['local_files_only'] and x['weights_only'] and not x['trust_remote_code'] and
+                            x['device_map'] == {'': 0} and x['use_safetensors'] is False for x in loads))
 
     def test_ci_blocks_controller_and_worker_before_imports(self):
         env = os.environ | {'CI': 'true', 'GITHUB_ACTIONS': 'true'}

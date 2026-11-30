@@ -10,7 +10,9 @@
 > labels. Controlled 96/240 execution stays NO-GO; the frozen v4.2 backend needs a
 > separately versioned `.bin`/`.pt`-compatible successor. See the
 > [evidence and next decisions](GPU_FIT_AND_RESEARCH_V4_7.md). Earlier entries are
-> historical. This release's Windows/Linux CI is required before launcher delivery.
+> historical. Final audit removed an unused original-head restore from the adapted
+> load and added a mocked full-loader regression; only one head per condition is
+> restored. Corrected-source Windows/Linux CI is required before launcher delivery.
 
 > v4.6.1 — 29 November 2026: the actual laptop v4.6 report has one base
 > stop at the inspector's backing-storage limit; both adapters and heads

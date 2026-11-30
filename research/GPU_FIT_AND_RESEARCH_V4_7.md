@@ -113,15 +113,28 @@ eligibility is made. Keep private records local and share only sanitized results
 
 ## Prepared source identities and validation
 
+The initial preparation commit
+[`c953697`](https://github.com/the1ZAKK/arabic-english-llm-reasoning/commit/c9536977b3eba0a59e592872d355161d4d52da8e)
+passed [CI 46392230947](https://github.com/the1ZAKK/arabic-english-llm-reasoning/actions/runs/46392230947):
+910 tests on Linux (116.456 s) and Windows (569.453 s), plus native CMD guards.
+The following corrected release removes a redundant head restore identified by
+static audit; the corrected source needs its own full CI before delivery.
+
 Fit release canonical SHA256:
-`ba03f59ccf034a0dac381015051d40f8d53aac82d012d874be50343e5b3a73c3`.
+`f6640391d1f69c7abbac0d7020fa47f854eff48cb16456ca684e8fe40351ddac`.
 CMD SHA256:
-`9e2e1bf203010df4279de253e37204f213a24c133ce8010963bdf4894d200c71`.
+`223d3ec055e7068173ca216603ddd898ba00ee31c386f6a18e3502e977753c07`.
 The private execution plan will additionally bind the actual laptop files;
 there is no pre-invented active plan/approval in the repository.
 
 Local offline validation: full suites 908/908 (81.514 s) and 909/909 (87.250 s),
 then the final report-directory boundary regression passed in the 35-test target
-suite (0.941 s). The resulting full suite contains 910 tests; both OS jobs and
+suite (0.941 s). The first full 910-test suite passed locally (82.827 s). A subsequent final
+audit removed an unused original-head restore in the adapted condition, matching
+the plan's exact one-original/one-trained restore accounting. A mocked full
+condition-load regression and 36/36 targeted tests (0.942 s) verify the corrected
+path without tensors or model operations. The prompt now also shows the private
+plan path and base/tokenizer hashes before consent. The corrected full suite
+contains 911 tests; both OS jobs and
 native Windows full-CMD/hash/tamper/CI-execution-block checks must pass at the
 published source commit before delivery. No real model/backend was used in tests.

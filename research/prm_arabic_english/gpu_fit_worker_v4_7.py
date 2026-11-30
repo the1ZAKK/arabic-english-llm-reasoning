@@ -143,7 +143,6 @@ class Engine:
         check(getattr(body, 'is_loaded_in_4bit', False) and body.hf_device_map and
               all(str(v) in ('0', 'cuda:0') for v in body.hf_device_map.values()), 'cpu_disk_offload_forbidden')
         model = PRM_MODEL(body); model.is_peft_model = False
-        model.v_head.load_state_dict(self.head(base, 'v_head.summary.'), strict=True)
         if adapted:
             from peft import PeftModel, LoraConfig, get_peft_model_state_dict
             from safetensors import safe_open
@@ -162,7 +161,7 @@ class Engine:
                 for name, value in loaded.items():
                     check(torch.equal(value.detach().cpu(), f.get_tensor(name).to(dtype=value.dtype)),
                           'adapter_tensor_bytes_mismatch')
-            model.v_head.load_state_dict(self.head(self.artifact('H002'), 'summary.'), strict=True)
+        self.restore_condition_head(model, adapted)
         model.v_head = model.v_head.to(device='cuda:0', dtype=torch.float16)
         model.eval()
         for parameter in model.parameters():
@@ -173,6 +172,13 @@ class Engine:
                 'head_restored_strictly': True, 'all_parameters_frozen': True,
                 'projection_sha256': a['projection']['projected_canonical_sha256'] if adapted else None,
                 'historical_training_pairing_verified': False}
+
+    def restore_condition_head(self, model, adapted):
+        # Exactly one original-head restore and one trained-head restore over
+        # the two conditions. Never restore an unused head as a hidden extra.
+        item, prefix = (self.artifact('H002'), 'summary.') if adapted else (
+            self.artifact('B001'), 'v_head.summary.')
+        model.v_head.load_state_dict(self.head(item, prefix), strict=True)
 
     def forward(self, length):
         import torch
