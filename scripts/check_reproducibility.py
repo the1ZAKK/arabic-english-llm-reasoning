@@ -70,6 +70,7 @@ MODULES = (
     "test_gpu_fit_v4_7",
     "test_startup_policy_v4_7_1",
     "test_startup_projection_v4_7_2",
+    "test_annotation_progress_v4_8",
 )
 
 if __name__ == "__main__":

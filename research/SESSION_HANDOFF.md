@@ -1,3 +1,19 @@
+> **v4.8 — 30 November 2026 (current): annotation and measured results first.**
+> ArMATH remains 6,000 problems (3,533 source-tagged novel / 2,467 translated).
+> The exact 100-panel was recovered. New private AI work contains 100 primary
+> Arabic drafts (89 complete / 11 uncertain), plus four synthetic negative controls:
+> 104 traces, 312 AI step labels (282 correct / 8 incorrect / 22 uncertain),
+> 103 exact local arithmetic checks. Independent human annotation: 0/100.
+> The frozen 96/240 experiment has no observed generated candidates or scored
+> cells and no active scoped authorization in available evidence; every selector
+> accuracy at K=1,2,4,8 is N/A. Historical 320 response scores + 40 pilot trajectory
+> scores are replayed separately, with no downstream accuracy claim. See
+> [findings and concrete blockers](ANNOTATION_AND_EVALUATION_V4_8.md) and
+> [sanitized counts](annotation_v4_8/progress.json). Original sources, private
+> student/human records, candidate pools, model bytes and old claims are preserved.
+> No full-dataset review prerequisite, model operation or training export is added.
+> Earlier entries below are historical.
+
 > **v4.7.2 — 30 November 2026 (current):** the actual local v4.7.1 report
 > records three denied Windows-version queries followed by one bitsandbytes
 > process denial, with zero model operations and original fit records preserved.
