@@ -132,3 +132,8 @@ scripts/build_gpu_fit_windows_v4_7.py -text
 research/gpu_fit_startup_v4_7_1/** -text
 research/prm_arabic_english/diagnose_arabicprm_startup_windows_v4_7_1.cmd -text whitespace=cr-at-eol
 scripts/build_startup_probe_windows_v4_7_1.py -text
+
+# NVIDIA-only in-memory projection; retain both earlier startup and fit releases.
+research/gpu_fit_startup_v4_7_2/** -text
+research/prm_arabic_english/diagnose_arabicprm_cuda_startup_windows_v4_7_2.cmd -text whitespace=cr-at-eol
+scripts/build_startup_projection_windows_v4_7_2.py -text

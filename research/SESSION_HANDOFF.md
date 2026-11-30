@@ -1,3 +1,17 @@
+> **v4.7.2 — 30 November 2026 (current):** the actual local v4.7.1 report
+> records three denied Windows-version queries followed by one bitsandbytes
+> process denial, with zero model operations and original fit records preserved.
+> Exact bitsandbytes 0.48.2 source reproduces an unconditional Gaudi shell query.
+> A [separate NVIDIA-only in-memory projection](STARTUP_NVIDIA_PROJECTION_V4_7_2.md)
+> skips only its non-applicable assignment, retaining all process/network denials,
+> installed package bytes and BOTH earlier claims. One new model-free startup
+> check requires actual separate local consent; it cannot retry model fit or renew
+> a budget. The previous source passed 929 tests on each OS in
+> [CI 46409155006](https://github.com/the1ZAKK/arabic-english-llm-reasoning/actions/runs/46409155006).
+> New exact-source CI is the launcher delivery gate. GPU fit, the 96/240 controlled
+> experiment and independent Arabic review remain pending. Earlier entries below
+> are historical; do not rerun old launchers or delete any claim.
+
 > **v4.7.1 — 30 November 2026 (current):** actual local fit failed before
 > model dispatch: 0 reservations/dispatches, intact ledger, worker started but
 > no device report. Its original claim/approval and approved v4.7 release remain
