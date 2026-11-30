@@ -19,6 +19,14 @@ LIMITS = {'model_operations': 0, 'model_file_reads': 0, 'tokenizer_loads': 0,
     'scoring_cells': 0, 'training_steps': 0, 'maximum_import_probes': 1,
     'timeout_seconds': 120, 'automatic_retries': 0, 'downloads': 0,
     'allowed_library_subprocesses': 0, 'allowed_network_operations': 0}
+SAFE_ERROR_TYPES = frozenset(('RuntimeError', 'ValueError', 'PermissionError', 'ImportError',
+    'ModuleNotFoundError', 'AttributeError', 'KeyError', 'OSError', 'FileNotFoundError',
+    'OutOfMemoryError', 'TypeError', 'KeyboardInterrupt'))
+SAFE_ERROR_CODES = frozenset(('actual_interpreter_mismatch', 'actual_package_versions_mismatch',
+    'native_cuda_library_mismatch', 'actual_gpu_profile_mismatch', 'ram_metadata_unavailable',
+    'insufficient_available_ram', 'insufficient_free_gpu_memory', 'startup_network_access_denied',
+    'startup_model_file_access_denied', 'startup_process_creation_denied_no_launch',
+    'startup_denial_evidence_limit_reached'))
 
 
 def resource(name):
@@ -119,10 +127,13 @@ def validate_approval(value, plan):
         value['approved_at_utc'])), 'startup_approval_invalid')
 
 
-def summarize(report, plan, state, *, error=None):
+def summarize(report, plan, state, *, error=None, failure=None):
     denied = []
     for path in sorted((report / 'denied_actions_private').glob('*.json')):
         denied.append(policy.public_event(frozen.load(path)))
+    failure = failure or {}
+    failure_type = failure.get('error_type')
+    failure_code = failure.get('error_private')
     result = {'schema': 'arabicprm-model-free-startup-share-v4.7.1', 'status': state,
         'startup_plan_sha256': frozen.digest(plan) if plan else None,
         'startup_release_sha256': plan['release_sha256'] if plan else None,
@@ -132,7 +143,8 @@ def summarize(report, plan, state, *, error=None):
         'active_experiment_budget': False, 'model_fit_demonstrated': False,
         'fit_allowance_replacement_authorized': False, 'automatic_retry_allowed': False,
         'old_fit_records_preserved': None if plan is None else error != 'original_fit_records_changed',
-        'denied_actions': denied, 'error_code': error}
+        'denied_actions': denied, 'error_code': failure_code if failure_code in SAFE_ERROR_CODES else error,
+        'probe_error_type': failure_type if failure_type in SAFE_ERROR_TYPES else None}
     frozen.setup.write_new(report / 'share_status.json', result)
     print('STATUS:', state); print('Share ONLY:', report / 'share_status.json')
     if os.name == 'nt' and not os.environ.get('CI') and not os.environ.get('GITHUB_ACTIONS'):
@@ -195,8 +207,8 @@ def consent(root, report, plan, release, data, *, confirm=input, identity=frozen
                      'startup_probe_result_scope_invalid')
         verify()
         state = ('libraries_cuda_startup_checked_no_model_fit' if result['status'] == 'ok' else
-                 'startup_blocked_event_recorded_no_model_fit')
-        return summarize(report, plan, state)
+                 'startup_probe_failed_no_model_fit')
+        return summarize(report, plan, state, failure=result)
     except (Exception, KeyboardInterrupt) as exc:
         frozen.setup.write_new(report / 'probe_failure_private.json', {'type': type(exc).__name__, 'error_private': str(exc)})
         return summarize(report, plan, 'startup_probe_stopped_preserve_claim',
@@ -235,7 +247,7 @@ def main(argv=None):
             return 0
         result = consent(root, report, plan, release, data)
         return 0 if result['status'] in ('libraries_cuda_startup_checked_no_model_fit',
-                                       'startup_blocked_event_recorded_no_model_fit') else 1
+                                       'startup_probe_failed_no_model_fit') else 1
     except (Exception, KeyboardInterrupt) as exc:
         if not (report / 'share_status.json').exists():
             frozen.setup.write_new(report / 'preparation_failure_private.json', {'type': type(exc).__name__, 'error_private': str(exc)})

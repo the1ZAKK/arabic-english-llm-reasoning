@@ -236,6 +236,18 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(result['status'], 'startup_probe_stopped_preserve_claim')
         self.assertTrue((self.root / 'probe_claim.json').exists()); self.verify()
 
+    def test_non_audit_import_failure_has_safe_type_without_claiming_a_denied_event(self):
+        def fail_without_denial(*args):
+            return {'status': 'blocked_or_failed', 'model_operations': 0, 'error_type': 'ImportError',
+                    'error_private': 'PRIVATE USER PATH AND MESSAGE'}
+        result = probe.consent(self.root, self.report, self.plan, self.release, self.data,
+            confirm=lambda _: 'AUTHORIZE STARTUP ' + probe.frozen.digest(self.plan)[:12],
+            identity=lambda: 'SYNTHETIC fixture', guard=lambda: None, verify=self.verify, probe=fail_without_denial)
+        self.assertEqual(result['status'], 'startup_probe_failed_no_model_fit')
+        self.assertEqual(result['probe_error_type'], 'ImportError')
+        self.assertFalse(result['denied_actions'])
+        self.assertNotIn('PRIVATE USER', json.dumps(result)); self.verify()
+
 
 if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == '--synthetic-fixture':

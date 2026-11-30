@@ -71,8 +71,9 @@ local. Environment dictionaries are never captured by the recorder.
 
 - `libraries_cuda_startup_checked_no_model_fit`: the exact startup checks passed;
   the denied-event summary can confirm the caller; no model has been tested.
-- `startup_blocked_event_recorded_no_model_fit`: startup remains blocked, with
-  safe event/caller categories for a targeted follow-up.
+- `startup_probe_failed_no_model_fit`: startup failed; safe error types/codes
+  and any denied-event categories support follow-up. A handled process denial
+  is not automatically attributed as the cause of a later failure.
 - `startup_probe_stopped_preserve_claim`: inspect the saved evidence; no retry.
 - `cancelled_zero_import_probes`: no import-probe claim or model operation.
 
