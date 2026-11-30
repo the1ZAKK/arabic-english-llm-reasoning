@@ -1,3 +1,18 @@
+> **v4.9 — 30 November 2026: wording-supported annotation revision.**
+> All eleven uncertain drafts were revisited: one per-capita cost interpretation
+> is resolved and ten remain uncertain. There are 90 complete primary AI drafts,
+> 10 unresolved, four unchanged synthetic controls, 104 traces and 312 AI labels
+> (284 correct / 8 incorrect / 20 uncertain). Independent human labels: zero.
+> Original private drafts and source records are preserved. The new read-only
+> analysis keeps missing-score fallbacks separate from genuine PRM selections.
+> Actual controlled generations 0/96, scoring cells 0/240, authenticated scoring
+> runs zero; all six selector accuracies and differences remain N/A at every K.
+> [Findings](ANNOTATION_AND_EVALUATION_V4_9.md),
+> [sanitized counts](annotation_v4_9/progress.json). Local suite: 960 tests pass;
+> remote Windows/Linux CI is the publication check. Backend completion continues;
+> no old claim, budget, human review or model operation is created by this work.
+> Earlier entries are historical.
+
 > **v4.8 — 30 November 2026 (current): annotation and measured results first.**
 > ArMATH remains 6,000 problems (3,533 source-tagged novel / 2,467 translated).
 > The exact 100-panel was recovered. New private AI work contains 100 primary
