@@ -68,6 +68,7 @@ MODULES = (
     "test_checkpoint_compat_v4_6",
     "test_checkpoint_slices_v4_6_1",
     "test_gpu_fit_v4_7",
+    "test_startup_policy_v4_7_1",
 )
 
 if __name__ == "__main__":

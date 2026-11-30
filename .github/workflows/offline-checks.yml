@@ -23,6 +23,8 @@ on:
       - "scripts/build_checkpoint_slices_windows_v4_6_1.py"
       - "research/checkpoint_slices_v4_6_1/**"
       - "research/gpu_fit_v4_7/**"
+      - "research/gpu_fit_startup_v4_7_1/**"
+      - "scripts/build_startup_probe_windows_v4_7_1.py"
       - "scripts/build_gpu_fit_windows_v4_7.py"
       - "data/armath/**"
       - "research/*.md"
@@ -52,6 +54,8 @@ on:
       - "scripts/build_checkpoint_slices_windows_v4_6_1.py"
       - "research/checkpoint_slices_v4_6_1/**"
       - "research/gpu_fit_v4_7/**"
+      - "research/gpu_fit_startup_v4_7_1/**"
+      - "scripts/build_startup_probe_windows_v4_7_1.py"
       - "scripts/build_gpu_fit_windows_v4_7.py"
       - "data/armath/**"
       - "research/*.md"
@@ -96,6 +100,7 @@ jobs:
             research/checkpoint_compat_v4_6
             research/checkpoint_slices_v4_6_1
             research/gpu_fit_v4_7
+            research/gpu_fit_startup_v4_7_1
             data/armath
       - uses: actions/setup-python@v7.0.0
         with:
@@ -352,6 +357,42 @@ jobs:
         run: python -m unittest discover -s research/prm_arabic_english -p test_checkpoint_slices_v4_6_1.py
       - name: Check one-shot fit consent and synthetic ledger protocol before the full suite
         run: python -B -m unittest discover -s research/prm_arabic_english -p test_gpu_fit_v4_7.py
+      - name: Reproduce pinned Windows startup fallback and deny all processes without models
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_startup_policy_v4_7_1.py
+      - name: Verify native model-free startup CMD hashes and CI import guard
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $launcher = (Resolve-Path research/prm_arabic_english/diagnose_arabicprm_startup_windows_v4_7_1.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher + '.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Startup CMD full-file hash mismatch' }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('arabicprm startup '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_STARTUP_PROBE_VERIFY_ONLY = '1'
+            $verified = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 0 -or -not ($verified -match 'STARTUP CAPSULE VERIFIED:')) { throw 'Startup CMD exact payload did not verify' }
+            $bad = Join-Path $sandbox 'tampered.cmd'
+            $raw = [IO.File]::ReadAllText($launcher)
+            $changed = [regex]::new('(?m)^rem ARABICPRM-STARTUP-PROBE-PAYLOAD [A-Za-z0-9+/]').Replace($raw,'rem ARABICPRM-STARTUP-PROBE-PAYLOAD !',1)
+            [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+            $rejected = @(& cmd.exe /d /c ('"'+$bad+'"') 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($rejected -match 'Startup probe capsule SHA256 mismatch')) { throw 'Tampered startup CMD was not blocked' }
+            Remove-Item Env:ARABICPRM_STARTUP_PROBE_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = @(& cmd.exe /d /c $launcher 2>&1)
+            $blocked | Write-Host
+            if ($LASTEXITCODE -ne 1 -or -not ($blocked -match 'BLOCKED IN CI')) { throw 'Real library probe was not blocked before imports' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'CI probe created research state' }
+            Write-Host 'NATIVE STARTUP CMD VERIFIED: exact hash, tamper rejection, zero real imports/model operations.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_STARTUP_PROBE_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
       - name: Verify native fit CMD hashes and CI execution block without models
         if: runner.os == 'Windows'
         shell: pwsh

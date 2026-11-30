@@ -1,3 +1,13 @@
+> **v4.7.1 — 30 November 2026 (current):** actual local fit failed before
+> model dispatch: 0 reservations/dispatches, intact ledger, worker started but
+> no device report. Its original claim/approval and approved v4.7 release remain
+> unchanged. A [separate startup diagnostic](STARTUP_COMPATIBILITY_V4_7_1.md)
+> reproduces CPython Windows metadata-query denial and uses PermissionError to
+> preserve process denial while allowing native fallback. It adds private caller
+> evidence and offers one separately confirmed, zero-model library/device probe;
+> no fit retry or allowance renewal. Actual laptop startup/fit and human review
+> remain pending. Correct-source Windows/Linux CI is required before delivery.
+
 > **v4.7 — 30 November 2026 (current):** the actual v4.6.1 laptop metadata
 > report resolved the base inspection limit with zero issues and zero model
 > operations. Under explicit engineering delegation, A002/H002 is selected for
