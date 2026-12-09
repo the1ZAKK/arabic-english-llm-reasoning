@@ -22,6 +22,10 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Check only synthetic exact-plan handoff fixtures with existing Python
         run: python -B -m unittest discover -s research/prepared_fit_handoff_v4_9_1 -p test_execute_prepared_fit_v4_9_1.py
+      - name: Exercise actual discovery functions with native Windows PowerShell 5.1 fixture executables
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: '& ./research/prepared_fit_handoff_v4_9_1/test_python_discovery_windows.ps1'
       - name: Parse and block the pasteable block in native Windows PowerShell 5.1
         if: runner.os == 'Windows'
         shell: powershell

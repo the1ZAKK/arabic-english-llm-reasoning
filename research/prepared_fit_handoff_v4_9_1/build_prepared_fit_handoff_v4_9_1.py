@@ -24,6 +24,70 @@ TEMPLATE=r'''& {
         try { return [BitConverter]::ToString($AP_Hash.ComputeHash($AP_Bytes)).Replace('-','').ToLowerInvariant() }
         finally { $AP_Hash.Dispose() }
     }
+    function Test-APExecutablePath([object] $AP_Path) {
+        if ($AP_Path -isnot [string] -or [string]::IsNullOrWhiteSpace($AP_Path) -or
+            $AP_Path -match '[\\/]WindowsApps[\\/]') { return $false }
+        try { return (Test-Path -LiteralPath $AP_Path -PathType Leaf -ErrorAction Stop) }
+        catch { return $false }
+    }
+    function Get-APInterpreterPaths {
+        param(
+            [scriptblock] $AP_CommandResolver = {
+                param([string] $AP_Name)
+                Get-Command -Name $AP_Name -All -CommandType Application -ErrorAction SilentlyContinue
+            },
+            [string[]] $AP_FallbackPaths = @((Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\python.exe'))
+        )
+        $AP_Candidates = New-Object 'System.Collections.Generic.List[string]'
+        try { $AP_Applications = @(& $AP_CommandResolver 'python.exe') } catch { $AP_Applications = @() }
+        foreach ($AP_Application in $AP_Applications) {
+            if ($null -ne $AP_Application -and (Test-APExecutablePath $AP_Application.Source) -and
+                $AP_Candidates -notcontains $AP_Application.Source) { [void]$AP_Candidates.Add($AP_Application.Source) }
+        }
+        foreach ($AP_Path in $AP_FallbackPaths) {
+            if ((Test-APExecutablePath $AP_Path) -and $AP_Candidates -notcontains $AP_Path) { [void]$AP_Candidates.Add($AP_Path) }
+        }
+        try { $AP_Launchers = @(& $AP_CommandResolver 'py.exe') } catch { $AP_Launchers = @() }
+        $AP_SeenLaunchers = New-Object 'System.Collections.Generic.List[string]'
+        foreach ($AP_Launcher in $AP_Launchers) {
+            if ($null -eq $AP_Launcher) { continue }
+            $AP_LauncherPath = $AP_Launcher.Source
+            if (-not (Test-APExecutablePath $AP_LauncherPath) -or $AP_SeenLaunchers -contains $AP_LauncherPath) { continue }
+            [void]$AP_SeenLaunchers.Add($AP_LauncherPath)
+            try {
+                # Optional metadata only. Local error handling never changes the outer Stop policy.
+                $AP_Query = & {
+                    param([string] $AP_Executable)
+                    $ErrorActionPreference = 'Continue'
+                    $AP_Lines = @(& $AP_Executable -0p 2>&1)
+                    [pscustomobject]@{ ExitCode = $LASTEXITCODE; Lines = $AP_Lines }
+                } $AP_LauncherPath
+                if ($AP_Query.ExitCode -ne 0) { continue }
+                foreach ($AP_Line in $AP_Query.Lines) {
+                    if ([string]$AP_Line -match '(?i)([A-Z]:[\\/].+?[\\/]python\.exe)\s*$') {
+                        $AP_Path = $Matches[1]
+                        if ((Test-APExecutablePath $AP_Path) -and $AP_Candidates -notcontains $AP_Path) { [void]$AP_Candidates.Add($AP_Path) }
+                    }
+                }
+            } catch { continue }
+        }
+        return $AP_Candidates.ToArray()
+    }
+    function Find-APBootstrapPython([string[]] $AP_Paths) {
+        foreach ($AP_Path in $AP_Paths) {
+            if (-not (Test-APExecutablePath $AP_Path)) { continue }
+            try {
+                $AP_Query = & {
+                    param([string] $AP_Executable)
+                    $ErrorActionPreference = 'Continue'
+                    $AP_Output = @(& $AP_Executable -I -S -B -c 'import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)' 2>&1)
+                    [pscustomobject]@{ ExitCode = $LASTEXITCODE }
+                } $AP_Path
+                if ($AP_Query.ExitCode -eq 0) { return $AP_Path }
+            } catch { continue }
+        }
+        return $null
+    }
     $AP_CmdHash = '636190fd3958dca895ba850e0af751a08e34e0ec3b88e7f34af983f802c3126f'
     $AP_Cmd = $null
     foreach ($AP_Folder in @((Join-Path $env:USERPROFILE 'Downloads'), (Join-Path $env:USERPROFILE 'Desktop'))) {
@@ -78,21 +142,8 @@ TEMPLATE=r'''& {
     [IO.File]::WriteAllBytes($AP_CapsuleFile, $AP_Capsule)
     [IO.File]::WriteAllBytes($AP_Runner, $AP_Helper)
 
-    $AP_Paths = @(Get-Command python.exe -All -CommandType Application -ErrorAction SilentlyContinue | ForEach-Object { $_.Source })
-    $AP_Paths += Join-Path $env:LOCALAPPDATA 'Programs\Python\Python311\python.exe'
-    $AP_PyLauncher = Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue
-    if ($AP_PyLauncher -and $AP_PyLauncher.Source -notmatch '\\WindowsApps\\') {
-        $AP_Paths += @(& $AP_PyLauncher.Source -0p 2>$null | ForEach-Object {
-            if ($_ -match '(?i)([A-Z]:\\.+?python\.exe)\s*$') { $Matches[1] }
-        })
-    }
-    $AP_Bootstrap = $null
-    foreach ($AP_Path in @($AP_Paths | Select-Object -Unique)) {
-        if ($AP_Path -and $AP_Path -notmatch '\\WindowsApps\\' -and (Test-Path -LiteralPath $AP_Path -PathType Leaf)) {
-            & $AP_Path -I -S -B -c 'import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)'
-            if ($LASTEXITCODE -eq 0) { $AP_Bootstrap = $AP_Path; break }
-        }
-    }
+    $AP_Paths = @(Get-APInterpreterPaths)
+    $AP_Bootstrap = Find-APBootstrapPython -AP_Paths $AP_Paths
     if (-not $AP_Bootstrap) { throw 'No existing Python 3.11+ found. Nothing was installed; stop.' }
     Write-Host 'Inspecting the EXISTING approved plan; no model operation or plan regeneration.'
     $AP_BindingText = @(& $AP_Bootstrap -I -S -B $AP_Runner --inspect-only --capsule $AP_CapsuleFile)
