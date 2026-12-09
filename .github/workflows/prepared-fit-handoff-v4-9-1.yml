@@ -1,0 +1,49 @@
+name: Exact prepared-plan handoff checks
+on:
+  push:
+    branches: [research/arabicprm-v2-production]
+    paths:
+      - 'research/prepared_fit_handoff_v4_9_1/**'
+      - '.github/workflows/prepared-fit-handoff-v4-9-1.yml'
+  pull_request:
+    paths:
+      - 'research/prepared_fit_handoff_v4_9_1/**'
+      - '.github/workflows/prepared-fit-handoff-v4-9-1.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic_handoff:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Check only synthetic exact-plan handoff fixtures with existing Python
+        run: python -B -m unittest discover -s research/prepared_fit_handoff_v4_9_1 -p test_execute_prepared_fit_v4_9_1.py
+      - name: Parse and block the pasteable block in native Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $path = (Resolve-Path research/prepared_fit_handoff_v4_9_1/execute_prepared_fit_windows_v4_9_1.ps1).Path
+          $expected = ((Get-Content -Raw ($path+'.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Handoff script hash differs' }
+          $tokens = $null; $errors = $null
+          [Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors) | Out-Null
+          if ($errors.Count -ne 0) { throw ($errors | Out-String) }
+          $privateRoot = Join-Path $env:RUNNER_TEMP ('handoff guard '+[guid]::NewGuid().ToString('N'))
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:LOCALAPPDATA = $privateRoot
+            $blocked = $false
+            try { & ([scriptblock]::Create([IO.File]::ReadAllText($path))) }
+            catch {
+              if ($_.Exception.Message -notmatch 'PREPARED PLAN EXECUTION BLOCKED IN CI') { throw }
+              $blocked = $true
+            }
+            if (-not $blocked) { throw 'Handoff did not stop before activation' }
+            if (Test-Path -LiteralPath $privateRoot) { throw 'CI handoff created private state' }
+            Write-Host 'NATIVE POWERSHELL 5.1 PARSE AND PRE-EXECUTION GUARD PASSED; ZERO MODEL OPERATIONS.'
+          } finally { $env:LOCALAPPDATA = $oldLocal }
