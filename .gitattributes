@@ -142,3 +142,9 @@ scripts/build_startup_projection_windows_v4_7_2.py -text
 research/checkpoint_backend_v4_9/** -text
 research/prm_arabic_english/review_arabicprm_checkpoint_fit_windows_v4_9.cmd -text whitespace=cr-at-eol
 scripts/build_checkpoint_backend_windows_v4_9.py -text
+
+# Exact approved Windows-wheel CRLF bytes and separate v4.9.1 repair capsule.
+research/checkpoint_wheel_v4_9_1/** -text whitespace=cr-at-eol
+research/prm_arabic_english/prepare_arabicprm_checkpoint_fit_windows_v4_9_1.cmd -text whitespace=cr-at-eol
+scripts/build_checkpoint_wheel_windows_v4_9_1.py -text
+scripts/audit_bnb_wheel_source_v4_9_1.py -text

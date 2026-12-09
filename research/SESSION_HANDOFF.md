@@ -1,3 +1,17 @@
+> **v4.9.1 — 9 December 2026: exact approved-wheel source repair.**
+> The actual bitsandbytes Windows wheel has 1,892-byte CRLF source (SHA256
+> `88f7a4fb…`); v4.9 expected the 1,809-byte Git LF representation (`242b8fed…`).
+> ASTs/statements are identical. The separate fix binds only the verified wheel
+> bytes and preserves the one-assignment in-memory change and all existing guards.
+> The new double-click launcher is preparation-only, reports installed-manifest
+> equality, preserves every old failure and uses the SAME fixed claim namespace.
+> No model operation, approval or budget activation occurs. The immutable v4.9
+> release and checkpoints remain untouched. [Cause, evidence, exact identities
+> and one laptop action](CHECKPOINT_WHEEL_REPAIR_V4_9_1.md). The full test scope is
+> 1,011 tests plus actual-wheel auditing and native Windows launcher guards;
+> remote Windows/Linux CI gates delivery. Annotation/scoring counts are unchanged.
+> Earlier entries below are historical.
+
 > **v4.9 checkpoint backend — bounded local fit handoff prepared.**
 > The separately versioned loader reuses strict verified `.bin`/`.pt` head loading,
 > exact A002/H002 development selection (lineage unverified), and the evidenced

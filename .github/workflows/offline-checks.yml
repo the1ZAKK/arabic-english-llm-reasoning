@@ -26,6 +26,9 @@ on:
       - "research/gpu_fit_startup_v4_7_1/**"
       - "research/gpu_fit_startup_v4_7_2/**"
       - "research/checkpoint_backend_v4_9/**"
+      - "research/checkpoint_wheel_v4_9_1/**"
+      - "scripts/build_checkpoint_wheel_windows_v4_9_1.py"
+      - "scripts/audit_bnb_wheel_source_v4_9_1.py"
       - "scripts/build_checkpoint_backend_windows_v4_9.py"
       - "scripts/build_startup_projection_windows_v4_7_2.py"
       - "scripts/build_startup_probe_windows_v4_7_1.py"
@@ -61,6 +64,9 @@ on:
       - "research/gpu_fit_startup_v4_7_1/**"
       - "research/gpu_fit_startup_v4_7_2/**"
       - "research/checkpoint_backend_v4_9/**"
+      - "research/checkpoint_wheel_v4_9_1/**"
+      - "scripts/build_checkpoint_wheel_windows_v4_9_1.py"
+      - "scripts/audit_bnb_wheel_source_v4_9_1.py"
       - "scripts/build_checkpoint_backend_windows_v4_9.py"
       - "scripts/build_startup_projection_windows_v4_7_2.py"
       - "scripts/build_startup_probe_windows_v4_7_1.py"
@@ -111,6 +117,7 @@ jobs:
             research/gpu_fit_startup_v4_7_1
             research/gpu_fit_startup_v4_7_2
             research/checkpoint_backend_v4_9
+            research/checkpoint_wheel_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
         with:
@@ -471,6 +478,43 @@ jobs:
           } finally {
             $env:LOCALAPPDATA = $oldLocal
             Remove-Item Env:ARABICPRM_CHECKPOINT_FIT_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
+      - name: Reproduce actual approved Windows-wheel bytes and RECORD without installing packages
+        run: python -B scripts/audit_bnb_wheel_source_v4_9_1.py --download-approved-wheel --output-dir "${{ runner.temp }}/arabicprm-approved-wheel-v491"
+      - name: Test exact wheel source and repaired preparation with no models
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_checkpoint_wheel_v4_9_1.py
+      - name: Verify native v4.9.1 preparation-only CMD hash, tamper rejection and CI guard
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $launcher = (Resolve-Path research/prm_arabic_english/prepare_arabicprm_checkpoint_fit_windows_v4_9_1.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher + '.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Wheel preparation CMD full-file hash mismatch' }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('arabicprm wheel prep '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_WHEEL_PREP_VERIFY_ONLY = '1'
+            $verified = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 0 -or -not ($verified -match 'WHEEL PREPARATION CAPSULE VERIFIED:')) { throw 'Wheel preparation payload did not verify' }
+            $bad = Join-Path $sandbox 'tampered.cmd'
+            $raw = [IO.File]::ReadAllText($launcher)
+            $changed = [regex]::new('(?m)^rem ARABICPRM-WHEEL-PREP-PAYLOAD [A-Za-z0-9+/]').Replace($raw,'rem ARABICPRM-WHEEL-PREP-PAYLOAD !',1)
+            [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+            $rejected = @(& cmd.exe /d /c ('"'+$bad+'"') 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($rejected -match 'Wheel preparation capsule SHA256 mismatch')) { throw 'Tampered wheel preparation CMD was not blocked' }
+            Remove-Item Env:ARABICPRM_WHEEL_PREP_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($blocked -match 'BLOCKED IN CI')) { throw 'Real preparation was not blocked before imports or state creation' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'CI preparation created research state' }
+            Write-Host 'NATIVE WHEEL PREPARATION VERIFIED: exact bytes, tamper rejection, zero model operations or approvals.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_WHEEL_PREP_VERIFY_ONLY -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0

@@ -1,0 +1,35 @@
+{
+  "approved_lock_sha256": "572cfb6922df24b9eefd9f3be477ba0966238f1d70bedd68dca4e43142e7e994",
+  "comparison_only_normalization": true,
+  "git_comparison": {
+    "bare_lf_count": 83,
+    "bytes": 1809,
+    "crlf_count": 0,
+    "identical_AST": true,
+    "identical_after_crlf_to_lf_comparison": true,
+    "revision": "b48ecdb3c7fe7bc0c467a015177258b35dfbc3ce",
+    "sha256": "242b8fed686cc3a2d52b0b2e86b321d5540ee3932ae02dbb739c5c23dca5edf3"
+  },
+  "member": {
+    "bare_lf_count": 0,
+    "bytes": 1892,
+    "crlf_count": 83,
+    "path": "bitsandbytes/backends/utils.py",
+    "record_hash": "sha256=iPek-zYkYzZ0ZqH5_BRWIX2Hm-OV7KZqLuKt4p21FlY",
+    "record_size": "1892",
+    "sha256": "88f7a4fb362463367466a1f9fc1456217d879be395eca66a2ee2ade29db51656",
+    "utf8_bom": false
+  },
+  "model_operations": 0,
+  "packages_installed_or_modified": false,
+  "runtime_accepts_normalized_or_arbitrary_source": false,
+  "schema": "arabicprm-approved-wheel-source-evidence-v4.9.1",
+  "wheel": {
+    "download_bytes": 58992447,
+    "filename": "bitsandbytes-0.48.2-py3-none-win_amd64.whl",
+    "name": "bitsandbytes",
+    "sha256": "a048c285eb6ff53a8d189880e9dfa421d2bfb54e8cab263311757cf5b742d865",
+    "url": "https://files.pythonhosted.org/packages/17/2d/309b3ba276d1fe5f3db4fb5e0a6926d10654656cdbfe49881aa95f4cfcc2/bitsandbytes-0.48.2-py3-none-win_amd64.whl",
+    "version": "0.48.2"
+  }
+}
