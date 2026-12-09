@@ -537,6 +537,16 @@ jobs:
         shell: powershell
         run: |
           if ($PSVersionTable.PSVersion.ToString() -notmatch '^5\.1\.') { throw 'Native PowerShell 5.1 required' }
+          $ErrorActionPreference = 'Stop'
+          function Invoke-APClaimFixture([string] $Path) {
+            & {
+              param([string] $Executable)
+              # Expected negative-test stderr is data in this child scope only.
+              $ErrorActionPreference = 'Continue'
+              $lines = @(& cmd.exe /d /c ('"'+$Executable+'"') 2>&1)
+              [pscustomobject]@{ Code=$LASTEXITCODE; Text=$lines }
+            } $Path
+          }
           $launcher = (Resolve-Path research/checkpoint_claim_v4_9_2/prepare_arabicprm_checkpoint_fit_windows_v4_9_2.cmd).Path
           $expected = ((Get-Content -Raw ($launcher+'.sha256')) -split '\s+')[0]
           if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Claim preparation full-file hash differs' }
@@ -548,22 +558,23 @@ jobs:
           $oldLocal = $env:LOCALAPPDATA
           try {
             $env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY = '1'
-            $good = @(& cmd.exe /d /c $launcher 2>&1)
-            if ($LASTEXITCODE -ne 0 -or -not ($good -match 'CLAIM PREPARATION CAPSULE VERIFIED:')) { throw 'New preparation capsule did not verify' }
+            $good = Invoke-APClaimFixture $launcher
+            if ($good.Code -ne 0 -or -not ($good.Text -match 'CLAIM PREPARATION CAPSULE VERIFIED:')) { throw 'New preparation capsule did not verify' }
             foreach ($marker in @('PS','CAPSULE')) {
               $bad = Join-Path $sandbox ('tampered '+$marker+'.cmd')
               $raw = [IO.File]::ReadAllText($launcher)
               $pattern = '(?m)^rem ARABICPRM-CLAIM-'+$marker+' [A-Za-z0-9+/]'
               $changed = [regex]::new($pattern).Replace($raw,('rem ARABICPRM-CLAIM-'+$marker+' !'),1)
               [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
-              $rejected = @(& cmd.exe /d /c ('"'+$bad+'"') 2>&1)
-              if ($LASTEXITCODE -ne 1 -or -not ($rejected -match 'SHA256 mismatch')) { throw 'Tampered claim preparation was not rejected' }
+              $rejected = Invoke-APClaimFixture $bad
+              if ($rejected.Code -ne 1 -or -not ($rejected.Text -match 'SHA256 mismatch')) { throw 'Tampered claim preparation was not rejected' }
             }
             Remove-Item Env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY
             $env:LOCALAPPDATA = $sandbox
-            $blocked = @(& cmd.exe /d /c $launcher 2>&1)
-            if ($LASTEXITCODE -ne 1 -or -not ($blocked -match 'BLOCKED IN CI')) { throw 'Native preparation crossed CI boundary' }
+            $blocked = Invoke-APClaimFixture $launcher
+            if ($blocked.Code -ne 1 -or -not ($blocked.Text -match 'BLOCKED IN CI')) { throw 'Native preparation crossed CI boundary' }
             if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'Native CI preparation created research state' }
+            if ($ErrorActionPreference -ne 'Stop') { throw 'Fixture changed outer error policy' }
             Write-Host 'NATIVE CLAIM REPAIR PREPARATION PASSED: PS5.1 parse, exact hashes, both tamper guards, zero model operations.'
           } finally {
             $env:LOCALAPPDATA = $oldLocal
