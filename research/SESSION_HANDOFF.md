@@ -1,3 +1,15 @@
+> **v4.9.2 — 10 December 2026: strict claim-contract repair.**
+> The closed v4.9.1 controller emitted a `v4.9.1` claim while its worker required
+> `v4.9`, rejecting startup before reservations. The reported failure has zero
+> operations and an intact ledger; its private log still needs local verification.
+> A separate repair shares one strict contract between controller and worker,
+> with real controller-to-worker model-free regressions. All old releases and
+> claims remain unchanged and closed. The new launcher is preparation-only;
+> its new exact plan/release require separate authorization before any fit.
+> [Cause, identities, evidence and smallest handoff](CHECKPOINT_CLAIM_REPAIR_V4_9_2.md).
+> Annotation and controlled evaluation counts are unchanged; no model operation
+> or active allowance is created by this milestone. Earlier entries are historical.
+
 > **v4.9.1 — 9 December 2026: exact approved-wheel source repair.**
 > The actual bitsandbytes Windows wheel has 1,892-byte CRLF source (SHA256
 > `88f7a4fb…`); v4.9 expected the 1,809-byte Git LF representation (`242b8fed…`).

@@ -74,6 +74,7 @@ MODULES = (
     "test_development_progress_v4_9",
     "test_checkpoint_backend_v4_9",
     "test_checkpoint_wheel_v4_9_1",
+    "test_checkpoint_claim_v4_9_2",
 )
 
 if __name__ == "__main__":

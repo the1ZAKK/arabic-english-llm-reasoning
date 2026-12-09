@@ -27,6 +27,9 @@ on:
       - "research/gpu_fit_startup_v4_7_2/**"
       - "research/checkpoint_backend_v4_9/**"
       - "research/checkpoint_wheel_v4_9_1/**"
+      - "research/checkpoint_claim_v4_9_2/**"
+      - "research/prepared_fit_handoff_v4_9_1/**"
+      - "scripts/build_checkpoint_claim_windows_v4_9_2.py"
       - "scripts/build_checkpoint_wheel_windows_v4_9_1.py"
       - "scripts/audit_bnb_wheel_source_v4_9_1.py"
       - "scripts/build_checkpoint_backend_windows_v4_9.py"
@@ -65,6 +68,9 @@ on:
       - "research/gpu_fit_startup_v4_7_2/**"
       - "research/checkpoint_backend_v4_9/**"
       - "research/checkpoint_wheel_v4_9_1/**"
+      - "research/checkpoint_claim_v4_9_2/**"
+      - "research/prepared_fit_handoff_v4_9_1/**"
+      - "scripts/build_checkpoint_claim_windows_v4_9_2.py"
       - "scripts/build_checkpoint_wheel_windows_v4_9_1.py"
       - "scripts/audit_bnb_wheel_source_v4_9_1.py"
       - "scripts/build_checkpoint_backend_windows_v4_9.py"
@@ -118,6 +124,8 @@ jobs:
             research/gpu_fit_startup_v4_7_2
             research/checkpoint_backend_v4_9
             research/checkpoint_wheel_v4_9_1
+            research/checkpoint_claim_v4_9_2
+            research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
         with:
@@ -515,6 +523,51 @@ jobs:
           } finally {
             $env:LOCALAPPDATA = $oldLocal
             Remove-Item Env:ARABICPRM_WHEEL_PREP_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
+      - name: Test actual controller-to-worker claim startup without models
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_checkpoint_claim_v4_9_2.py
+      - name: Recheck launcher discovery in native PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: '& ./research/prepared_fit_handoff_v4_9_1/test_python_discovery_windows.ps1'
+      - name: Verify native v4.9.2 preparation hashes, both tamper guards and zero-operation CI stop
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.ToString() -notmatch '^5\.1\.') { throw 'Native PowerShell 5.1 required' }
+          $launcher = (Resolve-Path research/checkpoint_claim_v4_9_2/prepare_arabicprm_checkpoint_fit_windows_v4_9_2.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher+'.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Claim preparation full-file hash differs' }
+          $tokens = $null; $errors = $null
+          [Management.Automation.Language.Parser]::ParseFile((Resolve-Path research/checkpoint_claim_v4_9_2/prepare_fit_windows_v4_9_2.ps1).Path,[ref]$tokens,[ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('claim repair fixtures '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY = '1'
+            $good = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 0 -or -not ($good -match 'CLAIM PREPARATION CAPSULE VERIFIED:')) { throw 'New preparation capsule did not verify' }
+            foreach ($marker in @('PS','CAPSULE')) {
+              $bad = Join-Path $sandbox ('tampered '+$marker+'.cmd')
+              $raw = [IO.File]::ReadAllText($launcher)
+              $pattern = '(?m)^rem ARABICPRM-CLAIM-'+$marker+' [A-Za-z0-9+/]'
+              $changed = [regex]::new($pattern).Replace($raw,('rem ARABICPRM-CLAIM-'+$marker+' !'),1)
+              [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+              $rejected = @(& cmd.exe /d /c ('"'+$bad+'"') 2>&1)
+              if ($LASTEXITCODE -ne 1 -or -not ($rejected -match 'SHA256 mismatch')) { throw 'Tampered claim preparation was not rejected' }
+            }
+            Remove-Item Env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = @(& cmd.exe /d /c $launcher 2>&1)
+            if ($LASTEXITCODE -ne 1 -or -not ($blocked -match 'BLOCKED IN CI')) { throw 'Native preparation crossed CI boundary' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'Native CI preparation created research state' }
+            Write-Host 'NATIVE CLAIM REPAIR PREPARATION PASSED: PS5.1 parse, exact hashes, both tamper guards, zero model operations.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0
