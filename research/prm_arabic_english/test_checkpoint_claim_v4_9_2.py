@@ -69,7 +69,7 @@ class ClaimIntegrationTests(unittest.TestCase):
     def startup(self,token=None):
         # No guard is weakened: call the real model-free boundary used by worker.main.
         # Only ML artifact verification is substituted for synthetic file fixtures.
-        with patch.object(fit.frozen,'verify_models'),patch.object(fit.frozen,'verify_environment'):
+        with patch.object(fit.frozen,'verify_models'):
             return worker.validate_startup(self.report,self.token if token is None else token)
 
     def check_old(self):
@@ -95,7 +95,9 @@ class ClaimIntegrationTests(unittest.TestCase):
     def test_real_controller_claim_passes_real_worker_startup_without_model_imports_or_writes(self):
         self.actual_claim();before=fit.setup.environment_files(self.root)
         with patch.dict(sys.modules,{n:None for n in ('torch','transformers','peft','bitsandbytes')}), \
-             patch.object(fit.backend,'Engine',side_effect=AssertionError('model construction')):
+             patch.object(fit.backend,'Engine',side_effect=AssertionError('model construction')), \
+             patch.object(fit.frozen,'verify_environment',side_effect=AssertionError('controller-only metadata probe')), \
+             patch.object(subprocess,'Popen',side_effect=AssertionError('unexpected child process')):
             self.assertEqual(self.startup(),self.plan)
         self.assertEqual(before,fit.setup.environment_files(self.root))
         self.assertEqual(fit.Ledger(self.report/'ledger',self.plan).read(),[]);self.check_old()

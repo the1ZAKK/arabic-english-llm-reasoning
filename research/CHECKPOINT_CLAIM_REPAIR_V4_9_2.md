@@ -25,8 +25,8 @@ contract, a separately versioned controller and a worker startup-validation
 function used by the real worker before guard installation or engine
 construction. It accepts one schema only, exact keys and exact plan, approval,
 report and parent identities. Legacy schemas, extra/missing fields, changed
-claims, mismatched sessions and nonempty ledgers are rejected. It also rechecks
-the original environment before runtime startup. The A002/H002 loader, saved
+claims, mismatched sessions and nonempty ledgers are rejected. The controller retains its original environment checks; worker claim validation
+adds no extra environment-probe subprocess. The A002/H002 loader, saved
 reward-head restoration, NF4 settings, source projection, operation ledger,
 process/network denials, token lengths, timeout and seven-operation protocol
 remain unchanged.
@@ -52,8 +52,8 @@ with zero reservations, also stays closed.
 | --- | --- |
 | Closed v4.9.1 plan | `6147edb6e3c842f67a01463d0b23c061f1c5fa60ba370bba650583ef8e09c60a` |
 | Closed v4.9.1 release | `c5e93b9872b13053b217c8dc20813081b4cf2538a3256184b69c510910fa2628` |
-| New v4.9.2 release | `e3d6c752b320272bbf8cb26be49ad3ca4ba7037ddc0b0ead3daeeadf6b56b570` |
-| New preparation CMD | `5116455aabbe1481754d1432f20fc1194d3f34b4bdd5161886fc27007be0fd90` |
+| New v4.9.2 release | `27ff7bfc1b1b61288d740dca2d0e1c210015921904de4250faed6fd876d33f88` |
+| New preparation CMD | `6b302e80e1534ec87f3983c3b6011d663a3a61ffcaf4497ac163c871bad3a533` |
 
 The new plan identity is **not yet known**; only the real laptop can bind its
 closed-failure snapshot. Run the [preparation-only launcher](checkpoint_claim_v4_9_2/README.md)

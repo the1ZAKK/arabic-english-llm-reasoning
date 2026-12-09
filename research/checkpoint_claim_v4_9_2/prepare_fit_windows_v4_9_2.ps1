@@ -7,7 +7,7 @@
     $AP_Hash = [Security.Cryptography.SHA256]::Create()
     try { $AP_Actual = [BitConverter]::ToString($AP_Hash.ComputeHash($AP_Bytes)).Replace('-','').ToLowerInvariant() }
     finally { $AP_Hash.Dispose() }
-    if ($AP_Actual -cne 'f10c17917db70d0cbbeadb95e554d376328c373cceb76a60325f88076d09ac85') { throw 'Claim repair capsule SHA256 mismatch; nothing executed.' }
+    if ($AP_Actual -cne 'ec8f69159bbe6d16d88cdf4f4c3d8c97f8138477d298d7b0147b7628ff5a2783') { throw 'Claim repair capsule SHA256 mismatch; nothing executed.' }
     if ($env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY -eq '1') {
         Write-Host 'CLAIM PREPARATION CAPSULE VERIFIED: exact bytes; zero model operations.'
         return

@@ -24,7 +24,6 @@ def validate_startup(report,token):
         'new_worker_session_invalid')
     fit.check(fit.Ledger(report/'ledger',plan).read()==[],'worker_startup_requires_unspent_claim')
     fit.verify_original(plan['context_private'])
-    fit.frozen.verify_environment(plan['runtime_private'])
     fit.frozen.verify_models(plan['models_private'])
     return plan
 

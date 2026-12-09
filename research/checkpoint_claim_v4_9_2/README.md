@@ -20,9 +20,9 @@ ledgers and logs stay local. Expected preparation status is
 reservations, and `previous_worker_claim_mismatch_observed: true`.
 
 The new release is
-`e3d6c752b320272bbf8cb26be49ad3ca4ba7037ddc0b0ead3daeeadf6b56b570`.
+`27ff7bfc1b1b61288d740dca2d0e1c210015921904de4250faed6fd876d33f88`.
 The complete preparation CMD SHA256 is
-`5116455aabbe1481754d1432f20fc1194d3f34b4bdd5161886fc27007be0fd90`.
+`6b302e80e1534ec87f3983c3b6011d663a3a61ffcaf4497ac163c871bad3a533`.
 Both embedded PowerShell and source capsule hashes are verified before use.
 Python discovery reuses the native PowerShell 5.1-tested scalar-path functions.
 No dependency/model download, package edit or reinstall is involved.
