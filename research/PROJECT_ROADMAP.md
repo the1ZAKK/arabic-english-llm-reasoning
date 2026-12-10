@@ -1,3 +1,17 @@
+> **v4.10 — 10 December 2026: Arabic annotation and actual evaluation counts.**
+> Original private annotations recovered and hash-verified. Twelve AI solutions
+> gained explicit intermediate steps; 90 primary drafts remain complete and ten
+> partial/unresolved without new evidence. There are 339 AI labels (311 correct,
+> 8 synthetic incorrect, 20 uncertain), 104 traces, and zero independent human
+> labels. Full source-tagged pool: 3,533; 3,433 outside the panel are unstarted.
+> Actual controlled observations remain 0/96 generations, 0/240 scoring cells and
+> zero completed PRM scoring runs; all selector accuracies/differences are N/A.
+> The actual latest fit completed tokenizer loading, then failed base loading
+> after two reservations. Its claim remains closed. Generic checkpoint OSError
+> does not establish corruption, TensorFlow format or insufficient memory.
+> [Counts, annotation work, baselines and supervisor update](ARABIC_ANNOTATION_AND_EVALUATION_V4_10.md).
+> No new model operation, active budget, training or human approval was created.
+
 > **v4.9.2 — 10 December 2026: strict claim-contract repair.**
 > The closed v4.9.1 controller emitted a `v4.9.1` claim while its worker required
 > `v4.9`, rejecting startup before reservations. The reported failure has zero
