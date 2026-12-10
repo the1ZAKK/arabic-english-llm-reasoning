@@ -1,4 +1,20 @@
+## 10 December 2026 — retained base-load evidence, zero retry
+
+Annotation milestone `7c8d513` passed Windows/Linux CI run `48496462880`.
+The new [read-only retained-error inspector](fit_failure_v4_10/README.md)
+checks actual closed v4.9.2 claims, historical snapshots and the two spent
+reservations before inspecting existing error/denial records. It loads no
+models, imports no ML libraries and creates no allowance or replacement
+claim. Generic checkpoint OSError remains non-diagnostic; if the cause was
+not retained, a future instrumented load requires a new scoped release and
+authorization. The old fit stays closed. Annotation remains 90 complete /
+10 partial primary drafts, 339 AI labels including separate controls,
+zero independent human labels. Evaluation remains 0/96 generation, 0/240
+scoring and zero completed PRM scoring runs. See the
+[measured report](ARABIC_ANNOTATION_AND_EVALUATION_V4_10.md).
+
 > **v4.10 — 10 December 2026: Arabic annotation and actual evaluation counts.**
+
 > Original private annotations recovered and hash-verified. Twelve AI solutions
 > gained explicit intermediate steps; 90 primary drafts remain complete and ten
 > partial/unresolved without new evidence. There are 339 AI labels (311 correct,

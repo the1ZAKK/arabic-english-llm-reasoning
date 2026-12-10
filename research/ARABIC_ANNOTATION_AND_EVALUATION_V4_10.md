@@ -92,14 +92,25 @@ The retained screenshot shows a generic `OSError` from checkpoint loading. The
 wraps broad load exceptions in that message after a text-probe failure. Its
 TensorFlow suggestion does not establish TensorFlow format, file corruption,
 or memory exhaustion. The frozen worker serialized only exception type/text,
-not the Python cause/context graph. Inspect retained private logs and denial
-records first. If the underlying exception was not retained, capture it during
-a separately authorized, explicitly bounded diagnostic; never replay this claim.
+not the Python cause/context graph. The [single read-only Windows inspector](fit_failure_v4_10/README.md) validates
+the closed claim and two-charge ledger, then examines retained private logs and
+denial records. It creates only a new sanitized report and never loads a model
+or retries this fit. If the underlying exception was not retained, capture it
+during a separately authorized, explicitly bounded diagnostic; never replay
+this claim. A tested passive cause/context recorder is available for such a
+future release but is not wired into any model execution path.
 
 No current authorization covers the frozen 96-generation/240-scoring experiment.
 A validated loading path and separately scoped execution authorization are still
 needed before actual generation/scoring. Independent Arabic reviewers can work
 on the existing panel in parallel; no full-dataset manual-review gate is added.
+
+## Verification
+
+The annotation milestone [`7c8d513`](https://github.com/the1ZAKK/arabic-english-llm-reasoning/commit/7c8d51352dd49356d51b1efda942ce485ecb396c)
+passed [Windows and Linux CI](https://github.com/the1ZAKK/arabic-english-llm-reasoning/actions/runs/48496462880).
+Software tests establish accounting, integrity and implementation behavior;
+they are not additional annotations, model observations or accuracy evidence.
 
 ## Concise supervisor update
 

@@ -28,6 +28,8 @@ on:
       - "research/checkpoint_backend_v4_9/**"
       - "research/checkpoint_wheel_v4_9_1/**"
       - "research/checkpoint_claim_v4_9_2/**"
+      - "research/fit_failure_v4_10/**"
+      - "scripts/build_fit_failure_inspector_windows_v4_10.py"
       - "research/prepared_fit_handoff_v4_9_1/**"
       - "scripts/build_checkpoint_claim_windows_v4_9_2.py"
       - "scripts/build_checkpoint_wheel_windows_v4_9_1.py"
@@ -69,6 +71,8 @@ on:
       - "research/checkpoint_backend_v4_9/**"
       - "research/checkpoint_wheel_v4_9_1/**"
       - "research/checkpoint_claim_v4_9_2/**"
+      - "research/fit_failure_v4_10/**"
+      - "scripts/build_fit_failure_inspector_windows_v4_10.py"
       - "research/prepared_fit_handoff_v4_9_1/**"
       - "scripts/build_checkpoint_claim_windows_v4_9_2.py"
       - "scripts/build_checkpoint_wheel_windows_v4_9_1.py"
@@ -125,6 +129,7 @@ jobs:
             research/checkpoint_backend_v4_9
             research/checkpoint_wheel_v4_9_1
             research/checkpoint_claim_v4_9_2
+            research/fit_failure_v4_10
             research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
@@ -579,6 +584,58 @@ jobs:
           } finally {
             $env:LOCALAPPDATA = $oldLocal
             Remove-Item Env:ARABICPRM_CLAIM_PREP_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
+      - name: Test retained loader-error review using synthetic exceptions and closed ledgers only
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_fit_failure_evidence_v4_10.py
+      - name: Verify read-only retained-error CMD hashes, both tamper guards and zero-operation CI stop
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.ToString() -notmatch '^5\.1\.') { throw 'Native PowerShell 5.1 required' }
+          $ErrorActionPreference = 'Stop'
+          function Invoke-APErrorFixture([string] $Path) {
+            & {
+              param([string] $Executable)
+              # Expected negative-test stderr is data in this child scope only.
+              $ErrorActionPreference = 'Continue'
+              $lines = @(& cmd.exe /d /c ('"'+$Executable+'"') 2>&1)
+              [pscustomobject]@{ Code=$LASTEXITCODE; Text=$lines }
+            } $Path
+          }
+          $launcher = (Resolve-Path research/fit_failure_v4_10/inspect_arabicprm_fit_failure_windows_v4_10.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher+'.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Retained-error CMD full-file hash differs' }
+          $tokens = $null; $errors = $null
+          [Management.Automation.Language.Parser]::ParseFile((Resolve-Path research/fit_failure_v4_10/inspect_fit_failure_windows_v4_10.ps1).Path,[ref]$tokens,[ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('retained error fixtures '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_FIT_ERROR_VERIFY_ONLY = '1'
+            $good = Invoke-APErrorFixture $launcher
+            if ($good.Code -ne 0 -or -not ($good.Text -match 'READONLY ERROR CAPSULE VERIFIED:')) { throw 'Read-only error capsule did not verify' }
+            foreach ($marker in @('PS','CAPSULE')) {
+              $bad = Join-Path $sandbox ('tampered '+$marker+'.cmd')
+              $raw = [IO.File]::ReadAllText($launcher)
+              $pattern = '(?m)^rem ARABICPRM-ERROR-'+$marker+' [A-Za-z0-9+/]'
+              $changed = [regex]::new($pattern).Replace($raw,('rem ARABICPRM-ERROR-'+$marker+' !'),1)
+              [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+              $rejected = Invoke-APErrorFixture $bad
+              if ($rejected.Code -ne 1 -or -not ($rejected.Text -match 'SHA256 mismatch')) { throw 'Tampered read-only error CMD was not rejected' }
+            }
+            Remove-Item Env:ARABICPRM_FIT_ERROR_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = Invoke-APErrorFixture $launcher
+            if ($blocked.Code -ne 1 -or -not ($blocked.Text -match 'BLOCKED IN CI')) { throw 'Read-only error inspector crossed CI boundary' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'Read-only CI error review created research state' }
+            if ($ErrorActionPreference -ne 'Stop') { throw 'Fixture changed outer error policy' }
+            Write-Host 'NATIVE READONLY ERROR REVIEW PASSED: PS5.1 parse, exact hashes, both tamper guards, zero model operations.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_FIT_ERROR_VERIFY_ONLY -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0
