@@ -43,6 +43,7 @@ on:
       - "research/*.md"
       - "research/RECOVERY_V2_EVIDENCE.json"
       - "scripts/check_reproducibility.py"
+      - "scripts/check_synthetic_loader_v4_11.py"
       - "scripts/build_windows_clean_development.py"
       - ".github/workflows/offline-checks.yml"
   pull_request:
@@ -87,6 +88,7 @@ on:
       - "research/*.md"
       - "research/RECOVERY_V2_EVIDENCE.json"
       - "scripts/check_reproducibility.py"
+      - "scripts/check_synthetic_loader_v4_11.py"
       - "scripts/build_windows_clean_development.py"
       - ".github/workflows/offline-checks.yml"
   workflow_dispatch:
@@ -1120,3 +1122,49 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+
+  synthetic-cpu-loader:
+    name: Synthetic CPU loader (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            scripts
+            model_utils
+            research/prm_arabic_english
+            research/runtime_recovery_v4_3
+            research/runtime_setup_v4_5
+            research/checkpoint_compat_v4_6
+            research/checkpoint_slices_v4_6_1
+            research/gpu_fit_v4_7
+            research/gpu_fit_startup_v4_7_1
+            research/gpu_fit_startup_v4_7_2
+            research/checkpoint_backend_v4_9
+            research/checkpoint_wheel_v4_9_1
+            research/checkpoint_claim_v4_9_2
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Install isolated CPU test dependencies from official package sources; no model weights
+        run: |
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+          python -m pip install --only-binary=:all: --index-url https://pypi.org/simple transformers==4.57.3 accelerate==1.11.0 numpy==2.2.6 safetensors==0.6.2 tokenizers==0.22.1 huggingface-hub==0.36.0 packaging==25.0
+      - name: Test actual pinned loader and unchanged guards with tiny synthetic CPU checkpoints only
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          CUDA_VISIBLE_DEVICES: ""
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python -B scripts/check_synthetic_loader_v4_11.py --output-dir "${{ runner.temp }}/arabicprm-synthetic-loader-v411"
+      - name: Retain only synthetic summary; never laptop logs or model outputs
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: synthetic-loader-summary-${{ matrix.os }}
+          path: ${{ runner.temp }}/arabicprm-synthetic-loader-v411/summary.json
+          if-no-files-found: error

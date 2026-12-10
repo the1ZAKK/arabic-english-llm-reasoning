@@ -1,3 +1,25 @@
+## v4.11 — fifty additional Arabic drafts, 10 December 2026
+
+Selection was frozen before annotation at `de3ffc06335436fec6bcd2f49d66e128cd305283`.
+The fifty previously unstarted development-only native-tagged cases now have
+43 complete and seven partial AI drafts, 119 new AI-labelled steps and 93 exact
+arithmetic checks. No difficult case was replaced and no future-test reservation
+was borrowed. Combined: 150 primary traces, 133 complete / 17 partial; four
+unchanged controls; 458 total AI labels (423 correct, eight synthetic incorrect,
+27 uncertain). Independent human labels remain zero. Outside this scope, 3,383
+native-tagged candidates are unstarted. The private packet preserves prior drafts
+and ledger entries; only sanitized counts and identities are public.
+
+Controlled evaluation remains 0/96 generations, 0/240 scoring cells and zero
+completed PRM scoring runs. All baseline accuracies and paired differences are
+N/A, not zero-percent accuracy. The two-reservation failed fit stays closed.
+Process/socket denials are clues; the underlying exception was not retained.
+Initial tiny CPU checkpoint loads passed with the existing guards, without any
+real model checkpoint, forward, generation or scoring. Continue the exact loader
+investigation and bounded cause-capture handoff; no new experiment budget exists.
+See [actual annotations and evaluation counts](ARABIC_ANNOTATION_AND_EVALUATION_V4_11.md)
+and [sanitized annotation evidence](annotation_v4_11/progress.json).
+
 ## 10 December 2026 — retained base-load evidence, zero retry
 
 Annotation milestone `7c8d513` passed Windows/Linux CI run `48496462880`.
