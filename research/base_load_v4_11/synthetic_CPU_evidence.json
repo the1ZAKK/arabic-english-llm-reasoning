@@ -1,0 +1,194 @@
+{
+  "commit": "bd58e3aea4034db647cfa49d4335bdc59a39319b",
+  "kind": "actual_cross_platform_synthetic_CPU_evidence_v4_11",
+  "laptop_root_cause_established": false,
+  "platforms": {
+    "linux": {
+      "artifact_id": 16385048230,
+      "summary": {
+        "cases": [
+          {
+            "case": "plain_cpu",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_cpu",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "plain_meta",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_meta",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "plain_auto",
+            "denied_events": [],
+            "details": {
+              "all_CPU": true,
+              "parameters": 944
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_auto",
+            "denied_events": [],
+            "details": {
+              "all_CPU": true,
+              "parameters": 944
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_injected_bind",
+            "denied_events": [
+              "socket.bind"
+            ],
+            "error_types": [
+              "OSError",
+              "UnicodeDecodeError",
+              "RuntimeError"
+            ],
+            "generic_wrapper": true,
+            "injected_denial_captured": true,
+            "private_graph_present": true,
+            "status": "failed"
+          }
+        ],
+        "checkpoint_bytes": 9073,
+        "controlled_generation_requests": 0,
+        "controlled_scoring_cells": 0,
+        "kind": "pinned_synthetic_CPU_loader_checks_v4_11",
+        "laptop_root_cause_established": false,
+        "model_forwards": 0,
+        "platform": "linux",
+        "python": "3.11.18",
+        "real_model_checkpoints_read": 0,
+        "synthetic_parameters": 944,
+        "torch": "2.8.0+cpu",
+        "torch_serialization_source_sha256": "b50f806f9aee71df8c412db95332218deca1ebcb74e694d3e5241da8eefc056c",
+        "transformers": "4.57.3",
+        "transformers_loader_source_sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d"
+      },
+      "zip_sha256": "eb965175e8cc3667c7b3eec3b64478fd4706a44c0ab10bdeb14aca077835517b"
+    },
+    "windows": {
+      "artifact_id": 16384954439,
+      "summary": {
+        "cases": [
+          {
+            "case": "plain_cpu",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_cpu",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "plain_meta",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_meta",
+            "denied_events": [],
+            "details": {
+              "state_keys": 15
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "plain_auto",
+            "denied_events": [],
+            "details": {
+              "all_CPU": true,
+              "parameters": 944
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_auto",
+            "denied_events": [],
+            "details": {
+              "all_CPU": true,
+              "parameters": 944
+            },
+            "status": "ok",
+            "synthetic_fixture_only": true
+          },
+          {
+            "case": "guard_injected_bind",
+            "denied_events": [
+              "socket.bind"
+            ],
+            "error_types": [
+              "OSError",
+              "UnicodeDecodeError",
+              "RuntimeError"
+            ],
+            "generic_wrapper": true,
+            "injected_denial_captured": true,
+            "private_graph_present": true,
+            "status": "failed"
+          }
+        ],
+        "checkpoint_bytes": 9073,
+        "controlled_generation_requests": 0,
+        "controlled_scoring_cells": 0,
+        "kind": "pinned_synthetic_CPU_loader_checks_v4_11",
+        "laptop_root_cause_established": false,
+        "model_forwards": 0,
+        "platform": "win32",
+        "python": "3.11.9",
+        "real_model_checkpoints_read": 0,
+        "synthetic_parameters": 944,
+        "torch": "2.8.0+cpu",
+        "torch_serialization_source_sha256": "cfd697af47330bf8e2ad05338134ce97dc97c5ff6a7abe7ca45a7f7f407f32e7",
+        "transformers": "4.57.3",
+        "transformers_loader_source_sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d"
+      },
+      "zip_sha256": "4ac7764703d3c14ef869cf0e9e2a7238ca7ee6b53f68dbbb9ae239e860823a10"
+    }
+  },
+  "run_id": 48508997278
+}

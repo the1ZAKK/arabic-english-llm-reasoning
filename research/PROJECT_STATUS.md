@@ -1,3 +1,25 @@
+## 11 December 2026 — bounded cause capture; annotation milestone verified
+
+The fifty additional annotation drafts are committed at `bd58e3a`: 43 complete,
+seven partial, 119 new AI step labels; combined scope 133 complete / 17 partial
+across 150 problems, 458 labels including four unchanged synthetic controls,
+zero independent human labels. All four CI jobs in run `48508997278` passed:
+1,055 offline tests per OS and seven pinned synthetic CPU probes per OS.
+No PRM scoring result or real checkpoint/model-forward observation came from
+those CPU fixtures. Controlled counts remain 0/96 generations, 0/240 cells,
+zero completed PRM scoring runs, with N/A baseline accuracies and differences.
+
+The new [one-base-load cause proposal](base_load_v4_11/README.md) preserves the
+old two-reservation closed failure and unchanged model loader/guards. It adds
+private exception-chain capture and safe retained caller names. The default
+Windows launcher is preparation-only: no ML imports, approval or allowance.
+Any real diagnostic requires separate exact-plan authorization for at most one
+startup/base-condition-load reservation and 600 seconds; zero tokenizer,
+adapted load, forward, generation, scoring, training, download or retry.
+The laptop root cause and real GPU fit remain unestablished. Review retained
+caller evidence first; never renew or reopen an old claim. Actual evaluation
+still needs its own authorization after prerequisites, using the frozen pools.
+
 ## v4.11 — fifty additional Arabic drafts, 10 December 2026
 
 Selection was frozen before annotation at `de3ffc06335436fec6bcd2f49d66e128cd305283`.

@@ -1,0 +1,14 @@
+{
+  "automatic_retries": false,
+  "files": {
+    "approved_runtime_v4_9_2.pyz": "ec8f69159bbe6d16d88cdf4f4c3d8c97f8138477d298d7b0147b7628ff5a2783",
+    "base_load_diagnostic_v4_11.py": "7c2e92d521070605affce8496b99f4f6140acee82eea401f264273228f519fb9",
+    "fit_failure_evidence_v4_10.py": "d315fddb295fef6c6207a574291ca7824ada48a6d62ab924d0eeb11ade7aa203"
+  },
+  "maximum_new_reservations": 1,
+  "model_loading_code": "unchanged pinned v4.9.2 import closure; only outer private exception capture is new",
+  "operations": [
+    "one_base_condition_load_with_startup"
+  ],
+  "schema": "arabicprm-one-base-load-release-v4.11"
+}

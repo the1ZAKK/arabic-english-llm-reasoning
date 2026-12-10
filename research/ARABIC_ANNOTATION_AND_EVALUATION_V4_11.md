@@ -98,12 +98,24 @@ synthetic controls, old score margins and software checks are not substituted.
 The closed laptop fit completed tokenizer loading and failed during base
 loading, spending two reservations with no forward completed. Its report
 contains process-query and socket.bind denials, but no original exception chain.
-The root cause remains unestablished. Initial Linux CPU tests with Torch 2.8.0
-and Transformers 4.57.3 successfully loaded tiny synthetic checkpoints under
-the same process/network/write guards. Those tests do not establish GPU NF4 fit
-or identify the laptop failure. Work continues on the exact loader path and
-private cause capture, preserving closed claims and checkpoint bytes. No new
-96-generation/240-scoring authorization exists in the available evidence.
+The root cause remains unestablished. Windows and Linux CPU tests at commit `bd58e3a` passed six genuine loads of
+tiny synthetic checkpoints per platform under the same process/network/write
+guards, plus one intentionally injected bind denial per platform. The latter
+reproduced the generic wrapper and preserved its private cause graph. Both
+platforms used Torch 2.8.0+cpu, Transformers 4.57.3 and Accelerate 1.11.0; Windows
+used Python 3.11.9. All four CI jobs passed in
+[run 48508997278](https://github.com/the1ZAKK/arabic-english-llm-reasoning/actions/runs/48508997278),
+including 1,055 offline tests on each OS. These tests do not establish GPU NF4
+fit or identify the laptop failure.
+
+The [bounded cause-diagnostic handoff](base_load_v4_11/README.md) fixes the
+confirmed loss of exception context in a separate outer recorder. Default
+preparation remains read-only and exposes safe retained caller/function names.
+A proposed new operation is limited to one base NF4 condition load including
+startup/original-head restore, one reservation and a 600-second worker deadline,
+with no tokenizer, adapter, forward, generation, scoring, training, download or
+retry. It needs separate explicit authorization and a final local confirmation.
+No new 96-generation/240-scoring authorization exists in the available evidence.
 
 ## Concise supervisor update
 

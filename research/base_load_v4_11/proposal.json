@@ -1,0 +1,32 @@
+{
+  "base_bundle_sha256": "4ed8712eb1589725bc27a74a0161ef48404bdb131ef752b567fe555dde028870",
+  "closed_snapshot_sha256": "55f0b09fb8d0ca495f2a8f812c9bd6a8bdd545b24f839ff50f6b1e7d2b5a22a6",
+  "controlled_experiment_authorized": false,
+  "failed_plan_sha256": "bf6eb9ef078346e0d0216b11f5628f2af7125e007d725ab8da63992233429fe5",
+  "failed_release_sha256": "27ff7bfc1b1b61288d740dca2d0e1c210015921904de4250faed6fd876d33f88",
+  "historical_A002_H002_pairing_verified": false,
+  "limits": {
+    "adapted_condition_loads": 0,
+    "automatic_retries": 0,
+    "base_condition_loads": 1,
+    "forwards": 0,
+    "generation_requests": 0,
+    "max_seconds": 600,
+    "model_downloads": 0,
+    "new_reservations": 1,
+    "scoring_cells": 0,
+    "tokenizer_loads": 0,
+    "training_steps": 0
+  },
+  "loader": "unchanged checkpoint_backend_v4_9_1.Engine.load_condition(False)",
+  "old_claim_reopened": false,
+  "operation": "one_base_condition_load_with_startup",
+  "original_base_head_restore_included": true,
+  "process_and_network_allowed": false,
+  "release_sha256": "770e00e0ce0717e45c13a774e27dd160889bcf5e8856c8be3fb52a518a04a653",
+  "runtime": "exact interpreter and installed-file manifest bound by the failed plan",
+  "schema": "arabicprm-one-base-load-plan-v4.11",
+  "scope": "one_new_base_condition_load_for_private_exception_capture_not_old_fit_resume",
+  "separate_local_approval_required": true,
+  "weights_only": true
+}
