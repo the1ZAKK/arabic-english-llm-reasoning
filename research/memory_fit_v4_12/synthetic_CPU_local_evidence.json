@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "case": "old_meta_allocation_failure",
+      "eager_storage_reads": 1,
+      "error_types": [
+        "OSError",
+        "UnicodeDecodeError",
+        "RuntimeError"
+      ],
+      "fixture_storage_bytes": 4194304,
+      "forwards": 0,
+      "original_bytes_unchanged": true,
+      "real_checkpoint_loads": 0,
+      "status": "expected_injected_failure"
+    },
+    {
+      "case": "fixed_meta",
+      "eager_storage_reads": 0,
+      "fixture_storage_bytes": 4194304,
+      "forwards": 0,
+      "loader_calls": [
+        {
+          "map_location": "meta",
+          "mmap": true,
+          "path_type": "str",
+          "weights_only": true,
+          "zip_eligible": true
+        }
+      ],
+      "original_bytes_unchanged": true,
+      "real_checkpoint_loads": 0,
+      "status": "ok"
+    },
+    {
+      "case": "fixed_cpu",
+      "eager_storage_reads": 0,
+      "fixture_storage_bytes": 4194304,
+      "forwards": 0,
+      "loader_calls": [
+        {
+          "map_location": "cpu",
+          "mmap": true,
+          "path_type": "str",
+          "weights_only": true,
+          "zip_eligible": true
+        }
+      ],
+      "original_bytes_unchanged": true,
+      "real_checkpoint_loads": 0,
+      "status": "ok"
+    },
+    {
+      "case": "fixed_auto",
+      "eager_storage_reads": 0,
+      "fixture_storage_bytes": 4194304,
+      "forwards": 0,
+      "loader_calls": [
+        {
+          "map_location": "meta",
+          "mmap": true,
+          "path_type": "str",
+          "weights_only": true,
+          "zip_eligible": true
+        },
+        {
+          "map_location": "cpu",
+          "mmap": true,
+          "path_type": "str",
+          "weights_only": true,
+          "zip_eligible": true
+        }
+      ],
+      "original_bytes_unchanged": true,
+      "real_checkpoint_loads": 0,
+      "status": "ok"
+    }
+  ],
+  "kind": "actual_pinned_meta_mmap_synthetic_regressions_v4_12",
+  "laptop_memory_headroom_verified": false,
+  "model_forwards": 0,
+  "platform": "linux",
+  "real_model_operations": 0,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3"
+}

@@ -31,6 +31,9 @@ on:
       - "research/fit_failure_v4_10/**"
       - "research/annotation_v4_11/**"
       - "research/base_load_v4_11/**"
+      - "research/memory_fit_v4_12/**"
+      - "scripts/build_memory_fit_windows_v4_12.py"
+      - "scripts/check_memory_loader_v4_12.py"
       - "scripts/build_base_load_diagnostic_windows_v4_11.py"
       - "scripts/build_fit_failure_inspector_windows_v4_10.py"
       - "research/prepared_fit_handoff_v4_9_1/**"
@@ -78,6 +81,9 @@ on:
       - "research/fit_failure_v4_10/**"
       - "research/annotation_v4_11/**"
       - "research/base_load_v4_11/**"
+      - "research/memory_fit_v4_12/**"
+      - "scripts/build_memory_fit_windows_v4_12.py"
+      - "scripts/check_memory_loader_v4_12.py"
       - "scripts/build_base_load_diagnostic_windows_v4_11.py"
       - "scripts/build_fit_failure_inspector_windows_v4_10.py"
       - "research/prepared_fit_handoff_v4_9_1/**"
@@ -140,6 +146,7 @@ jobs:
             research/fit_failure_v4_10
             research/annotation_v4_11
             research/base_load_v4_11
+            research/memory_fit_v4_12
             research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
@@ -701,6 +708,56 @@ jobs:
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0
+      - name: Verify memory-fit preparation CMD hashes and native PowerShell 5.1 zero-operation CI stop
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.ToString() -notmatch '^5\.1\.') { throw 'Native PowerShell 5.1 required' }
+          $ErrorActionPreference = 'Stop'
+          function Invoke-APBaseFixture([string] $Path) {
+            & {
+              param([string] $Executable)
+              # Expected negative-test stderr is data in this child scope only.
+              $ErrorActionPreference = 'Continue'
+              $lines = @(& cmd.exe /d /c ('"'+$Executable+'"') 2>&1)
+              [pscustomobject]@{ Code=$LASTEXITCODE; Text=$lines }
+            } $Path
+          }
+          $launcher = (Resolve-Path research/memory_fit_v4_12/prepare_arabicprm_memory_fit_windows_v4_12.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher+'.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Memory-fit preparation CMD full-file hash differs' }
+          $tokens = $null; $errors = $null
+          [Management.Automation.Language.Parser]::ParseFile((Resolve-Path research/memory_fit_v4_12/prepare_memory_fit_windows_v4_12.ps1).Path,[ref]$tokens,[ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('one base preparation fixtures '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_MEMORY_PREP_VERIFY_ONLY = '1'
+            $good = Invoke-APBaseFixture $launcher
+            if ($good.Code -ne 0 -or -not ($good.Text -match 'MEMORY FIT PREPARATION CAPSULE VERIFIED:')) { throw 'Memory-fit preparation error capsule did not verify' }
+            foreach ($marker in @('PS','CAPSULE')) {
+              $bad = Join-Path $sandbox ('tampered '+$marker+'.cmd')
+              $raw = [IO.File]::ReadAllText($launcher)
+              $pattern = '(?m)^rem ARABICPRM-MEMORY-'+$marker+' [A-Za-z0-9+/]'
+              $changed = [regex]::new($pattern).Replace($raw,('rem ARABICPRM-MEMORY-'+$marker+' !'),1)
+              [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+              $rejected = Invoke-APBaseFixture $bad
+              if ($rejected.Code -ne 1 -or -not ($rejected.Text -match 'SHA256 mismatch')) { throw 'Tampered memory-fit preparation CMD was not rejected' }
+            }
+            Remove-Item Env:ARABICPRM_MEMORY_PREP_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = Invoke-APBaseFixture $launcher
+            if ($blocked.Code -ne 1 -or -not ($blocked.Text -match 'BLOCKED IN CI')) { throw 'Memory-fit preparation error inspector crossed CI boundary' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'Memory-fit preparation CI error review created research state' }
+            if ($ErrorActionPreference -ne 'Stop') { throw 'Fixture changed outer error policy' }
+            Write-Host 'NATIVE ONE MEMORY FIT PREPARATION PASSED: PS5.1 parse, exact hashes, both tamper guards, zero model operations.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_MEMORY_PREP_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
       - name: Verify native fit CMD hashes and CI execution block without models
         if: runner.os == 'Windows'
         shell: pwsh
@@ -1219,6 +1276,20 @@ jobs:
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
         run: python -B scripts/check_synthetic_loader_v4_11.py --output-dir "${{ runner.temp }}/arabicprm-synthetic-loader-v411"
+      - name: Test actual pinned meta mmap and shared-storage allocation repair
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          CUDA_VISIBLE_DEVICES: ""
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python -B scripts/check_memory_loader_v4_12.py --output-dir "${{ runner.temp }}/arabicprm-memory-loader-v412"
+      - name: Retain only synthetic memory summary
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: memory-loader-summary-${{ matrix.os }}
+          path: ${{ runner.temp }}/arabicprm-memory-loader-v412/summary.json
+          if-no-files-found: error
       - name: Retain only synthetic summary; never laptop logs or model outputs
         uses: actions/upload-artifact@v6.0.0
         with:

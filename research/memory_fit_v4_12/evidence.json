@@ -1,0 +1,26 @@
+{
+  "actual_base_storage_grouping_requires_local_metadata": true,
+  "actual_dispatched_operations": 1,
+  "actual_spent_reservations": 1,
+  "annotation_primary_complete": 133,
+  "annotation_primary_partial": 17,
+  "captured_exception_types": [
+    "OSError",
+    "UnicodeDecodeError",
+    "RuntimeError"
+  ],
+  "completed_PRM_scoring_runs": 0,
+  "completed_conditions": 0,
+  "completed_generations": 0,
+  "completed_scoring_cells": 0,
+  "current_laptop_RAM_and_commit_headroom_verified": false,
+  "execution_share_canonical_sha256": "098d5b2e3b014712d36a85421c97a6bbc88f8dc7bdcc184601be0f8cddb03eb7",
+  "immediate_failure": "CPU_allocation",
+  "new_real_model_operations": 0,
+  "original_base_bin_sha256": "c1de1109b83e4835855daf766ae4281bd1be38a0a4fd165820b5a3a1498d3ceb",
+  "owner_reported_allocator_bytes": 3087316992,
+  "previous_plan_sha256": "e2310a4dc2691ff74332c12c3cc49997cb43a9ecd88f45535597ca596645d642",
+  "previous_release_sha256": "770e00e0ce0717e45c13a774e27dd160889bcf5e8856c8be3fb52a518a04a653",
+  "schema": "arabicprm_CPU_allocation_evidence_v4.12",
+  "socket_denial_established_as_cause": false
+}

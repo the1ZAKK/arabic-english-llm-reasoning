@@ -1,0 +1,61 @@
+{
+  "base_adapter_head": [
+    "B001",
+    "A002",
+    "H002"
+  ],
+  "compute_dtype": "float16",
+  "controlled_experiment_authorized": false,
+  "failed_execution_share_sha256": "098d5b2e3b014712d36a85421c97a6bbc88f8dc7bdcc184601be0f8cddb03eb7",
+  "historical_training_pairing_verified": false,
+  "limits": {
+    "automatic_retries": 0,
+    "batch_size": 1,
+    "downloads": 0,
+    "fresh_condition_loads": 2,
+    "generation_requests": 0,
+    "lengths": [
+      32,
+      1024
+    ],
+    "library_cuda_startups": 1,
+    "max_seconds": 1800,
+    "maximum_reservations": 7,
+    "refunds": 0,
+    "scoring_cells": 0,
+    "synthetic_forwards": 4,
+    "tokenizer_loads": 1,
+    "training_steps": 0
+  },
+  "memory_repair": {
+    "change": "remove only map_location != meta from existing ZIP mmap predicate",
+    "host_budget": {
+      "minimum_available_physical_bytes": 6442450944,
+      "minimum_commit_headroom_bytes": 8589934592
+    },
+    "installed_source_modified": false,
+    "modeling_utils_sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.3",
+    "weights_only": true
+  },
+  "old_claim_reopened": false,
+  "operations": [
+    "tokenizer_load",
+    "base_load",
+    "base_forward_32",
+    "base_forward_1024",
+    "adapter_load",
+    "adapter_forward_32",
+    "adapter_forward_1024"
+  ],
+  "previous_plan_sha256": "e2310a4dc2691ff74332c12c3cc49997cb43a9ecd88f45535597ca596645d642",
+  "previous_release_sha256": "770e00e0ce0717e45c13a774e27dd160889bcf5e8856c8be3fb52a518a04a653",
+  "quantization": "nf4_double_quant",
+  "release_sha256": "19fd6376ae0b6783f81bbba1eab298402bb8d1809534250b0606861bcb1a9cd3",
+  "requires_new_explicit_authorization": true,
+  "runtime": "exact interpreter and installed manifest of closed v4.9.2 plan",
+  "schema": "arabicprm-memory-fit-plan-v4.12",
+  "scope": "one_new_synthetic_nf4_fit_after_closed_CPU_allocation_failure",
+  "weights_only": true
+}

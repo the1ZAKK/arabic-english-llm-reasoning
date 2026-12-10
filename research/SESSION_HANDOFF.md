@@ -1,3 +1,25 @@
+## 11 December 2026 — CPU allocation cause established; memory repair prepared
+
+The actual v4.11 diagnostic failed one base load after one spent reservation.
+The captured chain establishes a 3,087,316,992-byte CPU allocation failure;
+Unicode decoding/TensorFlow hints are secondary. The pinned loader already
+mmaps CPU ZIP reads but excludes preliminary meta key discovery. A separately
+versioned, source-hash/AST-bound repair enables mmap for that path only.
+Actual synthetic shared-storage meta/CPU/from_pretrained regressions pass
+without eager storage reads, preserving guards, archive bytes and strict heads.
+Current laptop physical/commit headroom and exact storage grouping still require
+read-only local evidence. The new preparation launcher records both and prepares
+an inactive seven-reservation, 30-minute synthetic fit proposal with 6 GiB
+available-RAM/8 GiB commit-headroom gates. No new approval, claim or model
+operation is created. All old claims remain closed; A002/H002 lineage unverified.
+
+Annotation remains 133 complete / 17 partial AI drafts across 150 problems,
+458 combined labels including separate controls, zero independent human labels.
+Actual controlled results remain 0/96 candidates, 0/240 cells, zero completed
+scoring runs and N/A selector accuracies. Preserve the private annotation packet.
+[Cause, tested repair, exact handoff and scientific status](CPU_MEMORY_LOADING_REPAIR_V4_12.md).
+Earlier entries below are historical.
+
 ## 11 December 2026 — bounded cause capture; annotation milestone verified
 
 The fifty additional annotation drafts are committed at `bd58e3a`: 43 complete,

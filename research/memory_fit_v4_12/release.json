@@ -1,0 +1,13 @@
+{
+  "automatic_retries": false,
+  "change": "hash-bound meta mmap predicate only; original body/adapter/head/forward code reused",
+  "files": {
+    "approved_base_load_v4_11.pyz": "fbe2798d853c12c7f567642b92ef2b4f51d366c4476ab55bd8fba9fff7426354",
+    "approved_runtime_v4_9_2.pyz": "ec8f69159bbe6d16d88cdf4f4c3d8c97f8138477d298d7b0147b7628ff5a2783",
+    "memory_fit_v4_12.py": "65c08c913dc22382b081b7d437e142a9951971efe33ec402b6ea5f27399dd30d",
+    "memory_fit_worker_v4_12.py": "b2f706149ab41eb8efb506d2b27009829cb6728fea25a06e8d67cad0d582bc00",
+    "memory_mmap_v4_12.py": "73c1d1b19c7576b17e4e4087c2f60007bfa3d940d5bfbc1cb34845d320de50a1"
+  },
+  "maximum_new_reservations": 7,
+  "schema": "arabicprm-memory-fit-release-v4.12"
+}

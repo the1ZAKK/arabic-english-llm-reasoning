@@ -79,6 +79,7 @@ MODULES = (
     "test_annotation_batch_v4_11",
     "test_annotation_extension_audit_v4_11",
     "test_base_load_diagnostic_v4_11",
+    "test_memory_fit_v4_12",
 )
 
 if __name__ == "__main__":
