@@ -1,0 +1,30 @@
+name: Approved v4.9.2 prepared-plan handoff
+on:
+  push:
+    paths:
+      - 'research/prepared_fit_handoff_v4_9_2/**'
+      - '.github/workflows/prepared-fit-handoff-v4-9-2.yml'
+  pull_request:
+    paths:
+      - 'research/prepared_fit_handoff_v4_9_2/**'
+      - '.github/workflows/prepared-fit-handoff-v4-9-2.yml'
+permissions:
+  contents: read
+jobs:
+  approved_handoff:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verify unchanged approved runtime, source capsule and handoff bytes
+        run: >-
+          python -B -c "import hashlib,pathlib,sys; sys.path[:0]=['research/prm_arabic_english','scripts']; import checkpoint_fit_v4_9_2 as f; import build_checkpoint_claim_windows_v4_9_2 as b; assert f.digest(f.capsule()[0])=='27ff7bfc1b1b61288d740dca2d0e1c210015921904de4250faed6fd876d33f88'; assert hashlib.sha256(b.payload()).hexdigest()=='ec8f69159bbe6d16d88cdf4f4c3d8c97f8138477d298d7b0147b7628ff5a2783'; p=pathlib.Path('research/prepared_fit_handoff_v4_9_2/execute_approved_fit_windows_v4_9_2.ps1'); assert hashlib.sha256(p.read_bytes()).hexdigest()==p.with_suffix('.ps1.sha256').read_text().split()[0]; print('UNCHANGED APPROVED RELEASE AND HANDOFF BYTES VERIFIED; zero model operations')"
+      - name: Recheck actual prepared-plan executor using synthetic fixtures only
+        run: python -B -m unittest discover -s research/prm_arabic_english -p test_checkpoint_claim_v4_9_2.py
+      - name: Native PowerShell 5.1 handoff metadata and early execution guards
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: '& ./research/prepared_fit_handoff_v4_9_2/test_handoff_windows.ps1'
