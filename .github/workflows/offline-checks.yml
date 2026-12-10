@@ -29,6 +29,7 @@ on:
       - "research/checkpoint_wheel_v4_9_1/**"
       - "research/checkpoint_claim_v4_9_2/**"
       - "research/fit_failure_v4_10/**"
+      - "research/annotation_v4_11/**"
       - "scripts/build_fit_failure_inspector_windows_v4_10.py"
       - "research/prepared_fit_handoff_v4_9_1/**"
       - "scripts/build_checkpoint_claim_windows_v4_9_2.py"
@@ -72,6 +73,7 @@ on:
       - "research/checkpoint_wheel_v4_9_1/**"
       - "research/checkpoint_claim_v4_9_2/**"
       - "research/fit_failure_v4_10/**"
+      - "research/annotation_v4_11/**"
       - "scripts/build_fit_failure_inspector_windows_v4_10.py"
       - "research/prepared_fit_handoff_v4_9_1/**"
       - "scripts/build_checkpoint_claim_windows_v4_9_2.py"
@@ -130,6 +132,7 @@ jobs:
             research/checkpoint_wheel_v4_9_1
             research/checkpoint_claim_v4_9_2
             research/fit_failure_v4_10
+            research/annotation_v4_11
             research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
@@ -776,6 +779,8 @@ jobs:
         run: python -B research/prm_arabic_english/armath_audit_v1.py audit --source-dir "${{ runner.temp }}/armath-source" --output-dir "${{ runner.temp }}/armath-audit" --overlap-repository . --expected-output-sha256 research/armath_audit_v1/expected_artifacts.json --quiet
       - name: Reproduce private v4 review packet and verify every output fingerprint (no model or human labels)
         run: python -B research/prm_arabic_english/armath_feasibility_v4.py --audit-dir "${{ runner.temp }}/armath-audit" --output-dir "${{ runner.temp }}/armath-v4-review" --expected-output-sha256 research/armath_v4_0/expected_artifacts.json --quiet
+      - name: Reproduce the fixed additional fifty IDs without annotating or borrowing future-test records
+        run: python -B -c "import sys,json;sys.path.insert(0,'research/prm_arabic_english');import annotation_batch_v4_11 as b;from pathlib import Path;actual=b.freeze(Path(sys.argv[1]),Path(sys.argv[2]));expected=json.loads(Path('research/annotation_v4_11/selection.json').read_bytes());assert actual==expected;print('ADDITIONAL50 SELECTION VERIFIED; zero model operations or human labels')" "${{ runner.temp }}/armath-audit" "${{ runner.temp }}/armath-v4-review"
       - name: Reproduce inactive ArMATH development proposal and zero-observation replay without models
         run: python -B research/prm_arabic_english/armath_development_v4_1.py prepare --audit-dir "${{ runner.temp }}/armath-audit" --output-dir "${{ runner.temp }}/armath-development-v4-1"
       - name: Parse the Windows launcher without starting inference
