@@ -17,6 +17,10 @@ Annotation remains 133 complete / 17 partial AI drafts across 150 problems,
 458 combined labels including separate controls, zero independent human labels.
 Actual controlled results remain 0/96 candidates, 0/240 cells, zero completed
 scoring runs and N/A selector accuracies. Preserve the private annotation packet.
+The new fit retains the existing completion-receipt/anchor requirement and
+read-only verification; a share-status file is insufficient. Safe failure
+summaries expose allocator byte counts and error categories without private
+paths. CPU fixtures also compare every loaded parameter with checkpoint values.
 [Cause, tested repair, exact handoff and scientific status](CPU_MEMORY_LOADING_REPAIR_V4_12.md).
 Earlier entries below are historical.
 

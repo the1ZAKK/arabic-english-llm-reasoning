@@ -167,6 +167,66 @@ def worker_startup(report, token, previous, fit, plan):
     return verify_prepared(report, previous, fit, full=False)
 
 
+def completion_files(report, fit):
+    # Same evidence boundary as the frozen fit receipt, with this release's
+    # execution-share filename excluded because it is written after sealing.
+    return {k: v for k, v in fit.setup.environment_files(report).items()
+            if k not in ('execution_share_status.json', 'completion_receipt_private.json')}
+
+
+def seal_completion(root, report, fit, plan):
+    fit.Ledger(report/'ledger', plan).complete()
+    value = {'schema': 'arabicprm-memory-fit-completion-v4.12', 'plan_sha256': digest(plan),
+        'release_sha256': plan['release_sha256'], 'files': completion_files(report, fit),
+        'claim_sha256': fit.setup.sha(root/'execution_claim.json'),
+        'all_seven_operations_completed': True, 'controlled_experiment_authorized': False}
+    record(report/'completion_receipt_private.json', value)
+    record(root/'completion_anchor.json', {'report_id': report.name,
+        'receipt_sha256': fit.setup.sha(report/'completion_receipt_private.json'), 'plan_sha256': digest(plan)})
+
+
+def verify_completion(root, report, fit, plan):
+    fit.Ledger(report/'ledger', plan).complete()
+    a = load(report/'approval_private.json')
+    check(load(root/'execution_claim.json') == claim_record(plan, a, report.name), 'completed_memory_fit_claim_changed')
+    check(load(root/'completion_anchor.json') == {'report_id': report.name,
+        'receipt_sha256': fit.setup.sha(report/'completion_receipt_private.json'), 'plan_sha256': digest(plan)},
+        'memory_fit_completion_anchor_changed')
+    check(load(report/'completion_receipt_private.json') == {
+        'schema': 'arabicprm-memory-fit-completion-v4.12', 'plan_sha256': digest(plan),
+        'release_sha256': plan['release_sha256'], 'files': completion_files(report, fit),
+        'claim_sha256': fit.setup.sha(root/'execution_claim.json'),
+        'all_seven_operations_completed': True, 'controlled_experiment_authorized': False},
+        'memory_fit_completion_evidence_changed')
+    return True
+
+
+def public_failure(report, previous):
+    """Fixed categories and numeric allocation sizes; never paths/messages."""
+    path = report/'load_exception_private.json'
+    graph = load(path) if path.exists() else {'nodes': []}
+    messages = [n['message_private'] for n in graph['nodes']]
+    allocations = sorted({int(n) for text in messages
+        for n in re.findall(r'you tried to allocate (\d{1,16}) bytes', text)})
+    return {'error_types': sorted({previous.evidence.safe_type(n['type_private']) for n in graph['nodes']}),
+        'cpu_allocation_failure': any('DefaultCPUAllocator' in text and 'not enough memory' in text for text in messages),
+        'allocation_requested_bytes': allocations, 'reported_signals': previous.evidence.signals(messages)}
+
+
+def verified_fit(report):
+    """Read-only authenticated completion evidence for a later scoring binding."""
+    report = Path(report)
+    previous, fit = dependencies(report)
+    root = fit.setup.outside_git(Path(os.environ['LOCALAPPDATA'])/'ArabicPRM'/NAMESPACE)
+    check(fit.setup.no_links(report).parent == root/'reports', 'completed_memory_fit_boundary')
+    plan = load(report/'plan_private.json')
+    check(digest(plan) == digest(proposal(capsule()[0])), 'completed_memory_fit_plan_changed')
+    old = verify_prepared(report, previous, fit)
+    verify_completion(root, report, fit, plan)
+    return {'receipt': load(report/'completion_receipt_private.json'),
+            'model_plan': old['legacy_model_plan_private'], 'device': load(report/'device_private.json')}
+
+
 def run_worker(report, old, plan, fit):
     """Same frozen reservation/grant/witness protocol; new child entrypoint only."""
     ledger = fit.Ledger(report/'ledger', plan); token = uuid.uuid4().hex+uuid.uuid4().hex
@@ -236,7 +296,8 @@ def execute(root, report, previous, fit, plan, *, confirm=input, guard=None,
     record(root/'execution_claim.json', claim_record(plan, a, report.name)); record(report/'approval_private.json', a)
     ledger = fit.Ledger(report/'ledger', plan, create=True); success = False
     try:
-        child(report, old, plan, fit); ledger.complete(); context(report, previous, fit); success = True
+        child(report, old, plan, fit); ledger.complete(); context(report, previous, fit)
+        seal_completion(root, report, fit, plan); verify_completion(root, report, fit, plan); success = True
     except BaseException as exc:
         record(report/'controller_exception_private.json', previous.evidence.exception_graph(exc))
     rows = ledger.read()
@@ -250,7 +311,8 @@ def execute(root, report, previous, fit, plan, *, confirm=input, guard=None,
         'model_fit_demonstrated': success, 'generation_requests': 0, 'scoring_cells': 0,
         'active_experiment_budget': False, 'old_claim_reopened': False, 'automatic_retry_allowed': False,
         'historical_training_pairing_verified': False, 'ledger_integrity': True,
-        'private_exception_chain_retained': (report/'load_exception_private.json').exists()}
+        'private_exception_chain_retained': (report/'load_exception_private.json').exists(),
+        'completion_seal_verified': success, **public_failure(report, previous)}
     record(report/'execution_share_status.json', share)
     print('STATUS:', share['status']); print('Share ONLY:', report/'execution_share_status.json')
     return 0 if success else 1

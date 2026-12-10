@@ -52,7 +52,7 @@
   "previous_plan_sha256": "e2310a4dc2691ff74332c12c3cc49997cb43a9ecd88f45535597ca596645d642",
   "previous_release_sha256": "770e00e0ce0717e45c13a774e27dd160889bcf5e8856c8be3fb52a518a04a653",
   "quantization": "nf4_double_quant",
-  "release_sha256": "19fd6376ae0b6783f81bbba1eab298402bb8d1809534250b0606861bcb1a9cd3",
+  "release_sha256": "c514c397d0420b52b30faf5233d3121b6f124ecd3d1edab22583c3710cec5304",
   "requires_new_explicit_authorization": true,
   "runtime": "exact interpreter and installed manifest of closed v4.9.2 plan",
   "schema": "arabicprm-memory-fit-plan-v4.12",

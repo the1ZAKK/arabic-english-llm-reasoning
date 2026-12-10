@@ -7,7 +7,7 @@
     $AP_Hash = [Security.Cryptography.SHA256]::Create()
     try { $AP_Actual = [BitConverter]::ToString($AP_Hash.ComputeHash($AP_Bytes)).Replace('-','').ToLowerInvariant() }
     finally { $AP_Hash.Dispose() }
-    if ($AP_Actual -cne 'd04028938615bbd30e6482581a4312e25594ad99f24624ddca8c7e00708a341c') { throw 'Memory-fit preparation capsule SHA256 mismatch; nothing executed.' }
+    if ($AP_Actual -cne 'ec19824b4ca0c0ebd3bdd6dbd206726ae6716ee1e74bbe9a123bf1ffaa8665fa') { throw 'Memory-fit preparation capsule SHA256 mismatch; nothing executed.' }
     if ($env:ARABICPRM_MEMORY_PREP_VERIFY_ONLY -eq '1') {
         Write-Host 'MEMORY FIT PREPARATION CAPSULE VERIFIED: exact bytes; zero model operations.'
         return

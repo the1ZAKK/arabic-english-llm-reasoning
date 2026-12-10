@@ -71,7 +71,8 @@ The actual pinned CPU tests use one 4 MiB synthetic backing storage with many
 parameter views and tied weights. An injected eager-read allocation failure
 reproduces the same wrapper chain without causing a real OOM. Repaired meta,
 CPU and actual `from_pretrained` loads perform **zero eager storage reads**;
-CPU views retain shared storage and offsets, and copy-on-write mutation leaves
+All CPU-loaded model parameters match the checkpoint values. CPU views retain
+shared storage and offsets, and copy-on-write mutation leaves
 the archive hash unchanged. Original guard hooks remain active. No real model
 checkpoint, GPU load or forward is executed in development or CI.
 
@@ -94,6 +95,9 @@ The old 4 GiB free-VRAM guard remains unchanged. Full logits at 1,024 tokens can
 still overlap FP16/FP32 buffers, so GPU forward fit remains unproved.
 
 [Exact prepared proposal, launcher and local instructions](memory_fit_v4_12/README.md).
+Successful fit evidence retains a create-only receipt and independent anchor;
+a standalone status JSON is insufficient. Safe failure summaries keep error
+types and allocation sizes while full exception chains stay private.
 The default launcher only prepares an inactive proposal. The previous v4.11
 approval does not authorize this different release or its forwards.
 

@@ -58,6 +58,9 @@ def child(case, checkpoint, report):
                 assert set(info['unexpected_keys']) == {'v_head.summary.weight', 'v_head.summary.bias'}
                 assert sum(p.numel() for p in model.parameters()) == 944
                 assert all(p.device.type == 'cpu' and p.dtype == torch.float16 for p in model.parameters())
+                reference = torch.load(str(checkpoint), map_location='cpu', weights_only=True, mmap=True)
+                assert all(torch.equal(value, reference[name]) for name, value in model.state_dict().items())
+                del reference
                 del model
             else:
                 state = mu.load_state_dict(str(checkpoint),

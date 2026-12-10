@@ -21,9 +21,9 @@ Low memory or identity mismatch stops preparation; no claim is created.
 
 ## Exact identities (require separate execution authorization)
 
-- Plan SHA256: `faaccb91acae6dd3b2c3b1176facdc21213b026a642e3946f5a933d1441c0695`
-- Release SHA256: `19fd6376ae0b6783f81bbba1eab298402bb8d1809534250b0606861bcb1a9cd3`
-- Launcher SHA256: `eec6c89a8810ce10be5d3e7f951852e2116d896e098f27dcccae1e8a95edfb85`
+- Plan SHA256: `aba89136427ef1971f2a3433a10c813cf8cc03ca16fa0243697bd5496aed4fdd`
+- Release SHA256: `c514c397d0420b52b30faf5233d3121b6f124ecd3d1edab22583c3710cec5304`
+- Launcher SHA256: `5045e5527ddd52980f782d80cba923edc3bfbdc2b32ee35ed71461f13ea5f825`
 
 The one proposed fit permits 1 pinned library/CUDA startup, 1 tokenizer load,
 2 fresh NF4 loads (base and development A002/H002) and 4 synthetic forwards
@@ -47,7 +47,7 @@ The controller validates the staged bytes, private history snapshot, prepared
 plan and pending request; then verifies environment/model hashes and memory.
 The final local affirmative text is:
 
-`AUTHORIZE MEMORY FIT faaccb91acae`
+`AUTHORIZE MEMORY FIT aba89136427e`
 
 Actual identity/time are recorded locally after consent. Cancellation creates no
 claim or reservation. The single fixed new namespace rejects any previous claim,
@@ -59,3 +59,10 @@ that same report directory. Private exception chains remain local. Fit success
 still grants no 96-generation/240-scoring authorization, and is not semantic or
 human approval. No original installed source file is patched; the exact
 Transformers function change exists only during the selected base load in memory.
+
+Successful completion seals every source/log/ledger outcome plus the claim in a
+create-only private receipt and separate anchor. The read-only `verified_fit`
+helper rechecks source identity, history, installed runtime, checkpoints and all
+seven outcomes. A share-status file alone is not authenticated fit evidence.
+Failure summaries expose only safe exception types/categories and numeric CPU
+allocation sizes, never raw messages or paths. Old receipts/anchors are unchanged.

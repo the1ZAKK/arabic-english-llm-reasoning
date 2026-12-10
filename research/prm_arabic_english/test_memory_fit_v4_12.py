@@ -125,6 +125,28 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(self.run_fit(child), 1)
         self.assertTrue((self.root/'execution_claim.json').exists())
 
+    def test_completed_fit_seals_sources_outcomes_and_claim_before_share(self):
+        self.assertEqual(self.run_fit(self.complete), 0)
+        self.assertTrue(controller.verify_completion(self.root, self.report, fit, self.plan))
+        self.assertTrue(controller.load(self.report/'execution_share_status.json')['completion_seal_verified'])
+        p = self.report/'ledger/00-outcome.json'; raw = p.read_bytes()
+        p.write_text(json.dumps({'charge_sha256': controller.load(p)['charge_sha256'],
+            'result': {'status': 'ok', 'details_private': {'SYNTHETIC_CHANGED': True}}}))
+        with self.assertRaisesRegex(ValueError, 'completion_evidence_changed'):
+            controller.verify_completion(self.root, self.report, fit, self.plan)
+        p.write_bytes(raw)
+        p = self.root/'completion_anchor.json'; p.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'anchor_changed'):
+            controller.verify_completion(self.root, self.report, fit, self.plan)
+
+    def test_failure_summary_keeps_allocator_bytes_but_never_private_text(self):
+        controller.record(self.report/'load_exception_private.json', {'nodes': [
+            {'type_private': 'RuntimeError', 'message_private': 'PRIVATE_PATH DefaultCPUAllocator: not enough memory: you tried to allocate 3087316992 bytes.'}]})
+        value = controller.public_failure(self.report, SimpleNamespace(evidence=evidence))
+        self.assertTrue(value['cpu_allocation_failure'])
+        self.assertEqual(value['allocation_requested_bytes'], [3087316992])
+        self.assertNotIn('PRIVATE_PATH', json.dumps(value))
+
 
 class MetadataTests(unittest.TestCase):
     def test_storage_audit_uses_only_existing_metadata_validator(self):
