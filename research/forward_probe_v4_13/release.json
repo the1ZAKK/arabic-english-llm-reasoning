@@ -1,0 +1,13 @@
+{
+  "automatic_retries": false,
+  "change": "observations before unchanged forward validation; base-only 32-token probe",
+  "files": {
+    "approved_memory_fit_v4_12.pyz": "ec19824b4ca0c0ebd3bdd6dbd206726ae6716ee1e74bbe9a123bf1ffaa8665fa",
+    "forward_diagnostics_v4_13.py": "6fb94128656cd18b7a6aad04f4faf9a2690472a6c6bd9f817bec51ced1913f0a",
+    "forward_probe_v4_13.py": "dba94e882915517b9119650aaa5ba978f90165010650bfdadf0d6c0dfc88216e",
+    "forward_probe_worker_v4_13.py": "858d757fa7dfbc8a54fe84ac1495b928f362b3cfea3f185aeaf452711279b6bb"
+  },
+  "maximum_new_reservations": 3,
+  "precision_change": false,
+  "schema": "arabicprm-forward-probe-release-v4.13"
+}

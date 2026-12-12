@@ -1,3 +1,17 @@
+## 13 December 2026 — base load succeeds; reward failure isolated for diagnosis
+
+The actual v4.12 report records tokenizer/base-load success and a failed base-32
+forward, three spent reservations and a closed claim. No CPU allocation failure
+recurred. The old combined guard retained no separate masks or first bad tensor;
+NaN propagation is a lead, not an established cause. New private stage diagnostics
+and read-only hash-bound head audits preserve the exact wrapper, NF4/FP16 settings,
+strict heads and guard. No numerical fix is guessed. A new base-only 32-token
+three-reservation/600-second proposal remains unapproved; no model operation ran.
+[Evidence, synthetic tests and remaining boundary](FORWARD_REWARD_DIAGNOSIS_V4_13.md).
+Annotation remains 133 complete / 17 partial across 150 AI drafts, 458 labels
+including separate controls, zero independent human annotations. Evaluation remains
+0/96 generations, 0/240 cells, zero scoring runs and N/A accuracies/differences.
+
 ## 11 December 2026 — CPU allocation cause established; memory repair prepared
 
 The actual v4.11 diagnostic failed one base load after one spent reservation.

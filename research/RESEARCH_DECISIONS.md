@@ -1,3 +1,17 @@
+## 13 December 2026 — preserve numerical checks; observe before changing precision
+
+A sigmoid reward failure cannot be repaired by clipping, replacing NaNs or
+removing finite/range validation. Frozen code casts the restored head to FP16;
+its FP32 comment is insufficient evidence for a precision change. Synthetic
+fixtures show multiple distinct causes and show that raw infinite logits may
+still yield finite sigmoid endpoints. The laptop's combined exception cannot
+identify either predicate or first invalid stage. Record private bounded stage
+statistics and exact restoration/cast/NF4 metadata first, with no output mutation.
+Preserve all old closed claims and three spent reservations. Use a read-only
+head-byte audit before proposing the smallest new base-32 observation, not a
+blind repeat of the full fit. New proposal requires its own approval and grants
+no scoring rights. [Decision evidence](FORWARD_REWARD_DIAGNOSIS_V4_13.md).
+
 ## 11 December 2026 — CPU allocation cause established; memory repair prepared
 
 The actual v4.11 diagnostic failed one base load after one spent reservation.

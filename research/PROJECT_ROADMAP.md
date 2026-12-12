@@ -1,3 +1,18 @@
+## 13 December 2026 — shortest path to valid rewards
+
+1. Read-only audit of retained closed v4.12 history and original/trained head
+   bytes, including exact current FP16 conversion. Do not reopen three spent slots.
+2. If head evidence is healthy and a new explicit approval is given, one base-only
+   32-token probe records the first invalid observed stage and both reward masks.
+   No precision, source/checkpoint, budget or guard workaround is permitted.
+3. Implement only the numerical repair supported by actual evidence, then qualify
+   valid base/adapted 32/1,024 forwards under separately applicable limits.
+4. Execute the frozen 96-generation/240-cell study only with its separate approval;
+   use identical K=1/2/4/8 pools and report all selector denominators/failures.
+Keep 133 complete / 17 partial AI drafts and zero independent human annotation
+explicit. Do not present setup/synthetic tests as measured evaluation results.
+[Forward evidence and smallest proposed check](FORWARD_REWARD_DIAGNOSIS_V4_13.md).
+
 ## 11 December 2026 — CPU allocation cause established; memory repair prepared
 
 The actual v4.11 diagnostic failed one base load after one spent reservation.

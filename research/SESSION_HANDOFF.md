@@ -1,3 +1,22 @@
+## 13 December 2026 — reward-forward failure, no new model operation
+
+Recovered remote head `4b54cb886cf62413b81a5271957a3332f8347100` before changes.
+Actual v4.12 closed failure: tokenizer/base success, invalid_reward_values at
+base-32, three spent reservations, ledger integrity true, no CPU recurrence.
+The supplied report has no tensor masks/stages. Do not claim a real NaN count,
+head corruption, quantization failure or justified precision fix. The separate
+v4.13 implementation adds private pre-validation observations and standard-library
+head-byte audits; frozen wrapper/runtime/releases remain unchanged. Read
+[the evidence report](FORWARD_REWARD_DIAGNOSIS_V4_13.md) and
+[one read-only laptop action / exact inactive proposal](forward_probe_v4_13/README.md).
+Default preparation creates no ML import, approval, claim or operation. New GPU
+probe needs explicit exact-identity approval; all previous claims remain closed.
+A002/H002 lineage is unverified. Preserve the private 150-problem packet:
+133 complete / 17 partial AI drafts, four controls, 458 labels, zero independent
+human annotations. Actual evaluation remains 0/96 generations, 0/240 cells,
+zero scoring runs; all selector accuracies and differences N/A. Continue only
+at a real evidence/authorization boundary, never by refunding a failed attempt.
+
 ## 11 December 2026 — CPU allocation cause established; memory repair prepared
 
 The actual v4.11 diagnostic failed one base load after one spent reservation.

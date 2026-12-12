@@ -1,3 +1,18 @@
+## 13 December 2026 — v4.12 observed failure / inactive v4.13 diagnostic
+
+Observed v4.12: tokenizer + base load successful, base_forward_32 failed
+`invalid_reward_values`, three reservations spent, claim closed. Original CPU
+allocation did not recur. No finite masks/stage values were retained and no
+actual numerical root cause is established. The exact sanitized report is
+preserved separately; old release and checkpoints are unchanged.
+The [new observational proposal](forward_probe_v4_13/proposal.json) is **not
+approved or executed**: startup, tokenizer, fresh base NF4 load, one 32-token
+batch-one synthetic forward; at most three reservations/600 seconds. It preserves
+precision/guards and requires a healthy read-only head audit plus new consent.
+No adapted/1,024 forward, generation, scoring, training, download, retry or refund.
+Full-fit qualification and 96/240 execution remain pending; actual controlled
+counts are 0/96, 0/240 and zero completed PRM scoring runs.
+
 ## 11 December 2026 — CPU allocation cause established; memory repair prepared
 
 The actual v4.11 diagnostic failed one base load after one spent reservation.
