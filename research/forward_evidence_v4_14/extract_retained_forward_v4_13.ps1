@@ -11,6 +11,12 @@
             if ((Get-Item -LiteralPath $Path).Length -gt 16777216) { throw 'oversize' }
             Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
         }
+        function AP-Sha([string] $Path) {
+            $stream = [IO.File]::OpenRead($Path)
+            $hash = [Security.Cryptography.SHA256]::Create()
+            try { return [BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
+            finally { $hash.Dispose(); $stream.Dispose() }
+        }
         function AP-Stats($Value) {
             $r = [ordered]@{}
             foreach ($key in @('elements','finite','nan','posinf','neginf')) {
@@ -89,7 +95,7 @@
         $hashes = [ordered]@{}; $docs = @{}
         foreach ($name in $files) {
             $path = Join-Path $report $name; $docs[$name] = AP-Read $path
-            $hashes[$name] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $hashes[$name] = (AP-Sha $path)
         }
         $stage = $docs[$files[0]]
         if ($stage.schema -cne 'arabicprm-private-forward-stages-v4.13' -or $stage.flags.return_probs -ne $true -or $stage.validation.finite_all -ne $share.validation.finite_all -or $stage.validation.unit_interval_all -ne $share.validation.unit_interval_all) { throw 'stage' }
@@ -120,6 +126,7 @@
                 if ($null -ne $row.floating_buffers) { $v = $row.floating_buffers.PSObject.Properties[$name] }
                 if ($null -ne $v) { $s=AP-Stats $v.Value; $buffers[$name]=$s; if (-not $s.all_finite) { $invalid=$true } }
             }
+            if ($row.quant_state_present -isnot [bool]) { throw 'quantization_state' }
             if ($row.quant_state_present -ne $true) { $missing++ }
             if ($invalid) { $badQuant++ }
             $name = AP-Name ([string]$row.module_private)
@@ -129,7 +136,8 @@
                 if ([string]$row.compute_dtype -cmatch '^torch\.(float16|float32|bfloat16)$') { $compute=$row.compute_dtype }
                 if ([string]$row.weight_dtype -cmatch '^torch\.(uint8|float16|float32|bfloat16)$') { $weight=$row.weight_dtype }
                 if ([string]$row.quant_type -cmatch '^(nf4|fp4)$') { $type=$row.quant_type }
-                $qrows += [pscustomobject]@{module=$name; class=$class; compute_dtype=$compute; weight_dtype=$weight; quant_type=$type; nested=($row.nested -eq $true); quant_state_present=($row.quant_state_present -eq $true); floating_buffers=[pscustomobject]$buffers}
+                $nested=$null; if ($row.nested -is [bool]) { $nested=$row.nested }
+                $qrows += [pscustomobject]@{module=$name; class=$class; compute_dtype=$compute; weight_dtype=$weight; quant_type=$type; nested=$nested; quant_state_present=($row.quant_state_present -eq $true); floating_buffers=[pscustomobject]$buffers}
             }
         }
         $head = $docs[$files[2]]; $cast = $docs[$files[3]]
@@ -139,7 +147,7 @@
             $validation[$key]=$stage.validation.$key
         }
         foreach ($name in $files) {
-            if ((Get-FileHash -LiteralPath (Join-Path $report $name) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $hashes[$name]) { throw 'changed' }
+            if ((AP-Sha (Join-Path $report $name)) -cne $hashes[$name]) { throw 'changed' }
         }
         [pscustomobject]@{
             schema='arabicprm-sanitized-retained-numerics-v4.14'; reservations_consumed=3; new_model_operations=0

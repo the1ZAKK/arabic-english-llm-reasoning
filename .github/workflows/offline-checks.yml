@@ -169,6 +169,9 @@ jobs:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.11"
+      - name: Extract sanitized retained numerical evidence with native PowerShell 5.1 synthetic fixtures
+        if: runner.os == 'Windows'
+        run: python -B scripts/check_retained_numerics_windows_v4_14.py
       - name: Check actual installed Edge or Chrome on public and synthetic review fixtures only
         run: python -B research/prm_arabic_english/check_review_browsers_v2_2.py --output-dir "${{ runner.temp }}/arabicprm-browser-evidence"
       - name: Retain browser screenshots and fixture-only verification evidence
@@ -825,9 +828,6 @@ jobs:
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0
-      - name: Extract sanitized retained numerical evidence with native PowerShell 5.1 synthetic fixtures
-        if: runner.os == 'Windows'
-        run: python -B scripts/check_retained_numerics_windows_v4_14.py
       - name: Verify native fit CMD hashes and CI execution block without models
         if: runner.os == 'Windows'
         shell: pwsh

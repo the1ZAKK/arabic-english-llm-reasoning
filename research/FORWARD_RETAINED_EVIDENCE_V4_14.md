@@ -90,7 +90,7 @@ cast-back-only mitigation, anti-correlated extrema that do not prove actual
 product overflow, and residual overflow before the norm's existing FP32 cast.
 No real weights or GPU forward is used. The stdlib interpreter has deterministic
 mask/activation/unknown-role, head/quantization-separation and no-authorization
-regressions. Native Windows tests exercise the exact extraction block on eight
+regressions. Native Windows tests exercise the exact extraction block on nine
 synthetic records, including redaction, missing/invalid buffers, false head
 checks, corrupt counts and wrong claims; all input bytes must remain unchanged.
 CI results on the published commit establish these software behaviors only.
@@ -112,3 +112,9 @@ and oracle accuracies and paired differences remain N/A. After retained evidence
 resolves the numerical blocker, valid base/adapted bounded qualification must
 precede the separately authorized frozen evaluation. Do not reuse this closed
 probe's three reservations or any historical allowance.
+
+The first native Windows test exposed unavailable `Get-FileHash` autoloading in
+the isolated child shell. The extractor now uses .NET streaming SHA256 directly;
+a separate native fixture deliberately disables that cmdlet. No laptop package,
+profile, PATH, policy, guard or runtime source is changed. The initial CI failures
+remain recorded; the corrected command must pass native CI before delivery.

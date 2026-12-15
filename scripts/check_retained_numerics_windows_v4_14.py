@@ -61,7 +61,7 @@ def main():
         '$PSVersionTable.PSVersion.ToString()'],capture_output=True,text=True,check=True)
     assert parser.stdout.strip().startswith('5.1.')
     script=ROOT/'research/forward_evidence_v4_14/extract_retained_forward_v4_13.ps1'
-    for case in ('healthy_extract','redaction','missing_quant_state','invalid_quant_buffer','false_head_check',
+    for case in ('healthy_extract','no_hash_cmdlet','redaction','missing_quant_state','invalid_quant_buffer','false_head_check',
                  'wrong_claim','corrupt_counts','missing_file'):
         with tempfile.TemporaryDirectory(prefix='retained numerical evidence ') as temp:
             root=Path(temp)/'ArabicPRM/forward-probe-v4-13';report=root/'reports'/('a'*32)
@@ -84,8 +84,12 @@ def main():
             for name,value in docs.items():(report/name).write_text(json.dumps(value))
             if case=='missing_file':(report/'head_restoration_private.json').unlink()
             before={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
-            run=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-File',str(script)],
-                capture_output=True,encoding='utf-8',env=os.environ|{'LOCALAPPDATA':temp})
+            command=['powershell.exe','-NoProfile','-NonInteractive','-File',str(script)]
+            if case=='no_hash_cmdlet':
+                command=['powershell.exe','-NoProfile','-NonInteractive','-Command',
+                    "function Get-FileHash { throw 'unavailable_hash_cmdlet' }; & $env:AP_FIXTURE_SCRIPT"]
+            run=subprocess.run(command,capture_output=True,encoding='utf-8',
+                env=os.environ|{'LOCALAPPDATA':temp,'AP_FIXTURE_SCRIPT':str(script)})
             after={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
             assert before==after,(case,'modified retained files')
             assert 'SECRET_PERSON' not in run.stdout+run.stderr,(case,'private data exposed')
@@ -113,7 +117,7 @@ def main():
             if case=='invalid_quant_buffer':assert result['quantization']['nonfinite_buffer_modules']==1
             if case=='false_head_check':assert result['heads']['restore_equal']['summary.weight'] is False
             print('NATIVE RETAINED EXTRACTION PASSED:',case)
-    print('8 native PowerShell 5.1 fixtures passed; retained bytes unchanged, paths/raw tensors excluded, zero model operations.')
+    print('9 native PowerShell 5.1 fixtures passed; retained bytes unchanged, paths/raw tensors excluded, zero model operations.')
 
 
 if __name__=='__main__':main()
