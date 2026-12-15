@@ -84,6 +84,7 @@ MODULES = (
     "test_retained_numerics_v4_14",
     "test_attention_repair_v4_15",
     "test_annotation_batch_v4_16",
+    "test_annotation_batch_v4_17",
     "test_annotation_extension_audit_v4_16",
     "test_matched_qualification_v4_16",
     "test_armath_handoff_v4_16",

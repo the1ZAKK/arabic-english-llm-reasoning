@@ -1,3 +1,18 @@
+## 16 December2026 — v4.17 additional1000 selection frozen before authoring
+
+Recovered actual research HEAD2c1882b7e468e88ce693843d411b0b2ae8b03087 and verified
+the private205-problem packet. Select1000 of3174 remaining eligible development
+records under exact-text duplicate, prior205, translated-origin, known-overlap
+and protected-component exclusions. No solver/quality-success filter or future
+partition borrowing. The fixed forty batches must all receive substantive AI
+records, with partial interpretations retained and no replacement. Source novel
+tags are not independently authenticated Arabic-native authorship.
+SelectionSHA ccd19e5a904c9bdb508fc5fc642c9a66f82a462fe7db871f8889014d8bda7eae.
+No new drafts are yet counted at selection freeze. Baseline205:180 complete/25
+partial,586 primary steps;four separate controls unchanged;human ArMATH0. No
+model loading, GPU probe, candidate generation, scoring, training or allowance
+is authorized by this annotation task. [Frozen scope](annotation_v4_17/README.md).
+
 ## 16 December2026 — v4.16 preparation and fifty new AI drafts
 
 Recovered research HEAD9d691acc7f6a9448cc0307d94c4569d66adcf9d1. Published

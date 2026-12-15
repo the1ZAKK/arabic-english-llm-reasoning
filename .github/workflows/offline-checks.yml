@@ -38,6 +38,7 @@ on:
       - "research/attention_repair_v4_15/**"
       - "research/annotation_v4_15/**"
       - "research/annotation_v4_16/**"
+      - "research/annotation_v4_17/**"
       - "research/matched_qualification_v4_16/**"
       - "research/armath_handoff_v4_16/**"
       - "scripts/build_matched_qualification_windows_v4_16.py"
@@ -104,6 +105,7 @@ on:
       - "research/attention_repair_v4_15/**"
       - "research/annotation_v4_15/**"
       - "research/annotation_v4_16/**"
+      - "research/annotation_v4_17/**"
       - "research/matched_qualification_v4_16/**"
       - "research/armath_handoff_v4_16/**"
       - "scripts/build_matched_qualification_windows_v4_16.py"
@@ -185,6 +187,7 @@ jobs:
             research/attention_repair_v4_15
             research/annotation_v4_15
             research/annotation_v4_16
+            research/annotation_v4_17
             research/matched_qualification_v4_16
             research/armath_handoff_v4_16
             research/prepared_fit_handoff_v4_9_1
@@ -1094,6 +1097,19 @@ jobs:
         run: python -B -c "import sys,json;sys.path.insert(0,'research/prm_arabic_english');import annotation_batch_v4_11 as b;from pathlib import Path;actual=b.freeze(Path(sys.argv[1]),Path(sys.argv[2]));expected=json.loads(Path('research/annotation_v4_11/selection.json').read_bytes());assert actual==expected;print('ADDITIONAL50 SELECTION VERIFIED; zero model operations or human labels')" "${{ runner.temp }}/armath-audit" "${{ runner.temp }}/armath-v4-review"
       - name: Reproduce the next fixed fifty after155 prior IDs without annotation or future-test borrowing
         run: python -B -c "import sys,json;sys.path.insert(0,'research/prm_arabic_english');import annotation_batch_v4_16 as b;from pathlib import Path;s=b.freeze(r'${{ runner.temp }}/armath-audit');assert s==json.loads(Path('research/annotation_v4_16/selection.json').read_bytes());print('FIXED NEXT50 VERIFIED; zero model operations or human labels.')"
+      - name: Reproduce fixed additional1000 IDs without annotation or protected-data borrowing
+        shell: bash
+        run: |
+          python - <<'PYTEST'
+          import sys,json,os
+          from pathlib import Path
+          sys.path.insert(0,'research/prm_arabic_english')
+          import annotation_batch_v4_17 as batch
+          actual=batch.freeze(Path(os.environ['RUNNER_TEMP'])/'armath-audit')
+          expected=json.loads(Path('research/annotation_v4_17/selection.json').read_bytes())
+          assert actual==expected
+          print('FIXED1000 SELECTION VERIFIED; no annotation, model operation or human approval.')
+          PYTEST
       - name: Reproduce inactive ArMATH development proposal and zero-observation replay without models
         run: python -B research/prm_arabic_english/armath_development_v4_1.py prepare --audit-dir "${{ runner.temp }}/armath-audit" --output-dir "${{ runner.temp }}/armath-development-v4-1"
       - name: Parse the Windows launcher without starting inference
