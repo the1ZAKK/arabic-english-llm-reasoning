@@ -1,0 +1,14 @@
+{
+  "automatic_retries": false,
+  "change": "same source-bound eager attention for both conditions; base-only 32-token verification proposal",
+  "files": {
+    "approved_forward_probe_v4_13.pyz": "81758fd3e294d232500d7623fb1ca9a3fd4eac0ac4744d6d9d81368303044ba7",
+    "attention_repair_v4_15.py": "fa3744b9c4646312a704ef2cccf95be0cfda4ccae10a37b9a3b8b8345582025a",
+    "attention_repair_worker_v4_15.py": "d22cef5f71c7dda37dfa49a4be07e46a8775406ec61a4a66c04bc0ee9672d707",
+    "attention_scores_v4_15.py": "86f8ce5c3175a46b956538d9695197dd8c469f29c332b211b7f1e212d3c1512a",
+    "retained_evidence.json": "9eb121a44371f6a15000f79b47c04d8168273c35c0971b7f5ca0c05cdfcdc0e7"
+  },
+  "maximum_new_reservations": 3,
+  "precision_change": "FP32 QK scores/scaling/mask only; minimum-finite mask sentinels to -Inf",
+  "schema": "arabicprm-attention-repair-release-v4.15"
+}

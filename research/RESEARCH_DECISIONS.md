@@ -1,3 +1,21 @@
+## 15 December 2026 — promote attention scores only; retain causal semantics
+
+The supplied statistics identify the first invalid activation at layer0 attention
+context, not the head. They do not retain post-RoPE Q/K or score/mask/softmax
+values. Reproduce plausible mechanisms rather than declare the unobserved laptop
+operation proven. The smallest supported candidate promotes QK/scaling/mask
+arithmetic to FP32. Preserve minimum-finite causal-mask intent with exact -Inf;
+a naive cast can admit future keys. Preserve RoPE, NF4 compute, FP16 head,
+probability cast/value matmul and frozen reward validation. No clipping or NaN
+replacement. Match this policy in base/adapted comparisons, disclose arithmetic
+changes and require fresh exact-identity authorization for the inactive base32
+probe. Do not reuse the closed v4.13 claim or a prior budget.
+
+Continue annotation without forcing old ambiguities: five newly fixed native-
+tagged development records yield four complete AI drafts and one explicit
+rounding uncertainty. Previous150 and all human templates/history are preserved.
+No automatic benchmark/training endpoint promotion. [Evidence](ATTENTION_SCORE_REPAIR_V4_15.md).
+
 ## 15 December 2026 — distinguish observed boundaries from numerical causes
 
 The v4.13 report proves a finiteness failure with return_probs=True. It does not

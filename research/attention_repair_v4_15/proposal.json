@@ -1,0 +1,55 @@
+{
+  "attention_policy": {
+    "both_conditions_same_implementation_required": true,
+    "mask_minimum_finite_sentinel": "negative_infinity",
+    "probability_cast_and_value_matmul_changed": false,
+    "qk_scores_scaling_mask": "float32_autocast_disabled",
+    "rope_changed": false,
+    "source_sha256": "08742a7c82a8713bc22f632f01c97b7eca3ef0e947180e7d6c9beec4897c4ff8",
+    "spec": "qwen2-eager-fp32-scores-mask-sentinels-v4.15"
+  },
+  "controlled_experiment_authorized": false,
+  "failed_execution_share_sha256": "b9c570c34b79a66b1c4fe8041b1781aeb1ae3be0e50d8fa168d88d14da909050",
+  "failed_plan_sha256": "19766cc8db1b1bc2b3dbeec787c1adc42220ea77f77ba7bd1597bc4b7b4cda93",
+  "failed_release_sha256": "7d53e180418321472b9f32c2b1bbe94369c2163d14251122229dd290a01f39e0",
+  "full_fit_qualification": false,
+  "historical_A002_H002_pairing_verified": false,
+  "limits": {
+    "adapted_loads": 0,
+    "automatic_retries": 0,
+    "batch_size": 1,
+    "downloads": 0,
+    "forwards_1024": 0,
+    "fresh_base_loads": 1,
+    "generation_requests": 0,
+    "library_cuda_startups": 1,
+    "max_seconds": 600,
+    "maximum_reservations": 3,
+    "refunds": 0,
+    "scoring_cells": 0,
+    "sequence_length": 32,
+    "synthetic_forwards": 1,
+    "tokenizer_loads": 1,
+    "training_steps": 0
+  },
+  "minimum_available_ram_bytes": 6442450944,
+  "minimum_commit_headroom_bytes": 8589934592,
+  "minimum_free_gpu_bytes": 4294967296,
+  "old_claim_reopened": false,
+  "operations": [
+    "tokenizer_load",
+    "base_load",
+    "base_forward_32"
+  ],
+  "precision": {
+    "body": "unchanged_nf4_double_quant_float16",
+    "clipping_or_nan_replacement": false,
+    "replacement_weights": false,
+    "reward_head": "unchanged_float16",
+    "weights_only": true
+  },
+  "release_sha256": "97d17b09a628f43fc0733279b079fcfd555e3b737c7ba3a9bbb528b9522e3040",
+  "schema": "arabicprm-attention-repair-plan-v4.15",
+  "scope": "one_base_32_forward_with_fp32_attention_scores_and_private_stage_diagnostics",
+  "separate_explicit_authorization_required": true
+}

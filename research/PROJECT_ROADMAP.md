@@ -1,3 +1,18 @@
+## 15 December 2026 — targeted attention repair, then valid rewards
+
+1. Verify the inactive source-bound FP32 score/mask package offline on both OSes.
+2. Read-only local preparation checks the retained four files, history, exact
+   interpreter/checkpoints and current memory; no model operation or approval.
+3. Only separate exact-identity consent can authorize the new base32 check
+   (three reservations/600 seconds). Preserve the closed v4.13 claim.
+4. Valid base/adapted32/1,024 qualification with the SAME disclosed attention
+   policy must precede a separately authorized96/240 execution release. Do not
+   mix old eager and repaired scores or change the candidate pools/K prefixes.
+5. Continue independent Arabic annotation;155 AI drafts now138 complete/17
+   partial. The five added examples do not replace ambiguous prior cases or
+   constitute human validation. Independent problem/step annotation remains zero.
+[Evidence and next boundary](ATTENTION_SCORE_REPAIR_V4_15.md).
+
 ## 15 December 2026 — retained data before another GPU proposal
 
 Read the four already-retained numerical JSON files with the zero-write extractor.

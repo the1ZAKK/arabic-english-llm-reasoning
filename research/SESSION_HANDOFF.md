@@ -1,3 +1,30 @@
+## 15 December 2026 — v4.15 attention repair; no new model execution
+
+Recovered remote head aee56c3fcc685edd7330aab27a1834c5cfa21ff9. Actual supplied
+retained stats:8,320/49,152 layer0 attention-context NaNs before o_proj; finite
+Q/K/V; exact finite head restoration/cast;196 states present with finite audited
+buffers. Source-bound FP32 QK/scaling/mask arithmetic and causal sentinel handling
+are now implemented separately. Pinned CPU and native packaging tests must pass;
+they do not prove the actual laptop cause or valid real rewards. All previous
+runtime releases/checkpoints/claims/ledgers stay unchanged and closed.
+
+The new default launcher is preparation-only. Expected local status:
+readonly_attention_repair_prepared_not_authorized. It must preserve the four
+retained-file hashes and recover the exact approved interpreter. Proposed scope:
+one startup/tokenizer/base NF4 original-head load/base32 synthetic forward,
+three reservations,600 seconds. It has no current authorization. Do not execute
+or regenerate an approved identity. Read [exact handoff](attention_repair_v4_15/README.md).
+
+Five new fixed development examples:4 complete/1 partial AI drafts,15 new labels.
+Total155 primary AI traces:138 complete/17 partial;461 primary labels (434 correct,
+0 incorrect,27 uncertain), plus12 unchanged control labels (4 correct/8 incorrect).
+Independent human annotation0. Previous150 retained in the new private ZIP;
+packet SHA25689aab0d6cc735f65e48c8fc087f3787f6ec6c9ca9ec4cf2ee4d9ef94760a23a0.
+Actual controlled counts0/96 candidates,0/240 cells,zero scoring runs; all baseline
+accuracies and differences N/A. Next numerical gate is separately authorized
+base32 verification, then matched base/adapted bounded fit, then separately
+approved96/240 evaluation. No continuing background work after the session.
+
 ## 15 December 2026 — retained numerical extraction; annotation follow-up
 
 Starting remote/source milestone: da0db662f00eb7687dc769e5ffb50ead08ebffe5.

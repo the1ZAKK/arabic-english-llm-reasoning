@@ -1,0 +1,61 @@
+{
+  "annotation_started": false,
+  "future_test_candidates_selected": 0,
+  "human_annotations": 0,
+  "identity_refers_to_private_full_selection": true,
+  "kind": "fixed_five_additional_AI_development_selection_v4.15",
+  "model_operations": 0,
+  "previous_problems": 150,
+  "replacement_allowed": false,
+  "rule": "one per existing heuristic bucket; pinned audit development partition only; exclude all 150 prior IDs, folded-question duplicates, known exact project overlap and every future-test component; minimum seeded SHA256; no answer-success filter or replacements",
+  "seed": "armath-next5-development-v4.15-20261215",
+  "selected": [
+    {
+      "canonical_source_record_sha256": "b50c755d78961dc896f22d8bdb6227c145c48b590c3c48588a4d815691d9490f",
+      "equation_utf8_sha256": "477c2182d93a220705beb1964a75725a4589137a7b5be4a9495a3bdcead4434a",
+      "json_pointer": "/1038",
+      "problem_id": "ARMATH:260850e0510e:fold4:1038",
+      "question_utf8_sha256": "871ba82858efc78cdb5d91f7159142961894f6bcd4ac0c87dbc465a026a6db93",
+      "source_path": "datasets/armath/fold_4.json",
+      "source_url": "https://github.com/reem-codes/ArMATH/blob/260850e0510e95f709d0806b5fbdd9dc553e4458/datasets/armath/fold_4.json#L1-L1"
+    },
+    {
+      "canonical_source_record_sha256": "78b4c909fc90e970836ce3bf4b0936441954644065c4c97013b0edb250aae22a",
+      "equation_utf8_sha256": "bb8c84d38477dcaa51d02be16add14e97424317c818f148093ecf5fa0fcd66c2",
+      "json_pointer": "/508",
+      "problem_id": "ARMATH:260850e0510e:fold3:0508",
+      "question_utf8_sha256": "39b5ae6a7626c87f3f2d6edb1465bd084e46a5f49d57ece24ebbace169d7c5db",
+      "source_path": "datasets/armath/fold_3.json",
+      "source_url": "https://github.com/reem-codes/ArMATH/blob/260850e0510e95f709d0806b5fbdd9dc553e4458/datasets/armath/fold_3.json#L1-L1"
+    },
+    {
+      "canonical_source_record_sha256": "b0eb6b51bf0a295b964d5d5c687264079cd8ffc84f765111a5e59c8cdbedd107",
+      "equation_utf8_sha256": "17d7b3c5703fb82f61cf4f36ed54e386017b18074bb27a35e999c74ecf8e389d",
+      "json_pointer": "/407",
+      "problem_id": "ARMATH:260850e0510e:fold3:0407",
+      "question_utf8_sha256": "e8b9cc4a73c4265d8b0a34fa471d59228bed0dfcacc474ce89476003f2450240",
+      "source_path": "datasets/armath/fold_3.json",
+      "source_url": "https://github.com/reem-codes/ArMATH/blob/260850e0510e95f709d0806b5fbdd9dc553e4458/datasets/armath/fold_3.json#L1-L1"
+    },
+    {
+      "canonical_source_record_sha256": "9f810fa29453ff271f33c2a3ae14bcd265c8d2fbc937de1b1837e44ed8820aa1",
+      "equation_utf8_sha256": "6f9c16b7d9174c8716e7f38244e5623956980e617dcd0b3d9f79713c60877b03",
+      "json_pointer": "/632",
+      "problem_id": "ARMATH:260850e0510e:fold0:0632",
+      "question_utf8_sha256": "95c1a11a618833b193743f06ca57b06c6da86d6bd146eac30da20efdd5984fb6",
+      "source_path": "datasets/armath/fold_0.json",
+      "source_url": "https://github.com/reem-codes/ArMATH/blob/260850e0510e95f709d0806b5fbdd9dc553e4458/datasets/armath/fold_0.json#L1-L1"
+    },
+    {
+      "canonical_source_record_sha256": "fc74b56fa1db257446ff0b334c0a28e437544974da881a1d2d591008c6c6bc15",
+      "equation_utf8_sha256": "16b68cc211d555b90008e3b049fdb94c21ede9dc47d4e65156dd302a57f6ea7b",
+      "json_pointer": "/637",
+      "problem_id": "ARMATH:260850e0510e:fold3:0637",
+      "question_utf8_sha256": "f2705df258628a009f4a628c101f35f59f58229943bf825508bf3f0eedf3f4cc",
+      "source_path": "datasets/armath/fold_3.json",
+      "source_url": "https://github.com/reem-codes/ArMATH/blob/260850e0510e95f709d0806b5fbdd9dc553e4458/datasets/armath/fold_3.json#L1-L1"
+    }
+  ],
+  "selection_sha256": "5e1d25ed0d57f96de5c5011eccbefb6c1870f5e199189e0889f1ddeacfa5ae44",
+  "source_revision": "260850e0510e95f709d0806b5fbdd9dc553e4458"
+}

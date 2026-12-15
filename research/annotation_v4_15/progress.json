@@ -1,0 +1,45 @@
+{
+  "combined_AI_labels": {
+    "correct": 438,
+    "incorrect": 8,
+    "uncertain": 27
+  },
+  "combined_AI_steps": 473,
+  "controlled_generation_requests": 0,
+  "controlled_scoring_cells": 0,
+  "independent_human_completed": 0,
+  "independent_human_steps": 0,
+  "kind": "AI_annotation_additional5_v4.15",
+  "ledger_tail_sha256": "e79bc782ccc284ed3a4d1e93f53f9d94c46a88dc23ef70a44555ae790bd6dc12",
+  "new_AI_complete": 4,
+  "new_AI_partial": 1,
+  "new_AI_primary_traces": 5,
+  "new_AI_step_labels": {
+    "correct": 14,
+    "uncertain": 1
+  },
+  "new_AI_steps": 15,
+  "new_model_operations": 0,
+  "not_started_in_scope": 0,
+  "outside_scope_source_tagged_native_unstarted": 3378,
+  "previous150_unchanged": true,
+  "primary_AI_labels": {
+    "correct": 434,
+    "incorrect": 0,
+    "uncertain": 27
+  },
+  "primary_AI_steps": 461,
+  "private_packet_sha256": "89aab0d6cc735f65e48c8fc087f3787f6ec6c9ca9ec4cf2ee4d9ef94760a23a0",
+  "selection_sha256": "5e1d25ed0d57f96de5c5011eccbefb6c1870f5e199189e0889f1ddeacfa5ae44",
+  "synthetic_control_labels": {
+    "correct": 4,
+    "incorrect": 8,
+    "uncertain": 0
+  },
+  "synthetic_control_steps": 12,
+  "synthetic_control_traces_unchanged": 4,
+  "total_AI_complete": 138,
+  "total_AI_partial": 17,
+  "total_primary_traces": 155,
+  "training_or_benchmark_eligibility_granted": false
+}

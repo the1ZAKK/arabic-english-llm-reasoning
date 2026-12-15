@@ -35,6 +35,10 @@ on:
       - "research/forward_probe_v4_13/**"
       - "research/forward_evidence_v4_14/**"
       - "research/annotation_v4_14/**"
+      - "research/attention_repair_v4_15/**"
+      - "research/annotation_v4_15/**"
+      - "scripts/build_attention_repair_windows_v4_15.py"
+      - "scripts/check_attention_scores_v4_15.py"
       - "scripts/check_retained_numerics_windows_v4_14.py"
       - "scripts/check_qwen_numerics_v4_14.py"
       - "scripts/build_forward_probe_windows_v4_13.py"
@@ -92,6 +96,10 @@ on:
       - "research/forward_probe_v4_13/**"
       - "research/forward_evidence_v4_14/**"
       - "research/annotation_v4_14/**"
+      - "research/attention_repair_v4_15/**"
+      - "research/annotation_v4_15/**"
+      - "scripts/build_attention_repair_windows_v4_15.py"
+      - "scripts/check_attention_scores_v4_15.py"
       - "scripts/check_retained_numerics_windows_v4_14.py"
       - "scripts/check_qwen_numerics_v4_14.py"
       - "scripts/build_forward_probe_windows_v4_13.py"
@@ -164,6 +172,8 @@ jobs:
             research/forward_probe_v4_13
             research/forward_evidence_v4_14
             research/annotation_v4_14
+            research/attention_repair_v4_15
+            research/annotation_v4_15
             research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
@@ -172,6 +182,56 @@ jobs:
       - name: Extract sanitized retained numerical evidence with native PowerShell 5.1 synthetic fixtures
         if: runner.os == 'Windows'
         run: python -B scripts/check_retained_numerics_windows_v4_14.py
+      - name: Verify attention-repair preparation CMD hashes and native PowerShell 5.1 zero-operation CI stop
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.ToString() -notmatch '^5\.1\.') { throw 'Native PowerShell 5.1 required' }
+          $ErrorActionPreference = 'Stop'
+          function Invoke-APBaseFixture([string] $Path) {
+            & {
+              param([string] $Executable)
+              # Expected negative-test stderr is data in this child scope only.
+              $ErrorActionPreference = 'Continue'
+              $lines = @(& cmd.exe /d /c ('"'+$Executable+'"') 2>&1)
+              [pscustomobject]@{ Code=$LASTEXITCODE; Text=$lines }
+            } $Path
+          }
+          $launcher = (Resolve-Path research/attention_repair_v4_15/prepare_arabicprm_attention_repair_windows_v4_15.cmd).Path
+          $expected = ((Get-Content -Raw ($launcher+'.sha256')) -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expected) { throw 'Attention-repair preparation CMD full-file hash differs' }
+          $tokens = $null; $errors = $null
+          [Management.Automation.Language.Parser]::ParseFile((Resolve-Path research/attention_repair_v4_15/prepare_attention_repair_windows_v4_15.ps1).Path,[ref]$tokens,[ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          $sandbox = Join-Path $env:RUNNER_TEMP ('one base preparation fixtures '+[guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $sandbox | Out-Null
+          $oldLocal = $env:LOCALAPPDATA
+          try {
+            $env:ARABICPRM_ATTENTION_REPAIR_PREP_VERIFY_ONLY = '1'
+            $good = Invoke-APBaseFixture $launcher
+            if ($good.Code -ne 0 -or -not ($good.Text -match 'ATTENTION REPAIR PREPARATION CAPSULE VERIFIED:')) { throw 'Attention-repair preparation error capsule did not verify' }
+            foreach ($marker in @('PS','CAPSULE')) {
+              $bad = Join-Path $sandbox ('tampered '+$marker+'.cmd')
+              $raw = [IO.File]::ReadAllText($launcher)
+              $pattern = '(?m)^rem ARABICPRM-ATTENTION-REPAIR-'+$marker+' [A-Za-z0-9+/]'
+              $changed = [regex]::new($pattern).Replace($raw,('rem ARABICPRM-ATTENTION-REPAIR-'+$marker+' !'),1)
+              [IO.File]::WriteAllText($bad,$changed,[Text.Encoding]::ASCII)
+              $rejected = Invoke-APBaseFixture $bad
+              if ($rejected.Code -ne 1 -or -not ($rejected.Text -match 'SHA256 mismatch')) { throw 'Tampered attention-repair preparation CMD was not rejected' }
+            }
+            Remove-Item Env:ARABICPRM_ATTENTION_REPAIR_PREP_VERIFY_ONLY
+            $env:LOCALAPPDATA = $sandbox
+            $blocked = Invoke-APBaseFixture $launcher
+            if ($blocked.Code -ne 1 -or -not ($blocked.Text -match 'BLOCKED IN CI')) { throw 'Attention-repair preparation error inspector crossed CI boundary' }
+            if (Test-Path (Join-Path $sandbox 'ArabicPRM')) { throw 'Attention-repair preparation CI error review created research state' }
+            if ($ErrorActionPreference -ne 'Stop') { throw 'Fixture changed outer error policy' }
+            Write-Host 'NATIVE ONE ATTENTION REPAIR PREPARATION PASSED: PS5.1 parse, exact hashes, both tamper guards, zero model operations.'
+          } finally {
+            $env:LOCALAPPDATA = $oldLocal
+            Remove-Item Env:ARABICPRM_ATTENTION_REPAIR_PREP_VERIFY_ONLY -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $sandbox -Recurse -Force
+          }
+          exit 0
       - name: Check actual installed Edge or Chrome on public and synthetic review fixtures only
         run: python -B research/prm_arabic_english/check_review_browsers_v2_2.py --output-dir "${{ runner.temp }}/arabicprm-browser-evidence"
       - name: Retain browser screenshots and fixture-only verification evidence
@@ -1376,6 +1436,20 @@ jobs:
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
         run: python -B scripts/check_qwen_numerics_v4_14.py --output-dir "${{ runner.temp }}/arabicprm-qwen-numerics-v414"
+      - name: Validate source-bound FP32 attention scores, masking, RoPE, GQA and actual dispatch on CPU fixtures only
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          CUDA_VISIBLE_DEVICES: ""
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python -B scripts/check_attention_scores_v4_15.py --output-dir "${{ runner.temp }}/arabicprm-attention-scores-v415"
+      - name: Retain only synthetic attention-repair summary
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: attention-score-summary-${{ matrix.os }}
+          path: ${{ runner.temp }}/arabicprm-attention-scores-v415/summary.json
+          if-no-files-found: error
       - name: Retain only synthetic Qwen2 boundary summary
         uses: actions/upload-artifact@v6.0.0
         with:

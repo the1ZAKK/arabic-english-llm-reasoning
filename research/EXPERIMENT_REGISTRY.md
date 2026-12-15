@@ -1,3 +1,21 @@
+## v4.15 — attention-score repair and five additional AI drafts (inactive)
+
+Retained numerical evidence places8,320 NaNs before layer0 o_proj; Q/K/V, restored
+head and audited quantization buffers are finite. The first causal arithmetic
+operation remains unobserved. Pinned CPU fixtures reproduce FP16 score overflow,
+validate an FP32 reference, mask/GQA/RoPE/dtype semantics and unchanged reward
+validation. A separate exact-source, worker-scoped FP32 score/mask policy applies
+identically to both conditions. Base-only32 verification proposal: maximum3
+reservations/600 seconds, unapproved, zero new real model operations. All old
+releases/claims/reservations and the96/240 scope remain unchanged.
+
+Five source-tagged novel development examples selected before annotation add4
+complete/1 partial AI drafts and15 labels (14 correct/1 uncertain). Previous150
+preserved; totals155 primary traces,138 complete/17 partial,461 primary steps,
+plus4 unchanged controls/12 steps. Independent human labels0. Controlled outputs
+0/96;scoring cells0/240;completed scoring runs0;all selector accuracies/differences
+N/A. [Versioned evidence and identities](ATTENTION_SCORE_REPAIR_V4_15.md).
+
 ## 15 December 2026 — actual v4.13 failure and offline v4.14 follow-up
 
 v4.13 report canonical identity:

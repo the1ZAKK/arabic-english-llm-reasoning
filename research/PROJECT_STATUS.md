@@ -1,3 +1,22 @@
+## 15 December 2026 — attention repair prepared; 155 AI drafts
+
+Actual retained data: first observed invalid activation is layer0 attention context
+before o_proj (8,320/49,152 NaNs); Q/K/V finite, exact finite head conversions,
+196 present NF4 states and finite audited buffers. Post-RoPE scores/masks/softmax
+were not retained; FP16 score overflow is reproduced synthetically, not proven
+on the laptop. A new exact-source in-memory projection promotes QK/scaling/mask
+to FP32 and preserves causal blocking; all other precision and reward guards
+remain. One inactive base32/3-reservation/600-second proposal is prepared.
+No old claim is reopened and no new model operation is authorized or run.
+[Evidence and bounded handoff](ATTENTION_SCORE_REPAIR_V4_15.md).
+
+Five new fixed development problems add four complete and one partial AI draft;
+previous150 remain byte-exact. Total155 primary traces: **138 complete /17 partial**,
+461 labels (434 correct/27 uncertain). Four separate controls retain12 labels
+(4 correct/8 incorrect). Independent human annotation zero. Actual controlled
+study remains0/96 candidates,0/240 cells,zero scoring runs,N/A accuracies.
+[Sanitized annotation progress](annotation_v4_15/README.md).
+
 ## 15 December 2026 — closed forward evidence; one additional AI-complete problem
 
 Actual v4.13: three reservations spent, nonfinite returned rewards, first category
