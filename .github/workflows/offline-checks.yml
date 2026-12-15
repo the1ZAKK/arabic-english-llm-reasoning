@@ -37,6 +37,9 @@ on:
       - "research/annotation_v4_14/**"
       - "research/attention_repair_v4_15/**"
       - "research/annotation_v4_15/**"
+      - "research/annotation_v4_16/**"
+      - "research/matched_qualification_v4_16/**"
+      - "research/armath_handoff_v4_16/**"
       - "scripts/build_attention_repair_windows_v4_15.py"
       - "scripts/check_attention_scores_v4_15.py"
       - "scripts/check_retained_numerics_windows_v4_14.py"
@@ -98,6 +101,9 @@ on:
       - "research/annotation_v4_14/**"
       - "research/attention_repair_v4_15/**"
       - "research/annotation_v4_15/**"
+      - "research/annotation_v4_16/**"
+      - "research/matched_qualification_v4_16/**"
+      - "research/armath_handoff_v4_16/**"
       - "scripts/build_attention_repair_windows_v4_15.py"
       - "scripts/check_attention_scores_v4_15.py"
       - "scripts/check_retained_numerics_windows_v4_14.py"
@@ -174,6 +180,9 @@ jobs:
             research/annotation_v4_14
             research/attention_repair_v4_15
             research/annotation_v4_15
+            research/annotation_v4_16
+            research/matched_qualification_v4_16
+            research/armath_handoff_v4_16
             research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
@@ -1027,6 +1036,8 @@ jobs:
         run: python -B research/prm_arabic_english/armath_feasibility_v4.py --audit-dir "${{ runner.temp }}/armath-audit" --output-dir "${{ runner.temp }}/armath-v4-review" --expected-output-sha256 research/armath_v4_0/expected_artifacts.json --quiet
       - name: Reproduce the fixed additional fifty IDs without annotating or borrowing future-test records
         run: python -B -c "import sys,json;sys.path.insert(0,'research/prm_arabic_english');import annotation_batch_v4_11 as b;from pathlib import Path;actual=b.freeze(Path(sys.argv[1]),Path(sys.argv[2]));expected=json.loads(Path('research/annotation_v4_11/selection.json').read_bytes());assert actual==expected;print('ADDITIONAL50 SELECTION VERIFIED; zero model operations or human labels')" "${{ runner.temp }}/armath-audit" "${{ runner.temp }}/armath-v4-review"
+      - name: Reproduce the next fixed fifty after155 prior IDs without annotation or future-test borrowing
+        run: python -B -c "import sys,json;sys.path.insert(0,'research/prm_arabic_english');import annotation_batch_v4_16 as b;from pathlib import Path;s=b.freeze(r'${{ runner.temp }}/armath-audit');assert s==json.loads(Path('research/annotation_v4_16/selection.json').read_bytes());print('FIXED NEXT50 VERIFIED; zero model operations or human labels.')"
       - name: Reproduce inactive ArMATH development proposal and zero-observation replay without models
         run: python -B research/prm_arabic_english/armath_development_v4_1.py prepare --audit-dir "${{ runner.temp }}/armath-audit" --output-dir "${{ runner.temp }}/armath-development-v4-1"
       - name: Parse the Windows launcher without starting inference

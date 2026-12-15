@@ -1,0 +1,27 @@
+{
+  "active_experiment_budget": false,
+  "attention_evidence_retained": true,
+  "attention_policy": "qwen2-eager-fp32-scores-mask-sentinels-v4.15",
+  "automatic_retry_allowed": false,
+  "detailed_stage_evidence_private": true,
+  "first_bad_stage_kind": null,
+  "full_fit_demonstrated": false,
+  "generation_requests": 0,
+  "ledger_integrity": true,
+  "old_claim_reopened": false,
+  "operations_dispatched": 3,
+  "plan_sha256": "f984fc5582721590e147af50ef603512701fe97f4ca0d175d92e4f681b8a81ae",
+  "release_sha256": "97d17b09a628f43fc0733279b079fcfd555e3b737c7ba3a9bbb528b9522e3040",
+  "reservations_consumed": 3,
+  "return_probs_observed": true,
+  "schema": "arabicprm-attention-repair-share-v4.15",
+  "scoring_cells": 0,
+  "status": "base32_validation_passed_not_full_fit",
+  "tensor_diagnostics_retained": true,
+  "validation": {
+    "finite_all": true,
+    "frozen_range_check_would_be_evaluated": true,
+    "frozen_validation_passes": true,
+    "unit_interval_all": true
+  }
+}

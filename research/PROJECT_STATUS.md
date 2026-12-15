@@ -1,3 +1,17 @@
+## 16 December 2026 — base32 success; next fifty fixed before annotation
+
+The actual supplied v4.15 report confirms base32 validation with finite [0,1]
+rewards, three spent reservations, no bad observed stage and the disclosed FP32
+attention policy. The success remains closed and is not full fit or scoring.
+Matched base/original-head and adapted A002/H00232/1,024 qualification is being
+prepared as a NEW inactive seven-reservation/30-minute proposal. Pairing remains
+historically unverified; no model operation is authorized here.
+
+The next fifty development IDs are frozen before annotation, excluding all155
+prior IDs and future-test components. Previous155 remain138 complete/17 partial
+AI drafts, zero independent human labels. Controlled results remain0/96 candidates,
+0/240 scoring cells and zero PRM scoring runs. See annotation_v4_16/selection.json.
+
 ## 15 December 2026 — attention repair prepared; 155 AI drafts
 
 Actual retained data: first observed invalid activation is layer0 attention context

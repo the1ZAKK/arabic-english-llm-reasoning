@@ -83,6 +83,7 @@ MODULES = (
     "test_forward_probe_v4_13",
     "test_retained_numerics_v4_14",
     "test_attention_repair_v4_15",
+    "test_annotation_batch_v4_16",
 )
 
 if __name__ == "__main__":
