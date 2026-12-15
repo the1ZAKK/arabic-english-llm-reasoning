@@ -92,6 +92,18 @@ def main():
             if case in ('wrong_claim','corrupt_counts','missing_file'):
                 assert run.returncode!=0 and 'No files were changed' in run.stderr,(case,run.stdout,run.stderr)
                 continue
+            if run.returncode!=0 and case=='healthy_extract':
+                # Disposable synthetic data only. The delivered extractor keeps
+                # its private-safe fixed error; this diagnostic copy is never
+                # used on laptop files or published as an executable handoff.
+                debug=Path(temp)/'synthetic_debug.ps1'
+                raw=script.read_text()
+                marker="        throw 'Retained evidence is missing, inconsistent, or unsafe to display. No files were changed and no model operation ran.'"
+                assert raw.count(marker)==1
+                debug.write_text(raw.replace(marker,"        Write-Output ('SYNTHETIC ERROR: '+$_.Exception.Message+'; line '+$_.InvocationInfo.ScriptLineNumber); throw 'synthetic_debug_only'"))
+                detail=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-File',str(debug)],
+                    capture_output=True,encoding='utf-8',env=os.environ|{'LOCALAPPDATA':temp})
+                print(detail.stdout)
             assert run.returncode==0,(case,run.stderr)
             result=json.loads(run.stdout);assert result['new_model_operations']==0
             assert result['heads']['restore_equal']['summary.bias'] is True
