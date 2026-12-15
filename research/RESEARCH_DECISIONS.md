@@ -1,3 +1,26 @@
+## 16 December2026 — bounded fit evidence, fixed annotations and honest scoring readiness
+
+Accept the authentic v4.15 report as base32 synthetic validation only. Require
+its closed claim, success receipt/anchor and original history before proposing
+new operations. Reuse the exact v4.15 attention source in both matched conditions;
+do not alter checkpoint bytes, NF4/FP16, causal masking or finite/[0,1] checks.
+The new seven-operation/30-minute plan requires separate authorization; neither
+this preparation directive nor previous closed-fit approval supplies it.
+
+Freeze50 new dev IDs before authoring; preserve155 earlier drafts and all heldout
+components. Accept42 AI-complete drafts while retaining8 partial cases, rather
+than force assumptions or replacement. Preserve three question/equation
+contradictions; derive circle answers symbolically when π rounding is unstated.
+AI arithmetic/symbolic checks do not become independent human judgments.
+
+Do not label fallback selection as PRM scoring performance. Reuse frozen selectors,
+pool seals, operation roster and11 technical endpoints, but expose the legacy
+safetensors backend's incompatibility with the chosen .bin/.pt and repaired
+attention path. A qualified versioned transport and authentic English mirrors
+remain execution prerequisites; no old runtime is silently substituted. Current
+actual measurements stay0/96,0/240,0 scoring runs,N/A accuracies and differences.
+[Contingent handoff](armath_handoff_v4_16/README.md).
+
 ## 15 December 2026 — promote attention scores only; retain causal semantics
 
 The supplied statistics identify the first invalid activation at layer0 attention

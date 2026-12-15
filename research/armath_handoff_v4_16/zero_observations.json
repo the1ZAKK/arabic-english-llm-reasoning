@@ -1,0 +1,392 @@
+{
+  "active_budget_created": false,
+  "all96_slots_retained": true,
+  "authenticated_completed_PRM_runs": 0,
+  "canonical_arabic_scores": {
+    "adapter_nf4": 0,
+    "base_nf4": 0
+  },
+  "external_observations_independently_authenticated": false,
+  "fallbacks": {
+    "ARMATH:260850e0510e:fold0:0078:K1": [],
+    "ARMATH:260850e0510e:fold0:0078:K2": [],
+    "ARMATH:260850e0510e:fold0:0078:K4": [],
+    "ARMATH:260850e0510e:fold0:0078:K8": [],
+    "ARMATH:260850e0510e:fold0:0675:K1": [],
+    "ARMATH:260850e0510e:fold0:0675:K2": [],
+    "ARMATH:260850e0510e:fold0:0675:K4": [],
+    "ARMATH:260850e0510e:fold0:0675:K8": [],
+    "ARMATH:260850e0510e:fold0:0832:K1": [],
+    "ARMATH:260850e0510e:fold0:0832:K2": [],
+    "ARMATH:260850e0510e:fold0:0832:K4": [],
+    "ARMATH:260850e0510e:fold0:0832:K8": [],
+    "ARMATH:260850e0510e:fold1:0152:K1": [],
+    "ARMATH:260850e0510e:fold1:0152:K2": [],
+    "ARMATH:260850e0510e:fold1:0152:K4": [],
+    "ARMATH:260850e0510e:fold1:0152:K8": [],
+    "ARMATH:260850e0510e:fold1:0528:K1": [],
+    "ARMATH:260850e0510e:fold1:0528:K2": [],
+    "ARMATH:260850e0510e:fold1:0528:K4": [],
+    "ARMATH:260850e0510e:fold1:0528:K8": [],
+    "ARMATH:260850e0510e:fold2:0253:K1": [],
+    "ARMATH:260850e0510e:fold2:0253:K2": [],
+    "ARMATH:260850e0510e:fold2:0253:K4": [],
+    "ARMATH:260850e0510e:fold2:0253:K8": [],
+    "ARMATH:260850e0510e:fold2:0307:K1": [],
+    "ARMATH:260850e0510e:fold2:0307:K2": [],
+    "ARMATH:260850e0510e:fold2:0307:K4": [],
+    "ARMATH:260850e0510e:fold2:0307:K8": [],
+    "ARMATH:260850e0510e:fold2:0622:K1": [],
+    "ARMATH:260850e0510e:fold2:0622:K2": [],
+    "ARMATH:260850e0510e:fold2:0622:K4": [],
+    "ARMATH:260850e0510e:fold2:0622:K8": [],
+    "ARMATH:260850e0510e:fold2:0798:K1": [],
+    "ARMATH:260850e0510e:fold2:0798:K2": [],
+    "ARMATH:260850e0510e:fold2:0798:K4": [],
+    "ARMATH:260850e0510e:fold2:0798:K8": [],
+    "ARMATH:260850e0510e:fold2:0836:K1": [],
+    "ARMATH:260850e0510e:fold2:0836:K2": [],
+    "ARMATH:260850e0510e:fold2:0836:K4": [],
+    "ARMATH:260850e0510e:fold2:0836:K8": [],
+    "ARMATH:260850e0510e:fold4:0662:K1": [],
+    "ARMATH:260850e0510e:fold4:0662:K2": [],
+    "ARMATH:260850e0510e:fold4:0662:K4": [],
+    "ARMATH:260850e0510e:fold4:0662:K8": [],
+    "ARMATH:260850e0510e:fold4:0735:K1": [],
+    "ARMATH:260850e0510e:fold4:0735:K2": [],
+    "ARMATH:260850e0510e:fold4:0735:K4": [],
+    "ARMATH:260850e0510e:fold4:0735:K8": []
+  },
+  "generated_candidates": 0,
+  "human_validated_accuracy": false,
+  "k_tables": {
+    "1": {
+      "oracle": {
+        "accuracy": null,
+        "all_problem_accuracy_bounds": [
+          0.0,
+          1.0
+        ],
+        "failures": 0,
+        "problems": 11,
+        "successes": 0,
+        "unresolved": 11
+      },
+      "paired_development_differences": {
+        "adapter_nf4_minus_answer_majority": null,
+        "adapter_nf4_minus_base_nf4": null,
+        "adapter_nf4_minus_first": null,
+        "base_nf4_minus_answer_majority": null,
+        "base_nf4_minus_first": null
+      },
+      "selectors": {
+        "adapter_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "answer_majority": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        },
+        "base_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "first": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        }
+      },
+      "uniform_random_expectation": null
+    },
+    "2": {
+      "oracle": {
+        "accuracy": null,
+        "all_problem_accuracy_bounds": [
+          0.0,
+          1.0
+        ],
+        "failures": 0,
+        "problems": 11,
+        "successes": 0,
+        "unresolved": 11
+      },
+      "paired_development_differences": {
+        "adapter_nf4_minus_answer_majority": null,
+        "adapter_nf4_minus_base_nf4": null,
+        "adapter_nf4_minus_first": null,
+        "base_nf4_minus_answer_majority": null,
+        "base_nf4_minus_first": null
+      },
+      "selectors": {
+        "adapter_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "answer_majority": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        },
+        "base_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "first": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        }
+      },
+      "uniform_random_expectation": null
+    },
+    "4": {
+      "oracle": {
+        "accuracy": null,
+        "all_problem_accuracy_bounds": [
+          0.0,
+          1.0
+        ],
+        "failures": 0,
+        "problems": 11,
+        "successes": 0,
+        "unresolved": 11
+      },
+      "paired_development_differences": {
+        "adapter_nf4_minus_answer_majority": null,
+        "adapter_nf4_minus_base_nf4": null,
+        "adapter_nf4_minus_first": null,
+        "base_nf4_minus_answer_majority": null,
+        "base_nf4_minus_first": null
+      },
+      "selectors": {
+        "adapter_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "answer_majority": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        },
+        "base_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "first": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        }
+      },
+      "uniform_random_expectation": null
+    },
+    "8": {
+      "oracle": {
+        "accuracy": null,
+        "all_problem_accuracy_bounds": [
+          0.0,
+          1.0
+        ],
+        "failures": 0,
+        "problems": 11,
+        "successes": 0,
+        "unresolved": 11
+      },
+      "paired_development_differences": {
+        "adapter_nf4_minus_answer_majority": null,
+        "adapter_nf4_minus_base_nf4": null,
+        "adapter_nf4_minus_first": null,
+        "base_nf4_minus_answer_majority": null,
+        "base_nf4_minus_first": null
+      },
+      "selectors": {
+        "adapter_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "answer_majority": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        },
+        "base_nf4": {
+          "accuracy": null,
+          "correct": null,
+          "fallback_sensitive_outcome": {
+            "accuracy": null,
+            "all_problem_accuracy_bounds": [
+              0.0,
+              1.0
+            ],
+            "failures": 0,
+            "problems": 11,
+            "successes": 0,
+            "unresolved": 11
+          },
+          "measurement_status": "incomplete_PRM_scores_with_fallbacks_retained_separately",
+          "total": 11
+        },
+        "first": {
+          "accuracy": null,
+          "all_problem_accuracy_bounds": [
+            0.0,
+            1.0
+          ],
+          "failures": 0,
+          "measurement_status": "incomplete",
+          "problems": 11,
+          "successes": 0,
+          "unresolved": 11
+        }
+      },
+      "uniform_random_expectation": null
+    }
+  },
+  "new_model_operations": 0,
+  "schema": "arabicprm-armath-contingent-replay-v4.16",
+  "selection_seal_sha256": "b86aaf4535d6c2ab78801a58dff5c890c4d5b75cd93b661d2a7c7a148d3bad72",
+  "technical_reference_denominator": 11
+}

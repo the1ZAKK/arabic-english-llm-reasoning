@@ -1,3 +1,40 @@
+## 16 December2026 — v4.16 preparation and fifty new AI drafts
+
+Recovered research HEAD9d691acc7f6a9448cc0307d94c4569d66adcf9d1. Published
+selection milestone37ded84de94b2225053f4f87bdbc39c27ac4c973 before annotating50
+new source-tagged novel development records; its Windows/Linux CI49603954782
+passed all four jobs. The supplied actual v4.15 execution report proves base32
+valid rewards with3 spent reservations; preserve the successful closed claim.
+
+New matched proposal449007ae54fa7ac96022f568b38ff3bd42ddd438ec20ebdf97ce0c101cd7d680,
+release4664c317c4e11ca1a4b3a1dc50721496870590f5d3bdaafcbd74f6f4493c09d3.
+Preparation-only CMD0bb8a6e15b41b100bf98d7289b17d80cf6bb741dc93dc489be846bd7c3b0780b.
+Expected readonly_matched_qualification_prepared_not_authorized. Require actual
+local success receipt/anchor, runtime/checkpoint/installed-source identities and
+current6 GiB free RAM/8 GiB commit/4 GiB GPU gates. No model operation/allowance
+is authorized here. Separate exact-identity consent precedes7 reservations:
+one tokenizer, two fresh loads, four32/1,024 forwards batch1,1,800 seconds.
+Both conditions use unchanged v4.15 attention and original NF4/FP16. Historical
+A002/H002 training pairing stays unverified. [Local steps](matched_qualification_v4_16/README.md).
+
+Private205-problem AI packet preserves previous155 ZIP byte-for-byte. New50:
+42 complete/8 partial,125 labels (117 correct/8 uncertain),93 rational and3
+symbolic technical checks. Totals180 complete/25 partial,586 primary labels
+(551 correct/35 uncertain), plus12 unchanged synthetic-control labels (4 correct/
+8 incorrect); combined598. Independent human problems/steps0. Private packetSHA
+25735183ceb147fe9182d2c48fc31a00fc1b9ed8c6e77592017c54ce9c66212a.
+Do not publish raw private solution/reviewer records or promote eligibility.
+
+Controlled evaluation remains0/96 candidates,0/240 cells,0 completed PRM scoring
+runs. Frozen roster, request hashes and K prefixes are unchanged. The contingent
+handoff records11 provisional technical reference keys and explicitly identifies
+legacy safetensors-backend incompatibility. After real matched qualification,
+bind the qualified loader/attention to a separate scoring transport; verify32
+English diagnostic cells' authentic mirrors/step alignment; obtain separately
+scoped96/240 approval. No completed baseline/PRM accuracy exists yet. Keep AI
+annotations outside the generated-candidate pool. No continuing background work
+after this session, no new model operation, training, export or budget activation.
+
 ## 15 December 2026 — v4.15 attention repair; no new model execution
 
 Recovered remote head aee56c3fcc685edd7330aab27a1834c5cfa21ff9. Actual supplied

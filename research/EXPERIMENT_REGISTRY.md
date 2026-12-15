@@ -1,3 +1,29 @@
+## v4.16 — actual base32 success, matched proposal and additional fixed fifty
+
+Actual supplied v4.15 execution report canonical SHA256:
+97618ccc99dad3fed5a1616dbd3a4a63f9f6df0a7a575fe3d1365ca6e6363019.
+Status base32_validation_passed_not_full_fit;3 dispatched/spent;finite [0,1]
+rewards;successful claim preserved. No adapted/1,024 or scoring result inferred.
+
+New inactive matched qualification plan:
+449007ae54fa7ac96022f568b38ff3bd42ddd438ec20ebdf97ce0c101cd7d680.
+Release4664c317c4e11ca1a4b3a1dc50721496870590f5d3bdaafcbd74f6f4493c09d3.
+Seven reservations/1,800 seconds, one tokenizer, two condition loads, four
+forwards32/1,024 batch1. Unchanged v4.15 attention in both; no current approval.
+No old claim/budget reopened. Historical A002/H002 pairing unverified.
+
+Selection37ded84 fixes50 additional IDs before annotations; selectionSHA
+ d1a0f6d66a362f5d5a0c47d8848b4f7f5ab9a636d603af1d70da2e366f75846c.
+AI outcomes42 complete/8 partial,125 steps; totals205 primary drafts180 complete/
+25 partial,586 primary steps. Controls separate12;combined598 labels (555 correct,
+8 incorrect exclusively controls,35 uncertain). Independent human annotation0.
+Private packetSHA25735183ceb147fe9182d2c48fc31a00fc1b9ed8c6e77592017c54ce9c66212a.
+
+Frozen96/240 unchanged;0 real candidates/0 scoring cells/0 completed scoring runs.
+Contingent handoff and missing transport/mirror/authorization gates are explicit.
+[Evidence](matched_qualification_v4_16/README.md), [annotations](annotation_v4_16/README.md),
+[evaluation](armath_handoff_v4_16/README.md).
+
 ## v4.15 — attention-score repair and five additional AI drafts (inactive)
 
 Retained numerical evidence places8,320 NaNs before layer0 o_proj; Q/K/V, restored

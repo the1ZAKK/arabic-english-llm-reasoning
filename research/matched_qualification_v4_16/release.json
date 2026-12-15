@@ -1,0 +1,16 @@
+{
+  "arithmetic_change_from_v4_15": false,
+  "attention_component_sha256": "86f8ce5c3175a46b956538d9695197dd8c469f29c332b211b7f1e212d3c1512a",
+  "automatic_retries": false,
+  "change": "matched base/original and adapted A002/H002, 32/1024 each; unchanged v4.15 attention; inactive seven-reservation qualification",
+  "files": {
+    "approved_attention_repair_v4_15.pyz": "50b28e437ca37205b0ed652dcb560781c5b0e7d5ca8230a819ba43379bffa55c",
+    "attention_scores_v4_15.py": "86f8ce5c3175a46b956538d9695197dd8c469f29c332b211b7f1e212d3c1512a",
+    "matched_diagnostics_v4_16.py": "e29c773b75033e78b7bce875fd2e4fa48f9004c7beea00df049d4366189c23c4",
+    "matched_qualification_v4_16.py": "290e33d50ca24b992d4339467424a287a5488a1245d33714dc67dd42f605d24b",
+    "matched_qualification_worker_v4_16.py": "679e97c410ca9b4e4e4cfbe141838a930a7b7962aa2e83f7d17d8b0f9384c209",
+    "retained_success_evidence.json": "bf6d8fcee05af74b1b60eedecf0f10b3c83c3cd5025c09eb1fcd3e57abff6fa1"
+  },
+  "maximum_new_reservations": 7,
+  "schema": "arabicprm-matched-qualification-release-v4.16"
+}

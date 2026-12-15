@@ -1,3 +1,28 @@
+## 16 December2026 — v4.16: fifty additional AI drafts and matched qualification preparation
+
+Actual v4.15 report: base B001/original-head32 synthetic validation passed with
+finite [0,1] rewards, three spent reservations and intact closed claim. This is
+real laptop qualification evidence, not full fit or scoring. The new matched
+base/adapted32/1,024 plan is inactive: seven reservations/1,800 seconds, identical
+unchanged v4.15 FP32 attention, original NF4/FP16 settings and strict saved heads.
+Local success receipt/anchor/history and current memory must pass read-only
+preparation before separate exact-identity execution approval.
+
+Fifty development IDs were pushed before annotation in37ded84; no future-test
+component or prior155 draft was borrowed. New42 complete/8 partial AI drafts,
+125 labels (117 correct/8 uncertain). Total205 primary drafts:180 complete/25
+partial,586 primary steps (551 correct/35 uncertain), zero independent human
+annotations. Four separate controls remain12 steps (4 correct/8 incorrect).
+Combined598 AI labels; no source correction or eligibility promotion.
+
+Controlled measurements remain0/96 candidates,0/240 scoring cells and zero
+completed PRM scoring runs; all accuracies/differences N/A. The exact frozen
+roster/prefixes and11 provisional technical references are preserved. A concrete
+legacy safetensors-backend incompatibility is recorded; actual matched fit,
+versioned .bin/.pt scoring transport binding, authentic English mirrors and
+separate evaluation authorization remain gates. [Matched local handoff](matched_qualification_v4_16/README.md),
+[annotation evidence](annotation_v4_16/README.md), [contingent evaluation](armath_handoff_v4_16/README.md).
+
 ## 16 December 2026 — base32 success; next fifty fixed before annotation
 
 The actual supplied v4.15 report confirms base32 validation with finite [0,1]

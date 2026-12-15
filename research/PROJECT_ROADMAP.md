@@ -1,3 +1,25 @@
+## 16 December2026 — v4.16: match both reward conditions, then real measurements
+
+1. Preserve actual successful v4.15 base32 claim and all older closed attempts.
+2. Run only the new read-only preparation CMD; inspect its share_status.json.
+   The seven-reservation/30-minute matched32/1,024 plan is not yet authorized.
+3. After separate exact-identity approval, qualify base B001/original head and
+   adapted A002/H002 with identical v4.15 attention, NF4/FP16 and synthetic IDs.
+   Historical training pairing remains unverified even if qualification succeeds.
+4. Bind the qualified .bin/.pt loader and attention to a versioned scoring
+   transport without changing the frozen96/240 roster, guards or K prefixes.
+   Do not send this configuration through the incompatible old v4.2 CLI.
+5. Obtain actual bilingual mirrors/step alignment for32 English diagnostic cells,
+   then separately scoped evaluation approval and final laptop confirmation.
+6. Compute first/majority/random/oracle from genuine candidates immediately;
+   report PRM results only with genuine scores, fixed denominators and fallback
+   counts. Existing AI reference drafts remain outside the candidate pool.
+7. Review the205 primary AI drafts independently:180 complete/25 partial,0 human
+   labels. Preserve ambiguities and original equations. No full-dataset manual
+   review prerequisite, training or export has been introduced.
+
+[Concrete preparation and limits](matched_qualification_v4_16/README.md).
+
 ## 15 December 2026 — targeted attention repair, then valid rewards
 
 1. Verify the inactive source-bound FP32 score/mask package offline on both OSes.
