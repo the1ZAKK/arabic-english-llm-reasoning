@@ -1,0 +1,25 @@
+{
+  "active_experiment_budget": false,
+  "automatic_retry_allowed": false,
+  "detailed_stage_evidence_private": true,
+  "first_bad_stage_kind": "body_module_input",
+  "full_fit_demonstrated": false,
+  "generation_requests": 0,
+  "ledger_integrity": true,
+  "old_claim_reopened": false,
+  "operations_dispatched": 3,
+  "plan_sha256": "19766cc8db1b1bc2b3dbeec787c1adc42220ea77f77ba7bd1597bc4b7b4cda93",
+  "release_sha256": "7d53e180418321472b9f32c2b1bbe94369c2163d14251122229dd290a01f39e0",
+  "reservations_consumed": 3,
+  "return_probs_observed": true,
+  "schema": "arabicprm-forward-probe-share-v4.13",
+  "scoring_cells": 0,
+  "status": "forward_probe_failed_preserve_claim",
+  "tensor_diagnostics_retained": true,
+  "validation": {
+    "finite_all": false,
+    "frozen_range_check_would_be_evaluated": false,
+    "frozen_validation_passes": false,
+    "unit_interval_all": false
+  }
+}

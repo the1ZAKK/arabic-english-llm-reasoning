@@ -1,0 +1,52 @@
+{
+  "AI_question_reference_value_exact": "70",
+  "controlled_generation_requests": 0,
+  "controlled_scoring_cells": 0,
+  "independent_human_completed": 0,
+  "independent_human_step_labels": 0,
+  "kind": "AI_annotation_followup_v4.14",
+  "new_problems_selected": 0,
+  "no_automatic_source_correction": true,
+  "no_generated_candidate_pool_change": true,
+  "not_started_outside_150": 3383,
+  "parent_ledger_sha256": "34f0214bf33bfa07e828933ca9a86fde99aec99101bb80966ad791a25fb32402",
+  "parent_new_annotations_sha256": "0abd4f36dd70189e368c3891cd9306d8d4b7a4bd5ea9e71b3396c6c7aba0d7c4",
+  "parent_packet_sha256": "306d3d2f0ed8c68feb772124d2093aadd459c93686a6f2422d57fdc7759ee7e8",
+  "previous_annotation_record_sha256": "a16ee5e5ac663395aecfa477b14030dfa5c5964361aa1a17ba5d3a2d20531c5b",
+  "private_ledger_sha256": "d8cdc103b99945cf88a9c152be3178f8e13baecf1a96a96677bf42cd1439ac84",
+  "private_new_annotations_sha256": "97fbc94957631ac3f9ac34f365ea598b62cbbc08c40f1389ec5ddb054858873a",
+  "private_packet_sha256": "efd157b47409f37fad1df5b6b69b66ff8e52b468dbd249f3f8cfcab24132dc43",
+  "revised_annotation_record_sha256": "a23d334b27606abc27cfc89137957c821e64a056bddf086e94c18709cf5a6273",
+  "revised_problem_id": "ARMATH:260850e0510e:fold4:0597",
+  "revision_entries_added": 1,
+  "source_equation_preserved": true,
+  "source_equation_value_exact": "10",
+  "source_tagged_native_candidates": 3533,
+  "synthetic_control_step_labels": {
+    "correct": 4,
+    "incorrect": 8,
+    "uncertain": 0
+  },
+  "synthetic_control_steps": 12,
+  "synthetic_control_traces_unchanged": 4,
+  "total_AI_complete": 134,
+  "total_AI_not_started_in_scope": 0,
+  "total_AI_partial": 16,
+  "total_AI_primary_step_labels": {
+    "correct": 420,
+    "incorrect": 0,
+    "uncertain": 26
+  },
+  "total_AI_primary_steps": 446,
+  "total_AI_step_labels": {
+    "correct": 424,
+    "incorrect": 8,
+    "uncertain": 26
+  },
+  "total_AI_steps_including_controls": 458,
+  "total_primary_traces": 150,
+  "training_or_benchmark_eligibility_granted": false,
+  "translated_records_kept_separate": 2467,
+  "unchanged_other_additional50_problems": 49,
+  "unchanged_prior_100_problems": 100
+}

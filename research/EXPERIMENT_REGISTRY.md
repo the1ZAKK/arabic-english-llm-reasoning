@@ -1,3 +1,18 @@
+## 15 December 2026 — actual v4.13 failure and offline v4.14 follow-up
+
+v4.13 report canonical identity:
+`b9c570c34b79a66b1c4fe8041b1781aeb1ae3be0e50d8fa168d88d14da909050`.
+Three dispatched/spent reservations, nonfinite rewards, body_module_input first
+flag, no full fit; claim preserved closed. Existing source/release/precision and
+checkpoints are unchanged. v4.14 adds only read-only retained-file interpretation,
+synthetic Qwen2 tests and one private AI annotation revision; zero new model
+operations, generation, scoring, training, download or execution authorization.
+The first actual causal operation remains unresolved until sanitized retained
+statistics are supplied. [Evidence record](FORWARD_RETAINED_EVIDENCE_V4_14.md).
+AI annotation: 134/150 complete, 16 partial, 446 primary labels, four separate
+controls/12 labels, zero human labels. Existing sources and ledgers preserved;
+actual controlled outcomes remain 0/96 candidates, 0/240 cells and N/A accuracy.
+
 ## 13 December 2026 — v4.12 observed failure / inactive v4.13 diagnostic
 
 Observed v4.12: tokenizer + base load successful, base_forward_32 failed

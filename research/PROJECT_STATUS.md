@@ -1,3 +1,22 @@
+## 15 December 2026 — closed forward evidence; one additional AI-complete problem
+
+Actual v4.13: three reservations spent, nonfinite returned rewards, first category
+body_module_input, original finiteness check failed before the range check.
+The closed claim remains closed. Module name/role and detailed tensor/head/NF4
+statistics require the retained four JSON files on the laptop; no causal kernel
+is invented. A separate read-only PowerShell extractor and pinned Qwen2 synthetic
+boundary tests distinguish mask sentinels from activation/precision failures.
+No production precision change, model operation, allowance or retry occurred.
+[Evidence and one read-only command](FORWARD_RETAINED_EVIDENCE_V4_14.md).
+
+One earlier over-conservative AI uncertainty is resolved from the explicit target
+of five books priced at 14 each. The original equation yielding 10 is preserved
+and flagged. The private copy appends one ledger event, retaining prior drafts:
+**134 complete / 16 partial AI drafts**, 446 primary labels (420 correct / 26
+uncertain), 12 unchanged synthetic-control labels (4 correct / 8 incorrect),
+zero independent human labels. Actual evaluation is still 0/96 generations,
+0/240 cells, zero scoring runs and N/A accuracies/differences.
+
 ## 13 December 2026 — base load succeeds; reward failure isolated for diagnosis
 
 The actual v4.12 report records tokenizer/base-load success and a failed base-32

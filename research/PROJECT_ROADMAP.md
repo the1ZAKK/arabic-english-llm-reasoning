@@ -1,3 +1,19 @@
+## 15 December 2026 — retained data before another GPU proposal
+
+Read the four already-retained numerical JSON files with the zero-write extractor.
+Identify the first meaningful named activation boundary, separate masks/head/NF4
+state, then choose only a source-justified numerical repair. The old v4.13 claim
+and its three spent reservations stay closed. No new probe is authorized.
+Pinned Qwen2 synthetic tests show why FP32 softmax alone or product cast-back
+alone may be insufficient; they do not identify the laptop cause. Keep any
+future precision change explicit and matched between base/adapted conditions.
+
+Continue independent Arabic review of the existing 150-problem scope. One AI
+revision yields 134 complete / 16 partial drafts with no human approval or
+eligibility promotion; other ambiguities remain. Valid bounded base/adapted
+rewards must precede the separately approved frozen 96/240 evaluation.
+[Current evidence and next action](FORWARD_RETAINED_EVIDENCE_V4_14.md).
+
 ## 13 December 2026 — shortest path to valid rewards
 
 1. Read-only audit of retained closed v4.12 history and original/trained head

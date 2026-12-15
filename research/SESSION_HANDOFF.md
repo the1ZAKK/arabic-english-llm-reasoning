@@ -1,3 +1,26 @@
+## 15 December 2026 — retained numerical extraction; annotation follow-up
+
+Starting remote/source milestone: da0db662f00eb7687dc769e5ffb50ead08ebffe5.
+Actual v4.13 report has three spent reservations, a closed failed claim, nonfinite
+reward probabilities and body_module_input first category. Do not reopen it or
+retry. The four detailed files remain on the laptop; no actual named module,
+head state or causal operation was available to this session. Run the separate
+zero-write PowerShell extractor, share only its sanitized JSON, then interpret
+roles/neighboring values before selecting a numerical repair. No precision,
+checkpoint, source, runtime release or model operation was changed here.
+[Evidence/tests/one laptop action](FORWARD_RETAINED_EVIDENCE_V4_14.md).
+
+The private AI packet now retains the entire old ZIP and appends one revision:
+134 complete / 16 partial AI drafts, 446 primary steps (420 correct / 26 uncertain),
+four controls with 12 steps (4 correct / 8 incorrect), zero independent human
+annotations. Source fold4:0597 equation still gives 10; its explicit five-book
+cost at 14 is 70. Old drafts/ledgers remain intact; no eligibility promotion.
+Packet SHA256: efd157b47409f37fad1df5b6b69b66ff8e52b468dbd249f3f8cfcab24132dc43.
+Controlled counts remain 0/96 generations, 0/240 cells and zero scoring runs;
+all baseline accuracies and differences N/A. The next dependency is retained
+numerical evidence, not another authorized GPU operation. No continuing
+background work after this session is implied.
+
 ## 13 December 2026 — reward-forward failure, no new model operation
 
 Recovered remote head `4b54cb886cf62413b81a5271957a3332f8347100` before changes.

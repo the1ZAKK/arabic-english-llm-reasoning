@@ -33,6 +33,10 @@ on:
       - "research/base_load_v4_11/**"
       - "research/memory_fit_v4_12/**"
       - "research/forward_probe_v4_13/**"
+      - "research/forward_evidence_v4_14/**"
+      - "research/annotation_v4_14/**"
+      - "scripts/check_retained_numerics_windows_v4_14.py"
+      - "scripts/check_qwen_numerics_v4_14.py"
       - "scripts/build_forward_probe_windows_v4_13.py"
       - "scripts/check_forward_diagnostics_v4_13.py"
       - "scripts/build_memory_fit_windows_v4_12.py"
@@ -86,6 +90,10 @@ on:
       - "research/base_load_v4_11/**"
       - "research/memory_fit_v4_12/**"
       - "research/forward_probe_v4_13/**"
+      - "research/forward_evidence_v4_14/**"
+      - "research/annotation_v4_14/**"
+      - "scripts/check_retained_numerics_windows_v4_14.py"
+      - "scripts/check_qwen_numerics_v4_14.py"
       - "scripts/build_forward_probe_windows_v4_13.py"
       - "scripts/check_forward_diagnostics_v4_13.py"
       - "scripts/build_memory_fit_windows_v4_12.py"
@@ -154,6 +162,8 @@ jobs:
             research/base_load_v4_11
             research/memory_fit_v4_12
             research/forward_probe_v4_13
+            research/forward_evidence_v4_14
+            research/annotation_v4_14
             research/prepared_fit_handoff_v4_9_1
             data/armath
       - uses: actions/setup-python@v7.0.0
@@ -815,6 +825,9 @@ jobs:
             Remove-Item -LiteralPath $sandbox -Recurse -Force
           }
           exit 0
+      - name: Extract sanitized retained numerical evidence with native PowerShell 5.1 synthetic fixtures
+        if: runner.os == 'Windows'
+        run: python -B scripts/check_retained_numerics_windows_v4_14.py
       - name: Verify native fit CMD hashes and CI execution block without models
         if: runner.os == 'Windows'
         shell: pwsh
@@ -1354,6 +1367,20 @@ jobs:
         with:
           name: forward-diagnostics-summary-${{ matrix.os }}
           path: ${{ runner.temp }}/arabicprm-forward-diagnostics-v413/summary.json
+          if-no-files-found: error
+      - name: Test pinned Qwen2 attention mask, FP16 overflow and residual/MLP boundaries on CPU fixtures only
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+          CUDA_VISIBLE_DEVICES: ""
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python -B scripts/check_qwen_numerics_v4_14.py --output-dir "${{ runner.temp }}/arabicprm-qwen-numerics-v414"
+      - name: Retain only synthetic Qwen2 boundary summary
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: qwen-numerics-summary-${{ matrix.os }}
+          path: ${{ runner.temp }}/arabicprm-qwen-numerics-v414/summary.json
           if-no-files-found: error
       - name: Retain only synthetic memory summary
         uses: actions/upload-artifact@v6.0.0

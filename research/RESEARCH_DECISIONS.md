@@ -1,3 +1,21 @@
+## 15 December 2026 — distinguish observed boundaries from numerical causes
+
+The v4.13 report proves a finiteness failure with return_probs=True. It does not
+name the first bad module or prove a causal kernel. Negative infinity can be an
+expected mask sentinel; it is invalid in a known hidden activation. Never infer
+mask role from shape alone or erase unknown observations. Retained leaf-hook
+statistics must be interpreted against the pinned Qwen2 dataflow. No production
+precision or condition change is selected from the generic input category.
+Actual Qwen2 CPU fixtures demonstrate attention/product/residual overflow and
+show the limits of range-only evidence and cast-back mitigations. Preserve all
+runtime guards, original heads, source/checkpoint bytes and closed charges.
+
+The five-book annotation case has an explicit requested quantity and unit price;
+seven purchased books do not make that subset cost indeterminate. Revise the AI
+judgment openly to 70, retain the source equation giving 10 as a separate issue,
+and keep independent human review and scoring eligibility pending. Original
+records and ledger prefix remain unchanged. [Decisions](FORWARD_RETAINED_EVIDENCE_V4_14.md).
+
 ## 13 December 2026 — preserve numerical checks; observe before changing precision
 
 A sigmoid reward failure cannot be repaired by clipping, replacing NaNs or
