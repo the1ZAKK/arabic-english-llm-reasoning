@@ -1,3 +1,15 @@
+## 16 December2026 — v4.17 seven hundred additional drafts durably saved
+
+The fixed1000 manifest is unchanged.28 batches now contain700 new substantive AI
+records:602 complete/98 partial,1912 steps (1814 correct/98 uncertain).300 remain
+unstarted;technical failures were recovered without losing records. Original205
+and four controls remain unchanged. Cumulative905 primary drafts:782 complete/
+123 partial,2498 primary steps. Independent ArMATH human problems/steps remain0.
+Each batch has a private checksum-verified saved version. Source wording,
+equations, units and ambiguity evidence remain separate from AI interpretations;
+no source or benchmark eligibility promotion, model operation or budget.
+[Aggregate evidence](annotation_v4_17/progress.json).
+
 ## 16 December2026 — v4.17 first300 additional AI annotations saved
 
 The1000 IDs were published before authoring in d97123302d6744b317751e52aa526c26c68cf6e6.

@@ -1,3 +1,12 @@
+## Progress checkpoint:700/1000 additional records
+
+602 complete /98 partial AI drafts,1912 labeled steps (1814 correct /0 incorrect /
+98 uncertain).300 selected problems remain unstarted. Previous205 are unchanged;
+cumulative905 primary traces782 complete /123 partial. Human annotation0.
+The private cumulative packet is saved after each batch25, preserving earlier
+versions and all original source identities. This is a checkpoint, not a claim
+that the full1000-record task is complete.
+
 # Additional1000 Arabic AI development annotations — selection frozen first
 
 The original205 primary drafts and four synthetic controls remain unchanged in
