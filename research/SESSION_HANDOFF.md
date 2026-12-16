@@ -1,3 +1,16 @@
+## 17 December 2026 — all 6,000 ArMATH source records annotated; execution paused
+
+All 6,000 source IDs now have model-generated Arabic annotations: 5,588 complete drafts and 412 substantive partial drafts, with 18,333 primary step labels (17,911 AI-correct / 0 AI-incorrect / 422 AI-uncertain). The source-tagged native cohort contains 3,533 records: 3,308 complete / 225 partial. The translated cohort contains 2,467: 2,280 complete / 187 partial. Source-record coverage is distinct from 5,908 exact-question groups and 92 duplicate-linked rows. Protected unfinished and technically unfinished counts are zero in both cohorts; remaining IDs are []. Independent human annotations remain zero. Four synthetic controls remain separate and unchanged.
+
+The full manifest was frozen before authoring at 8a0e971aaef8ff1e5c41303da41982ace733e114, canonical SHA256 1212ac5b9cdc7a7311b4a936df171db72f26a7992d4d022a2cc3206e9978475d. The original 1,205-record packet and historical versions remain intact. All 160 earlier partials were reviewed: nine separate resolutions and 151 retained conditional drafts. The 4,795 new records were saved in 194 batches, alongside seven batches of earlier partial-review decisions. Three later corrections retain immutable originals and linked revisions. Original wording, equations, IDs, provenance tags, partitions and canonical links are preserved.
+
+The 4,878 development records and 1,122 protected test records are in separate private packets. Protected authoring and assembly used fresh source-only contexts without development annotations or PRM results; only aggregate integrity evidence returned. This is context isolation in a shared filesystem, not an OS sandbox claim. Keep protected annotations excluded from training, tuning and candidate selection. Complete drafts and arithmetic checks do not certify semantic accuracy or human validation.
+
+Development packet SHA256: b1fd950f3f2102b2f861a6c7fa3fee0c531c99dff960f89f18dd2d9a83bd326a.
+Protected packet SHA256: 2704c98e5e83c2b3742f4945e1293ec155772916fb6d7d14013d26bac42d65af.
+
+PRM scoring, new GPU qualification and benchmark execution remain paused. Preserve successful v4.15 and pending v4.16 qualification and 96/240 evaluation plans, claims and historical records. No laptop/research-runtime model loading, GPU test, benchmark generation, scoring, training, download or budget activation occurred. [Full annotation evidence](annotation_v4_18/README.md).
+
 ## 16 December 2026 — v4.17 all 1,000 selected problems annotated and saved
 
 The fixed additional scope is finished: 40 batches of 25, **865 complete / 135

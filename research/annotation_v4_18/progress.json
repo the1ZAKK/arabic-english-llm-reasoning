@@ -1,0 +1,152 @@
+{
+  "PRM_scoring": 0,
+  "benchmark_execution_paused": true,
+  "benchmark_generation": 0,
+  "cohorts": {
+    "novel": {
+      "complete": 3308,
+      "duplicate_linked": 92,
+      "partial": 225,
+      "protected_unfinished": 0,
+      "source_record_coverage": 3533,
+      "step_labels": {
+        "correct": 8441,
+        "incorrect": 0,
+        "uncertain": 235
+      },
+      "steps": 8676,
+      "technically_unfinished": 0,
+      "unique_exact_question_groups_covered": 3441,
+      "unstarted": 0
+    },
+    "translated": {
+      "complete": 2280,
+      "duplicate_linked": 0,
+      "partial": 187,
+      "protected_unfinished": 0,
+      "source_record_coverage": 2467,
+      "step_labels": {
+        "correct": 9470,
+        "incorrect": 0,
+        "uncertain": 187
+      },
+      "steps": 9657,
+      "technically_unfinished": 0,
+      "unique_exact_question_groups_covered": 2467,
+      "unstarted": 0
+    }
+  },
+  "completion_record_date_Asia_Shanghai": "2026-12-17",
+  "development": {
+    "novel": {
+      "complete": 3252,
+      "duplicate_linked": 91,
+      "partial": 218,
+      "source_record_coverage": 3470,
+      "step_labels": {
+        "correct": 8200,
+        "incorrect": 0,
+        "uncertain": 228
+      },
+      "steps": 8428,
+      "unique_exact_question_groups_covered": 3379
+    },
+    "translated": {
+      "complete": 1308,
+      "duplicate_linked": 0,
+      "partial": 100,
+      "source_record_coverage": 1408,
+      "step_labels": {
+        "correct": 4327,
+        "incorrect": 0,
+        "uncertain": 100
+      },
+      "steps": 4427,
+      "unique_exact_question_groups_covered": 1408
+    }
+  },
+  "development_literal_question_expression_checks": 608,
+  "development_new_exact_rational_checks_reexecuted": 5522,
+  "duplicate_linked_source_records": 92,
+  "duplicate_note": "Exact-text groups are not authenticated independent source families; copied/linked source rows are not additional independent examples.",
+  "existing_partial_review": {
+    "previous_versions_preserved": true,
+    "resolved": 9,
+    "retained_partial": 151,
+    "reviewed": 160
+  },
+  "existing_partial_review_batches_saved": 7,
+  "experiment_budget_activation": false,
+  "independent_human_annotations": 0,
+  "manifest_sha256": "1212ac5b9cdc7a7311b4a936df171db72f26a7992d4d022a2cc3206e9978475d",
+  "mathematical_semantic_accuracy_certified": false,
+  "model_operation_scope": "Zero refers to laptop/research-runtime model loads, downloads, forwards, scoring and training; the annotations are ChatGPT model-generated judgments.",
+  "new_GPU_qualification": 0,
+  "new_GPU_qualification_paused": true,
+  "new_model_operations": 0,
+  "new_revision_events": 3,
+  "ordinary_new_annotation_batches_saved": 194,
+  "original1205_packet_sha256": "0c8cdd6d6aa0e9a1c91078d63ad7c66911761498f19fa418093fe5b6acd0ccfd",
+  "original_baseline_primary_records": 1205,
+  "original_baseline_step_labels": 3332,
+  "original_packet_byte_exact": true,
+  "private_deliverables": {
+    "development": {
+      "bytes": 28488117,
+      "sha256": "b1fd950f3f2102b2f861a6c7fa3fee0c531c99dff960f89f18dd2d9a83bd326a",
+      "source_records": 4878
+    },
+    "protected_quarantine": {
+      "bytes": 8256366,
+      "sha256": "2704c98e5e83c2b3742f4945e1293ec155772916fb6d7d14013d26bac42d65af",
+      "source_records": 1122
+    }
+  },
+  "protected_content_returned_to_development_context": false,
+  "protected_quarantine_aggregate": {
+    "novel": {
+      "complete": 56,
+      "duplicate_linked": 1,
+      "partial": 7,
+      "source_record_coverage": 63,
+      "step_labels": {
+        "correct": 241,
+        "incorrect": 0,
+        "uncertain": 7
+      },
+      "steps": 248,
+      "unique_exact_question_groups_covered": 62
+    },
+    "translated": {
+      "complete": 972,
+      "duplicate_linked": 0,
+      "partial": 87,
+      "source_record_coverage": 1059,
+      "step_labels": {
+        "correct": 5143,
+        "incorrect": 0,
+        "uncertain": 87
+      },
+      "steps": 5230,
+      "unique_exact_question_groups_covered": 1059
+    }
+  },
+  "remaining_ids": [],
+  "schema": "full6000_AI_annotation_coverage_v4.18",
+  "selection_freeze_commit": "8a0e971aaef8ff1e5c41303da41982ace733e114",
+  "source_comparison_parser_limitation": "Two bracketed source equations in one development shard exceed the comparison parser; original source is retained and the annotations passed separate arithmetic checks. This does not count as unfinished annotation.",
+  "source_record_coverage": 6000,
+  "status": "all6000_source_records_annotated",
+  "synthetic_controls_separate": {
+    "labels": {
+      "correct": 4,
+      "incorrect": 8,
+      "uncertain": 0
+    },
+    "records": 4,
+    "steps": 12
+  },
+  "technically_unfinished_ids": [],
+  "training": 0,
+  "unique_exact_question_groups_covered": 5908
+}
