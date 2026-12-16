@@ -1,3 +1,18 @@
+## 16 December2026 — v4.17 first300 additional AI annotations saved
+
+The1000 IDs were published before authoring in d97123302d6744b317751e52aa526c26c68cf6e6.
+Twelve fixed batches now contain300 new records:264 complete/36 partial,831 step
+labels (795 correct/36 uncertain), with original questions/equations and explicit
+AI reasons. Forty-batch target is still in progress;700 remain unstarted, none
+are hidden by replacement. Private packets are durably saved after every25.
+Previous205 remain byte-exact; cumulative505 primary drafts:444 complete/61
+partial,1417 primary labels. Four controls remain separate and unchanged.
+Independent human annotation0; no model, GPU, scoring or allowance operation.
+New question-specific AI specifications produce stepwise exact arithmetic;
+symbolic/semantic interpretations remain provisional. Missing units, conflicting
+geometry and alternative scopes remain partial; source disagreements are retained.
+[Selection and progress](annotation_v4_17/README.md).
+
 ## 16 December2026 — v4.17 additional1000 selection frozen before authoring
 
 Recovered actual research HEAD2c1882b7e468e88ce693843d411b0b2ae8b03087 and verified
