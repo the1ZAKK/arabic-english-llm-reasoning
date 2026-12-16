@@ -1,0 +1,13 @@
+{
+  "clean_committed_source_verified": true,
+  "actual_offline_preparation_validated": true,
+  "source_release_sha256": "e69797f5e48952ad1cc53addc48d91ed74d073184dc8eaee233c730241090f63",
+  "runtime_bound": false,
+  "active_budget": false,
+  "actual_model_modules": [],
+  "generated_candidates": 0,
+  "scored_cells": 0,
+  "actual_PRM_runs": 0,
+  "private_path_boundary_enforced": true,
+  "actual_cli_approve_generate_score_blocked_without_state": true
+}

@@ -89,6 +89,7 @@ MODULES = (
     "test_annotation_extension_audit_v4_16",
     "test_matched_qualification_v4_16",
     "test_armath_handoff_v4_16",
+    "test_armath_matched_v4_19",
 )
 
 if __name__ == "__main__":

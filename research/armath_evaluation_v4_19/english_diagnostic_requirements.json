@@ -1,0 +1,48 @@
+{
+  "schema": "armath-english-diagnostic-requirements-v4.19",
+  "status": "genuine_candidate_pool_and_review_evidence_pending",
+  "fixed_diagnostic_candidate_ids": [
+    "ARMATH:260850e0510e:fold0:0078:c0",
+    "ARMATH:260850e0510e:fold0:0078:c1",
+    "ARMATH:260850e0510e:fold1:0152:c0",
+    "ARMATH:260850e0510e:fold1:0152:c1",
+    "ARMATH:260850e0510e:fold2:0622:c0",
+    "ARMATH:260850e0510e:fold2:0622:c1",
+    "ARMATH:260850e0510e:fold2:0836:c0",
+    "ARMATH:260850e0510e:fold2:0836:c1"
+  ],
+  "fixed_english_scoring_cells": 32,
+  "generation_pool_observed": false,
+  "human_fidelity_reviews_observed": 0,
+  "mirror_bundles_observed": 0,
+  "replacement_candidates_allowed": false,
+  "source_bound_fields": [
+    "candidate_id",
+    "arabic_response_sha256",
+    "english_question",
+    "english_steps",
+    "english_final_answer",
+    "fidelity_evidence_sha256"
+  ],
+  "qualified_qc_fields": [
+    "faithful",
+    "step_boundaries_one_to_one",
+    "qualification_ar_en",
+    "independent_of_annotation_author",
+    "reviewer_identity",
+    "reviewed_at_utc",
+    "evidence_sha256",
+    "arabic_response_sha256"
+  ],
+  "qc_bundle_kind": "armath_english_mirror_qc_v4_19",
+  "bundle_bound_to": [
+    "generation_pool_sha256",
+    "mirror_bundle_sha256"
+  ],
+  "all_available_fixed_candidates_must_have_review": true,
+  "failed_slots_remain_missing": true,
+  "identity_independently_authenticated": false,
+  "semantic_step_discrimination_requires_independent_step_maps_and_labels": true,
+  "whole_dataset_manual_review_prerequisite": false,
+  "protected_annotation_inputs": []
+}

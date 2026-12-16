@@ -1,3 +1,44 @@
+## 17 December 2026 — one matched qualification approved; evaluation software binding completed offline
+
+User approval is limited to ONE existing prepared v4.16 matched qualification:
+plan 449007ae54fa7ac96022f568b38ff3bd42ddd438ec20ebdf97ce0c101cd7d680,
+release 4664c317c4e11ca1a4b3a1dc50721496870590f5d3bdaafcbd74f6f4493c09d3.
+One library/CUDA startup and tokenizer; fresh B001/original-head and A002/H002
+loads; synthetic32/1024 each, batch1; max7 reservations/1800 seconds, unchanged
+v4.15 attention in both conditions. No retry/reopening. The separate execution
+PowerShell script recovers the exact retained interpreter and matching prepared
+report, rechecks sources/retained evidence and current RAM/commit/VRAM through the
+unchanged controller. No laptop execution or live memory observation occurred
+in this development session. Retain v4.15 success and its3 spent reservations.
+
+The separate v4.19 worker binds the actual qualified .bin/.pt loader, strict
+heads, mmap repair and identical v4.15 attention to frozen96/240 cells. Offline
+synthetic tests cover scope, runtime/input/source binding, reservation/witness
+accounting, no restart/refund, English-evidence gates and all336 operations.
+All1,171 offline tests passed in a clean isolated research-branch checkout,
+including15 new binding checks. Native PowerShell is absent on the Linux host;
+its AST parse check is registered for Windows CI. Execution-script SHA256:
+a83c46bb1ad500eb9443163a325695b42d881a989bcf38f1380d31ce06870015.
+The complete software handoff preserves12 development problems,8 candidates
+each,11 provisional technical keys, K1/2/4/8 first/majority/random/base/adapted/
+oracle selectors, and all missing slots. Actual observations remain0/96 and0/240,
+zero completed real PRM runs, all accuracies N/A. Synthetic results are test data.
+
+Still required: actual successful v4.16 private receipt/ledger/anchor; unchanged
+real runtime/checkpoint/generator identities; separately approved96/240 budget;
+genuine closed candidate pool and faithful English mirrors for all available
+eight fixed diagnostic candidates, with qualified bilingual fidelity/step
+alignment evidence for32 English cells. Person assertions are not independently
+authenticated; semantic step claims need independent maps/labels. No whole-corpus
+manual review gate is imposed. A002/H002 historical training pairing unverified.
+
+Annotation packets were rehashed intact, including all6000 drafts/412 partials
+and the protected quarantine. No protected annotation contents were opened or
+used, and no drafts enter candidate selection. Full annotation milestones below
+remain preserved. Generation, PRM scoring, training, downloads and evaluation
+budget activation remain separately unapproved.
+[Executable handoff and exact remaining gates](armath_evaluation_v4_19/README.md).
+
 ## 17 December 2026 — all 6,000 ArMATH source records annotated; execution paused
 
 All 6,000 source IDs now have model-generated Arabic annotations: 5,588 complete drafts and 412 substantive partial drafts, with 18,333 primary step labels (17,911 AI-correct / 0 AI-incorrect / 422 AI-uncertain). The source-tagged native cohort contains 3,533 records: 3,308 complete / 225 partial. The translated cohort contains 2,467: 2,280 complete / 187 partial. Source-record coverage is distinct from 5,908 exact-question groups and 92 duplicate-linked rows. Protected unfinished and technically unfinished counts are zero in both cohorts; remaining IDs are []. Independent human annotations remain zero. Four synthetic controls remain separate and unchanged.
