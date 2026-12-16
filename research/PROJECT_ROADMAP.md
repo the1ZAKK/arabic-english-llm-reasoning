@@ -1,3 +1,26 @@
+## 16 December 2026 — v4.17 annotation scope completed; review and measurement remain
+
+1. All 1,000 frozen additional problems have substantive AI records: 865 complete
+   and 135 partial. Cumulative 1,205 primary drafts: 1,045 complete / 160 partial.
+   Preserve the 40 batches, source identities and four separate controls.
+2. Review partial assumptions, 23 complete AI/source-equation disagreements and
+   representative complete drafts with qualified Arabic-speaking assessors.
+   Record independent human judgments separately; current human count remains 0.
+   No need to impose a manual review of all 6,000 source records beforehand.
+3. Preserve the successful v4.15 base32 claim. Pending v4.16 matched base/adapted
+   32/1,024 qualification still requires its own exact-identity approval. This
+   annotation directive grants no model, scoring or budget operation.
+4. After qualification, finish the versioned scoring transport and real English
+   diagnostic mirrors without changing frozen 96/240 identities or K prefixes.
+   Execute only under separate scoped authorization; annotations never enter
+   the generated candidate pool. Actual controlled results remain 0/96, 0/240,
+   0 completed scoring runs; no selector accuracy is available.
+5. Keep development AI drafts distinct from human-validated benchmark evidence.
+   Audit semantic paraphrases/source-family independence before future split or
+   generalization claims. Native tags are not authenticated original authorship.
+
+[Completed annotation evidence](annotation_v4_17/README.md).
+
 ## 16 December2026 — v4.16: match both reward conditions, then real measurements
 
 1. Preserve actual successful v4.15 base32 claim and all older closed attempts.

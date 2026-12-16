@@ -1,3 +1,23 @@
+## 16 December 2026 — v4.17 all 1,000 additional AI annotation records delivered
+
+Forty fixed batches are complete: **865 complete / 135 partial AI drafts**;
+2,746 new primary labels (2,611 correct / 0 incorrect / 135 uncertain). Zero
+selected problems remain unstarted or technically unfinished. No difficult case
+was replaced. Prior 205 records and four controls are preserved. Cumulative
+primary scope: **1,205 traces, 1,045 complete / 160 partial**, 3,332 labels
+(3,162 correct / 170 uncertain). Controls remain separate: 12 labels, including
+all eight incorrect labels. Independent human ArMATH annotation remains zero.
+
+All source identities, 1,000 ledger events and 40 batch reports verified. Exact
+checks: 1,519 rational equalities and 32 symbolic constructions; these do not
+establish semantic correctness. Twenty-three complete AI/source-equation
+technical disagreements are retained for review. The private packet includes
+flat cumulative JSONL/CSV and readable Arabic solutions, old archive unchanged.
+Original dataset totals 6,000 (3,533 novel-tagged / 2,467 translated); no source,
+eligibility, benchmark, model-operation or budget change. Successful v4.15 and
+pending v4.16 qualification are preserved.
+[Outcome, limits and packet checksum](annotation_v4_17/README.md).
+
 ## 16 December2026 — v4.17 seven hundred additional drafts durably saved
 
 The fixed1000 manifest is unchanged.28 batches now contain700 new substantive AI

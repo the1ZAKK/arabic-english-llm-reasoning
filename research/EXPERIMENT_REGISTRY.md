@@ -1,3 +1,29 @@
+## v4.17 — fixed additional 1,000 AI development annotations completed
+
+Selection frozen before authoring in d97123302d6744b317751e52aa526c26c68cf6e6;
+selection SHA256 ccd19e5a904c9bdb508fc5fc642c9a66f82a462fe7db871f8889014d8bda7eae.
+Of 3,174 remaining eligible development records, select 1,000 with no shortfall,
+no solver-success filter or replacements; protected components excluded.
+
+Measured outcomes: 865 complete / 135 partial primary AI drafts; 2,746 steps
+(2,611 correct / 0 incorrect / 135 uncertain); 0 technically unfinished or
+unstarted. Checks: 1,519 exact rational equalities, 32 symbolic consistency
+checks; 23 complete AI/source-equation disagreements. These are provisional
+technical judgments, not independently verified source-error or accuracy counts.
+Forty batches of 25, all 1,000 source hashes and ledger events verified.
+
+Previous 205 primary drafts remain unchanged. Cumulative 1,205 primary traces:
+1,045 complete / 160 partial; 3,332 labels (3,162 correct / 170 uncertain).
+Four separate synthetic controls retain 12 labels (4 correct / 8 incorrect).
+Independent human annotation 0. Private packet SHA256:
+0c8cdd6d6aa0e9a1c91078d63ad7c66911761498f19fa418093fe5b6acd0ccfd.
+
+The selection covers 127 equation templates, 694 numeric-masked text patterns,
+19 legacy components; none is certified source-family independence. Source
+novel tags do not prove native authorship. No new model/GPU/scoring/training or
+budget operation. v4.15 success, v4.16 pending qualification and frozen 96/240
+remain unchanged. [Full aggregate record](annotation_v4_17/progress.json).
+
 ## v4.16 — actual base32 success, matched proposal and additional fixed fifty
 
 Actual supplied v4.15 execution report canonical SHA256:

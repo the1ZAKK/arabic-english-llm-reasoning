@@ -1,3 +1,38 @@
+## 16 December 2026 — v4.17 all 1,000 selected problems annotated and saved
+
+The fixed additional scope is finished: 40 batches of 25, **865 complete / 135
+partial AI drafts**, 2,746 labels (2,611 correct / 135 uncertain), 0 unstarted or
+technically unfinished. The one technical interruption was recovered without
+record loss. Earlier 205 and four controls are unchanged. Cumulative primary:
+1,205 traces, 1,045 complete / 160 partial, 3,332 labels (3,162 correct / 170
+uncertain). Four controls separately: 12 labels, 4 correct / 8 incorrect.
+Independent human ArMATH annotations remain zero.
+
+Selection was frozen before authoring at d97123302d6744b317751e52aa526c26c68cf6e6;
+SHA256 ccd19e5a904c9bdb508fc5fc642c9a66f82a462fe7db871f8889014d8bda7eae.
+The private saved cumulative packet retains all40 batch versions, source and
+ledger integrity reports, the byte-exact original205 archive, flat1,205 primary
+JSONL/CSV, readable Arabic solutions, four controls separately and blank human
+worksheets. Final packetSHA256:
+0c8cdd6d6aa0e9a1c91078d63ad7c66911761498f19fa418093fe5b6acd0ccfd.
+Do not re-author completed records; no failed model claim was reopened.
+
+All1,000 source/specification/ledger checks pass, with1,519 exact rational and32
+symbolic checks.23 complete source-equation disagreements and135 partial drafts
+remain AI technical review items, not certified mathematical errors or human
+judgments. Exact deduplication does not certify independent source families.
+2,174 eligible unselected development records remain; do not borrow protected
+future components. Raw novel-tagged pool without primary drafts is2,328, which
+also includes reserved/ineligible records.
+
+No new GPU/model loading, generation, scoring, training, download or budget.
+Preserve v4.15 success and pending v4.16 qualification; actual frozen outcomes
+remain0/96 and0/240, no completed scoring run or selector accuracy. Next human
+annotation work and separately scoped matched-fit/evaluation steps are distinct
+from this completed authoring directive. Public repository contains sanitized
+aggregate evidence and tested authoring code only.
+[Current annotation evidence](annotation_v4_17/README.md).
+
 ## 16 December2026 — v4.17 seven hundred additional drafts durably saved
 
 The fixed1000 manifest is unchanged.28 batches now contain700 new substantive AI

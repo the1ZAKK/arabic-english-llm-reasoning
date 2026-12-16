@@ -1,3 +1,28 @@
+## 16 December 2026 — complete the fixed annotation scope without forcing certainty
+
+Retain all 1,000 precommitted IDs and all 135 new partial drafts. Complete means
+an AI draft with a supported interpretation, not independent semantic approval.
+Use explicit conditional alternatives for missing assumptions/units and invalid
+constraints; retain source wording/equations and disagreements. Mathematical
+checks validate arithmetic or chosen formulas, not native provenance or Arabic
+interpretation. The 23 complete source-equation disagreements are not declared
+certified source errors. No replacement or benchmark/training promotion.
+
+Preserve prior 205 drafts and four controls byte-for-byte; expose derived flat
+1,205 primary records without editing earlier objects or inventing absent
+reasons. Keep synthetic negative labels separate from primary labels and actual
+human labels. There remain zero independently human-annotated ArMATH problems.
+The 1,000 additional records use per-question AI relation selection and explicit
+arithmetic rendering; no local model run is implied. Preserve all batch versions
+and the progress ledger, including the resolved technical failure.
+
+Do not equate 127 equation templates / 694 numeric-masked patterns / 19 legacy
+components with independent source families or representative held-out coverage.
+Maintain exact-overlap/protected-component exclusions and record residual
+paraphrase uncertainty. No full-dataset manual gate was added. Existing fit and
+evaluation authorization boundaries remain intact.
+[Counts and scientific limitations](annotation_v4_17/README.md).
+
 ## 16 December2026 — bounded fit evidence, fixed annotations and honest scoring readiness
 
 Accept the authentic v4.15 report as base32 synthetic validation only. Require
